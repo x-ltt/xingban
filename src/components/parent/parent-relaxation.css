@@ -1,0 +1,220 @@
+.relaxation-player {
+  --practice-paper: #fffdf8;
+  --practice-line: #eae1ce;
+  --practice-soft: #fbf2de;
+  --practice-ink: #5c4932;
+  --practice-secondary: #71604b;
+  min-width: 0;
+  padding: clamp(16px, 3.4vw, 33px);
+  border: 1px solid var(--practice-line);
+  border-radius: var(--r-md);
+  background: var(--practice-paper);
+  text-align: center;
+}
+
+.relaxation-heading h1 { margin: 0; font-size: clamp(1.65rem, 2.9vw, 2.26rem); }
+.relaxation-heading p, .relaxation-preparation {
+  max-width: 42em;
+  margin: 7px auto 0;
+  color: var(--practice-secondary);
+  line-height: 1.62;
+}
+
+.relaxation-ready, .relaxation-active, .relaxation-end {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 17px;
+}
+
+.relaxation-cover, .relaxation-observation {
+  display: block;
+  width: min(100%, 530px);
+  height: clamp(91px, 11vw, 144px);
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 63%;
+}
+.relaxation-cover.grounding-cover { object-position: 50% 60%; }
+.relaxation-observation { width: min(100%, 390px); height: clamp(82px, 10vw, 120px); object-position: 50% 63%; }
+.relaxation-preparation { margin-top: 0; }
+
+.relaxation-symbol, .relaxation-breath {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  background: var(--practice-soft);
+  color: #7b6038;
+}
+.relaxation-breath {
+  width: 82px;
+  height: 82px;
+  background: #f8ebcc;
+}
+.relaxation-breath.with-motion { transition: transform var(--breath-time) ease-in-out; }
+.relaxation-breath.with-motion.is-inhaling { transform: scale(1.13); }
+:global(.reduce-motion) .relaxation-breath.with-motion { transition: none; transform: none; }
+
+.relaxation-choice { width: min(100%, 595px); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.relaxation-choice legend {
+  margin: 0 auto 7px;
+  padding: 0;
+  color: var(--practice-ink);
+  font-weight: 650;
+}
+.relaxation-durations { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.relaxation-durations label, .relaxation-track { position: relative; cursor: pointer; min-width: 0; }
+.relaxation-durations input, .relaxation-track input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.relaxation-durations label > span, .relaxation-track > span {
+  display: grid;
+  align-content: center;
+  min-height: 43px;
+  padding: 7px 14px;
+  border: 1px solid var(--practice-line);
+  border-radius: 9px;
+  background: var(--practice-paper);
+  color: var(--practice-ink);
+}
+.relaxation-durations input:checked + span, .relaxation-track input:checked + span {
+  border-color: #d5ba84;
+  background: var(--practice-soft);
+}
+.relaxation-durations input:focus-visible + span, .relaxation-track input:focus-visible + span {
+  outline: 2px solid #8b6b42;
+  outline-offset: 2px;
+}
+
+.relaxation-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.relaxation-track > span {
+  height: 100%;
+  min-height: 82px;
+  gap: 3px;
+  padding: 9px 11px;
+  text-align: left;
+}
+.relaxation-track small { color: var(--practice-secondary); font-size: var(--fs-xs); line-height: 1.5; }
+.relaxation-track-picker .track-actions { margin-top: 8px; }
+
+.relaxation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px 10px;
+}
+.relaxation-actions button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 6px; }
+.relaxation-actions button:not(.primary):not(.ghost) { border-color: var(--practice-line); background: var(--practice-paper); color: var(--practice-ink); }
+.relaxation-actions button:not(.primary):hover, .relaxation-actions button[aria-pressed="true"]:not(.primary) { background: var(--practice-soft); }
+.relaxation-actions .primary {
+  min-width: 132px;
+  border-color: #d2b778;
+  background: #f2e3bb;
+  color: #594221;
+}
+.relaxation-actions .primary:hover { background: #edd9a7; }
+.relaxation-options { font-size: var(--fs-sm); color: var(--practice-secondary); }
+.relaxation-pace, .relaxation-checkbox, .relaxation-volume { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 7px; }
+.relaxation-pace select { width: auto; max-width: 100%; background-color: var(--practice-paper); }
+.relaxation-checkbox input { width: 19px; height: 19px; }
+.relaxation-volume { color: var(--practice-secondary); font-size: var(--fs-sm); }
+.relaxation-volume input { width: 105px; max-width: 100%; margin: 0; accent-color: #967746; }
+@media (forced-colors: none) {
+  .relaxation-volume input { appearance: none; height: 30px; background: transparent; }
+  .relaxation-volume input::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #d8be8d var(--volume-fill), #f3ece0 var(--volume-fill));
+  }
+  .relaxation-volume input::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -4px;
+    border: 1px solid #a78c56;
+    border-radius: 50%;
+    background: #e6cc96;
+  }
+  .relaxation-volume input::-moz-range-track { height: 6px; border-radius: 3px; background: #f3ece0; }
+  .relaxation-volume input::-moz-range-progress { height: 6px; border-radius: 3px; background: #d8be8d; }
+  .relaxation-volume input::-moz-range-thumb { width: 12px; height: 12px; border: 1px solid #a78c56; border-radius: 50%; background: #e6cc96; }
+}
+.relaxation-start { margin-top: 1px; }
+
+.relaxation-countdown {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  width: min(100%, 300px);
+}
+.relaxation-countdown strong { color: var(--practice-ink); font-size: 1.65rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.relaxation-countdown progress { width: 100%; height: 8px; overflow: hidden; border: 0; border-radius: 4px; background: #f0e9dc; accent-color: #c5a56c; }
+.relaxation-countdown progress::-webkit-progress-bar { background: #f0e9dc; }
+.relaxation-countdown progress::-webkit-progress-value { background: #c5a56c; }
+
+.relaxation-stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  width: min(100%, 495px);
+  padding: 15px 0 7px;
+}
+.relaxation-instruction { display: grid; gap: 6px; }
+.relaxation-instruction h2, .relaxation-end h2 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.35; }
+.relaxation-instruction p { margin: 0; color: var(--practice-secondary); line-height: 1.65; }
+.relaxation-stage .relaxation-step, .relaxation-stage .relaxation-track-name { color: #80643d; font-size: var(--fs-sm); }
+.relaxation-breath-cue { margin: 0; color: #785a31; font-weight: 650; }
+.relaxation-timer-actions { margin-top: 2px; }
+.relaxation-quiet, .relaxation-credits, .relaxation-sources, .relaxation-alert { color: var(--practice-secondary); font-size: var(--fs-sm); line-height: 1.58; }
+.relaxation-quiet { margin: 0; }
+.relaxation-credits { margin: 10px auto 0; overflow-wrap: anywhere; }
+.relaxation-alert { margin: 0; color: #864835; }
+
+.relaxation-end { margin-top: 22px; }
+.relaxation-end .relaxation-quiet { max-width: 35em; }
+.relaxation-note {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 450px);
+  text-align: left;
+  color: var(--practice-ink);
+  font-size: var(--fs-sm);
+}
+.relaxation-note textarea { min-height: 74px; border-color: var(--practice-line); background: #fffefa; }
+.relaxation-sources {
+  width: min(100%, 530px);
+  margin: 14px auto 0;
+  border-top: 1px solid var(--practice-line);
+  text-align: left;
+}
+.relaxation-sources summary {
+  width: fit-content;
+  min-height: 44px;
+  margin: 0 auto;
+  padding-block: 10px;
+  cursor: pointer;
+  color: var(--practice-ink);
+  font-weight: 600;
+}
+.relaxation-sources p { margin: 2px 0 5px; }
+.relaxation-sources ul { margin: 0; padding-left: 1.2em; }
+.relaxation-sources li + li { margin-top: 3px; }
+.relaxation-sources a, .relaxation-credits a { color: #77582d; overflow-wrap: anywhere; }
+
+@media (max-width: 540px) {
+  .relaxation-ready, .relaxation-active, .relaxation-end { gap: 13px; }
+  .relaxation-player[data-method="music"] .relaxation-cover { display: none; }
+  .relaxation-tracks { grid-template-columns: minmax(0, 1fr); }
+  .relaxation-track > span { min-height: 54px; padding: 6px 10px; }
+  .relaxation-stage { padding-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relaxation-breath.with-motion { transition: none; transform: none; }
+}

@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "key": "breathing",
+      "title": "跟着气息，慢慢来",
+      "subtitle": "温和呼吸",
+      "icon": "rest",
+      "version": 1,
+      "durations": [
+        60,
+        180,
+        300
+      ],
+      "default_duration": 300,
+      "mode": "breathing",
+      "overview": "心里急、想先慢下来时，可以坐稳，给自然呼吸留一点时间。",
+      "preparation": [
+        "找个有支撑的位置坐下，双脚踩地，肩和手放到舒服的位置。"
+      ],
+      "stages": [
+        {
+          "title": "先坐稳",
+          "prompt": "把脚放到地面，肩膀松一点。先照原来的方式呼吸。",
+          "visual": "settle"
+        },
+        {
+          "title": "找到舒服的节奏",
+          "prompt": "轻轻吸进来，再缓缓呼出去。气息到哪里舒服就到哪里。",
+          "visual": "breath"
+        },
+        {
+          "title": "跟着自己的呼吸",
+          "prompt": "让气息自然进出。节拍太慢或太快时，按自己的速度继续。",
+          "visual": "breath"
+        },
+        {
+          "title": "慢慢回到周围",
+          "prompt": "感觉脚踩着地面，抬眼看看身边。准备好了再起身。",
+          "visual": "settle"
+        }
+      ],
+      "stop_instructions": "如果头晕或气短，暂停节拍，回到自然呼吸。",
+      "practice_note": "NHS 建议在舒适的姿势下轻柔呼吸，并将约 5 分钟的练习融入日常。想先试一试，可以从短时长开始。",
+      "sources": [
+        {
+          "label": "NHS · Breathing exercises for stress",
+          "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+          "checked_on": "2026-11-09",
+          "last_reviewed_date": "2026-06-12",
+          "date_note": "网页只给最后审核日，未给原始发布日期。"
+        }
+      ],
+      "review_status": "已做内部来源核对；未独立专业评审",
+      "checked_on": "2026-11-21"
+    },
+    {
+      "key": "grounding",
+      "title": "看看此刻，就在这里",
+      "subtitle": "感官落地练习",
+      "icon": "eye",
+      "version": 1,
+      "durations": [
+        60,
+        180,
+        300
+      ],
+      "default_duration": 180,
+      "mode": "grounding",
+      "overview": "脑子很忙时，看看、摸摸、听听身边的事物，把注意带回眼前。",
+      "preparation": [
+        "可以睁着眼坐着。从眼前的一样东西或脚底的触感开始。"
+      ],
+      "stages": [
+        {
+          "title": "感觉脚下的支撑",
+          "prompt": "双脚轻轻踩住地面，留意哪一处接触最明显。",
+          "visual": "touch"
+        },
+        {
+          "title": "看见一样东西",
+          "prompt": "看看一个小物件的颜色和形状，比如杯沿的弧度。也可以先看图里的一个细节。",
+          "visual": "see"
+        },
+        {
+          "title": "留意一种触感",
+          "prompt": "摸摸衣袖或扶手，感受它的温度、粗细或软硬。也可以只感受脚底。",
+          "visual": "touch"
+        },
+        {
+          "title": "听一听周围",
+          "prompt": "留意身边的一点声音，或再看一样东西。准备好后，选一件接下来能做的小事。",
+          "visual": "hear"
+        }
+      ],
+      "stop_instructions": "可以跳过让你不舒服的感官提示，留在感觉自在的那个动作。",
+      "practice_note": "WHO 压力管理指南建议感受身体和周围环境，帮助把注意放回当下。星伴用看、触、听的短提示带你练习，顺序随计时推进。",
+      "sources": [
+        {
+          "label": "WHO · Doing What Matters in Times of Stress",
+          "url": "https://www.who.int/publications/i/item/9789240003927",
+          "checked_on": "2026-11-21"
+        },
+        {
+          "label": "NHS inform · Grounding exercises",
+          "url": "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "review_status": "已做内部来源核对；未独立专业评审",
+      "checked_on": "2026-11-21"
+    },
+    {
+      "key": "mindfulness",
+      "title": "留一会儿，给自己",
+      "subtitle": "正念入门",
+      "icon": "parent",
+      "version": 1,
+      "durations": [
+        60,
+        180,
+        300
+      ],
+      "default_duration": 180,
+      "mode": "mindfulness",
+      "overview": "正念是留意此刻的感觉。思绪走远时，轻轻把注意带回一个落脚点。",
+      "preparation": [
+        "挑一个舒服的注意点，比如脚底的触感、眼前的物品，或自然进出的呼吸。"
+      ],
+      "stages": [
+        {
+          "title": "选一个注意点",
+          "prompt": "让视线落在一个物件上，或留意脚底靠着地面的感觉。",
+          "visual": "settle"
+        },
+        {
+          "title": "在这里待一会儿",
+          "prompt": "感受刚才选的一个细节，比如接触的位置、颜色，或气息经过时的感觉。",
+          "visual": "notice"
+        },
+        {
+          "title": "发现走神，再回来",
+          "prompt": "注意到想法出现时，心里说一句“我在想事情”，再回到刚才选的注意点。",
+          "visual": "thought"
+        },
+        {
+          "title": "给感受留一点时间",
+          "prompt": "看看现在感觉如何。慢慢活动手指，愿意时再看看周围。",
+          "visual": "settle"
+        }
+      ],
+      "stop_instructions": "关注身体不舒服时，可以改看眼前的物件，也可以先停一停。",
+      "practice_note": "Dykens 等对 243 位发育障碍儿童母亲开展的研究包含六周团体正念练习。这里用“留意当下、走神后再回来”两个动作做短时入门。",
+      "sources": [
+        {
+          "label": "Dykens 等 · 照护者正念随机对照研究（Pediatrics，2014）",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25049350/",
+          "checked_on": "2026-11-21"
+        },
+        {
+          "label": "NHS · Mindfulness",
+          "url": "https://www.nhs.uk/mental-health/self-help/tips-and-support/mindfulness/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "review_status": "已做内部来源核对；未独立专业评审",
+      "checked_on": "2026-11-21"
+    },
+    {
+      "key": "muscle",
+      "title": "从双手开始，松一点",
+      "subtitle": "温和肌肉放松",
+      "icon": "training",
+      "version": 1,
+      "durations": [
+        60,
+        180,
+        300
+      ],
+      "default_duration": 180,
+      "mode": "muscle",
+      "overview": "手和肩膀紧绷时，试试轻轻用一点力，再慢慢松下来。",
+      "preparation": [
+        "让椅背托住身体，保持自然呼吸。选择舒服的部位练习。"
+      ],
+      "stages": [
+        {
+          "title": "让手有地方落下",
+          "prompt": "手放腿上或身侧，感觉椅子托住身体，气息自然进出。",
+          "visual": "settle"
+        },
+        {
+          "title": "把手指松开",
+          "prompt": "松开双手，放回腿上。留意手指和前臂的感觉。",
+          "visual": "hands",
+          "tighten": {
+            "title": "轻轻握一下",
+            "prompt": "双手轻轻握住几秒，继续自然呼吸。"
+          }
+        },
+        {
+          "title": "让肩膀落下",
+          "prompt": "把肩膀放下来，试着感受颈肩有没有一点变化。",
+          "visual": "shoulders",
+          "tighten": {
+            "title": "肩膀轻抬一点",
+            "prompt": "在舒服的范围内稍微抬肩，继续自然呼吸。"
+          }
+        },
+        {
+          "title": "安静坐一会儿",
+          "prompt": "手自然放下，下巴松一点。准备好了，就抬眼看看周围。",
+          "visual": "settle"
+        }
+      ],
+      "stop_instructions": "受伤或疼痛的部位可以跳过，感觉不舒服就停下。",
+      "practice_note": "成人研究评估过约 20 分钟的渐进式肌肉放松。这里选取双手和肩部，以轻微用力、松开、感受变化三个动作做简短练习。",
+      "sources": [
+        {
+          "label": "Toussaint 等 · 渐进式肌肉放松随机研究（2021）",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34306146/",
+          "checked_on": "2026-11-21"
+        },
+        {
+          "label": "NHS inform · Progressive muscle relaxation",
+          "url": "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/progressive-muscle-relaxation/",
+          "checked_on": "2026-11-09"
+        }
+      ],
+      "review_status": "已做内部来源核对；未独立专业评审",
+      "checked_on": "2026-11-21"
+    }
+  ],
+  "note": "面向成年照护者的自助体验；不代替专业支持，不判断练习成效。"
+}

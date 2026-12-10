@@ -1,0 +1,128 @@
+/**
+ * 设置项对应的可视结果。
+ *
+ * 只在这里改外观，业务页面不再各写一份：
+ * - data-palette   两套暖色配色
+ * - data-contrast  高对比
+ * - data-density   疏密
+ * - data-focus-ring 键盘焦点
+ * - data-touch     点击区域
+ *
+ * 约束：任何一项都不能改变内容、题目、选项顺序或计分；
+ * 也不能把正文颜色调成与背景对比不足的低值。
+ */
+
+/* ---------- 顶部上下文栏的高度 ---------- */
+/* 设置页左侧索引靠它算 sticky 的落点。
+   栏本身是 sticky 的，桌面实测底边 69px；窄屏 padding 变小，高度跟着变。
+   只用于算间距，不改变栏本身。 */
+:root { --settings-topbar: 69px; }
+@media (max-width: 1000px) { :root { --settings-topbar: 65px; } }
+@media (max-width: 420px) { :root { --settings-topbar: 61px; } }
+
+/* ---------- 配色：清透白 ---------- */
+/* 只换底色、卡片和主色，文字仍保持不低于 4.5:1 的对比。 */
+:root[data-palette="paper"] {
+  --bg: #fbfbf8;
+  --bg-sunk: #f4f2ec;
+  --fg: #3f342b;
+  --fg-soft: #5d5045;
+  --muted: #6b5c4f;
+  --card: #ffffff;
+  --primary: #6f5a3e;
+  --primary-strong: #53422d;
+  --primary-fill: #f5ead7;
+  --primary-hover: #ecdcbf;
+  --primary-tint: #f8f1e4;
+  --primary-line: #ab9070;
+  --accent: #f1eade;
+  --border: #e7e1d5;
+  --border-strong: #c8bba5;
+}
+
+/* ---------- 高对比 ---------- */
+/* 加深文字与边框；不改变主色含义，也不把提示条变成纯黑块。 */
+:root[data-contrast="high"] {
+  --fg: #241c15;
+  --fg-soft: #34291f;
+  --muted: #4a3d31;
+  --border: #b8a992;
+  --border-strong: #8d7c63;
+  --primary-strong: #3f2f1d;
+  --primary-line: #7e6a4d;
+  --ok: #234a3c;
+  --warn: #5d3f10;
+  --danger: #7d2c25;
+  --info: #274a55;
+}
+:root[data-contrast="high"] .panel,
+:root[data-contrast="high"] .stat,
+:root[data-contrast="high"] nav a {
+  border-width: 1px;
+}
+:root[data-contrast="high"] .muted { color: var(--fg-soft); }
+:root[data-contrast="high"] .demo-flag { color: #4a2f06; border-color: #9c7a35; }
+
+/* ---------- 疏密 ---------- */
+:root[data-density="comfortable"] {
+  --density-space: 1.25;
+  --density-row: 14px;
+}
+:root[data-density="standard"] {
+  --density-space: 1;
+  --density-row: 10px;
+}
+:root[data-density="compact"] {
+  --density-space: 0.8;
+  --density-row: 6px;
+}
+
+:root[data-density="comfortable"] .panel { padding: calc(var(--sp-4) * 1.25) calc(var(--sp-5) * 1.25); }
+:root[data-density="compact"] .panel { padding: var(--sp-3) var(--sp-4); }
+
+:root[data-density="comfortable"] ul.plain > li,
+:root[data-density="comfortable"] ol.plain > li { padding: 18px 0; }
+:root[data-density="compact"] ul.plain > li,
+:root[data-density="compact"] ol.plain > li { padding: 8px 0; }
+
+:root[data-density="comfortable"] table.data th,
+:root[data-density="comfortable"] table.data td { padding: 14px 12px; }
+:root[data-density="compact"] table.data th,
+:root[data-density="compact"] table.data td { padding: 6px 10px; }
+
+:root[data-density="compact"] .page-head { margin-bottom: var(--sp-4); }
+:root[data-density="compact"] .panel { margin-bottom: var(--sp-3); }
+:root[data-density="comfortable"] .panel { margin-bottom: var(--sp-5); }
+
+/* ---------- 键盘焦点：始终显示 ---------- */
+/* 只在键盘操作时出现，鼠标点击不闪外框。 */
+:root[data-focus-ring="always"] a:focus-visible,
+:root[data-focus-ring="always"] button:focus-visible,
+:root[data-focus-ring="always"] input:focus-visible,
+:root[data-focus-ring="always"] select:focus-visible,
+:root[data-focus-ring="always"] textarea:focus-visible,
+:root[data-focus-ring="always"] summary:focus-visible,
+:root[data-focus-ring="always"] [tabindex]:focus-visible {
+  outline: 3px solid var(--primary-strong);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- 点击区域放大 ---------- */
+:root[data-touch="large"] button,
+:root[data-touch="large"] .btn { min-height: 48px; padding-block: 12px; }
+:root[data-touch="large"] .chip { min-height: 44px; }
+:root[data-touch="large"] input[type="text"],
+:root[data-touch="large"] input[type="number"],
+:root[data-touch="large"] input[type="search"],
+:root[data-touch="large"] input[type="date"],
+:root[data-touch="large"] select,
+:root[data-touch="large"] textarea { min-height: 48px; }
+:root[data-touch="large"] .sidebar nav a,
+:root[data-touch="large"] .mobile-menu nav a { min-height: 52px; }
+/* 放大的只是可点区域，字号不跟着涨，避免按钮文字换行。 */
+:root[data-touch="large"] button.small { min-height: 40px; }
+
+@media print {
+  :root[data-density] .panel { padding: revert; margin-bottom: revert; }
+}

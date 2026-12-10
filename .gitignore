@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite-cache/
+coverage/
+logs/
+*.log
+.env*
+*.key
+*.pem
+*.pfx
+*.p12
+Thumbs.db
+.DS_Store
+
