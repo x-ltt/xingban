@@ -1,3 +1,5 @@
+import { forumFetch } from '../lib/forumFetch';
+
 export const KNOWLEDGE_POST_TOPICS = ['生活经验', '家校沟通', '亲子活动', '家长互助'] as const;
 export type KnowledgePostTopic = (typeof KNOWLEDGE_POST_TOPICS)[number];
 
@@ -29,13 +31,13 @@ async function readResponse<T>(response: Response, errorMessage: string): Promis
 }
 
 export async function listKnowledgePosts(signal?: AbortSignal): Promise<KnowledgePost[]> {
-  const response = await fetch(endpoint, { cache: 'no-store', signal });
+  const response = await forumFetch(endpoint, { cache: 'no-store', signal });
   const { posts } = await readResponse<{ posts: KnowledgePost[] }>(response, '家长分享暂时无法打开，请稍后重试。');
   return posts;
 }
 
 export async function getKnowledgePost(id: string, signal?: AbortSignal): Promise<KnowledgePost | null> {
-  const response = await fetch(endpoint + '/' + encodeURIComponent(id), { cache: 'no-store', signal });
+  const response = await forumFetch(endpoint + '/' + encodeURIComponent(id), { cache: 'no-store', signal });
   if (response.status === 404) return null;
   const { post } = await readResponse<{ post: KnowledgePost }>(response, '这篇分享暂时无法打开，请稍后重试。');
   return post;
@@ -43,7 +45,7 @@ export async function getKnowledgePost(id: string, signal?: AbortSignal): Promis
 
 export async function publishKnowledgePost(draft: KnowledgePostDraft): Promise<KnowledgePost> {
   const errorMessage = '分享暂时无法发布，请保留这篇内容并重试。';
-  const response = await fetch(endpoint, {
+  const response = await forumFetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(draft),

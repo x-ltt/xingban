@@ -15,6 +15,7 @@
  * - 键盘可打开/关闭面板，提供不用拖动的停靠位置选择；
  * - 快捷动作留在本机，自由输入由本机对话接口处理。
  */
+import { hostedExperience } from '../lib/runtime';
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useDemo } from '../stores/demo';
@@ -560,6 +561,12 @@ async function sendChat(text: string, shortcut: boolean, spokenRequest = false) 
     : shortcut ? localReply(text, context) : basicPetReply(text, context);
   if (reply) {
     speakReply(addLocalReply(session, reply, path, lastReply));
+    return;
+  }
+
+  if (hostedExperience) {
+    session.notice = '点点正在使用站内问答。';
+    speakReply(addLocalReply(session, localReply(text, context), path));
     return;
   }
 

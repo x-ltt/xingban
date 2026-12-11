@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { forumFetch } from '../lib/forumFetch';
 import { computed, onMounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import KnowledgeReadingSections from '../components/KnowledgeReadingSections.vue';
@@ -54,7 +55,7 @@ async function loadPosts() {
 
 async function loadDiscussionActivity() {
   try {
-    const response = await fetch('/api/knowledge/discussion-activity', { cache: 'no-store' });
+    const response = await forumFetch('/api/knowledge/discussion-activity', { cache: 'no-store' });
     if (response.ok) {
       const data = await response.json() as { counts?: Record<string, number> };
       if (data.counts) discussionCounts.value = data.counts;

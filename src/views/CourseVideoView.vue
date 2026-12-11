@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
+import { hostedExperience } from '../lib/runtime';
 import { COURSE_VIDEOS } from '../data/courseVideos';
 import { townActivity } from '../data/town';
 import { useDemo } from '../stores/demo';
@@ -10,9 +11,9 @@ import Icon from '../ui/Icon.vue';
 const route = useRoute();
 const store = useDemo();
 const smallScreen = window.matchMedia('(max-width: 600px)');
-const openInSource = ref(smallScreen.matches);
+const openInSource = ref(hostedExperience || smallScreen.matches);
 function updatePlayer(event: MediaQueryListEvent) {
-  openInSource.value = event.matches;
+  openInSource.value = hostedExperience || event.matches;
 }
 onMounted(() => smallScreen.addEventListener('change', updatePlayer));
 onBeforeUnmount(() => smallScreen.removeEventListener('change', updatePlayer));

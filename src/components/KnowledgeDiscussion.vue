@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { forumFetch } from '../lib/forumFetch';
+import { hostedExperience } from '../lib/runtime';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 interface ForumComment {
@@ -78,7 +80,7 @@ function rememberComment(id: string, token: string) {
 }
 
 async function request<T>(url: string, fallback: string, payload?: object): Promise<T> {
-  const response = await fetch(url, payload ? {
+  const response = await forumFetch(url, payload ? {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -235,7 +237,7 @@ onBeforeUnmount(() => { articleVersion += 1; });
       <p v-if="writeError" class="discussion-error" role="alert">{{ writeError }}</p>
       <p v-if="notice" class="discussion-notice" role="status">{{ notice }}</p>
       <div class="discussion-submit">
-        <p>留言保存在本机星伴。</p>
+        <p>{{ hostedExperience ? '留言保存在当前浏览器。' : '留言保存在本机星伴。' }}</p>
         <button type="submit" class="primary" :disabled="busy || !draft.trim() || !nickname" data-pet-avoid>
           {{ replyTarget ? '发布回复' : '发布留言' }}
         </button>

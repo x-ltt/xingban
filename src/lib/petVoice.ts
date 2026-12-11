@@ -1,4 +1,5 @@
 import { ref } from 'vue';
+import { hostedExperience } from './runtime';
 
 interface RecognitionResult {
   isFinal: boolean;
@@ -7,6 +8,7 @@ interface RecognitionResult {
 
 interface Recognition {
   lang: string;
+  processLocally?: boolean;
   continuous: boolean;
   interimResults: boolean;
   onresult: ((event: { results: ArrayLike<RecognitionResult> }) => void) | null;
@@ -44,6 +46,8 @@ export function usePetVoice(
   browser: VoiceWindow | undefined = typeof window === 'undefined' ? undefined : window as unknown as VoiceWindow,
 ) {
   const RecognitionConstructor = browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition;
+  const canListen = Boolean(RecognitionConstructor &&
+    (!hostedExperience || 'processLocally' in RecognitionConstructor.prototype));
   const synth = browser?.speechSynthesis;
   const Utterance = browser?.SpeechSynthesisUtterance;
   const state = ref<RecognitionState>('idle');
@@ -67,9 +71,13 @@ export function usePetVoice(
     next.lang = 'zh-CN';
     next.rate = 0.9;
     next.volume = getVolume();
-    const voices = synth.getVoices();
+    const voices = synth.getVoices().filter(voice => !hostedExperience || voice.localService);
     next.voice = voices.find((voice) => /^zh[-_]cn$/i.test(voice.lang))
       ?? voices.find((voice) => /^zh(?:[-_]|$)/i.test(voice.lang)) ?? null;
+    if (hostedExperience && !next.voice) {
+      notice.value = noPlayback;
+      return;
+    }
     function finish() {
       if (utterance !== next) return;
       utterance = undefined;
@@ -106,13 +114,14 @@ export function usePetVoice(
       }
       return;
     }
-    if (!RecognitionConstructor) return;
+    if (!RecognitionConstructor || !canListen) return;
     stopSpeech();
     notice.value = '';
     const current = new RecognitionConstructor();
     recognition = current;
     state.value = 'listening';
     current.lang = 'zh-CN';
+    if (hostedExperience) current.processLocally = true;
     current.continuous = false;
     current.interimResults = false;
     let transcript = '';
@@ -146,7 +155,7 @@ export function usePetVoice(
   }
 
   return {
-    canListen: Boolean(RecognitionConstructor),
+    canListen,
     canSpeak: Boolean(synth && Utterance),
     state,
     speaking,

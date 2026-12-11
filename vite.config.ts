@@ -10,8 +10,13 @@ import { knowledgeForum } from './server/knowledge-forum.mjs';
 // node_modules 是指向现用依赖目录的 junction，链接本身并不让目标只读。
 // Vite 默认把依赖预构建缓存写到 node_modules/.vite —— 那会直接写进现用程序目录。
 // 因此这里把所有可写路径都显式指向候选目录内部，现用目录只读使用。
-export default defineConfig({
-  plugins: [vue(), diandianChat(), knowledgeForum()],
+export default defineConfig(({ mode }) => ({
+  plugins: [vue(), ...(mode === 'hosted' ? [{
+    name: 'xingban-hosted-title',
+    transformIndexHtml(html: string) {
+      return html.replace(/<title>.*?<\/title>/, '<title>SERA·星伴 — 公开体验版</title>');
+    },
+  }] : [diandianChat(), knowledgeForum()])],
   cacheDir: '.vite-cache',
   // 本机该目录的 deps_temp_* 子目录写入被策略拒绝；
   // 关闭依赖预构建发现，直接让浏览器按 ESM 加载依赖，
@@ -35,4 +40,4 @@ export default defineConfig({
     sourcemap: false,
     emptyOutDir: true,
   },
-});
+}));

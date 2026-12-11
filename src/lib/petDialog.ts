@@ -1,3 +1,4 @@
+import { hostedExperience } from './runtime';
 /**
  * 站内问答（第二批三·C）。
  *
@@ -325,7 +326,7 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
   const child = inChildSpace(ctx);
   if (/^(?:点点|你|星伴)?(?:都|还)?(?:有什么(?:功能|用处)|能做什么|能干什么|会做什么|可以做什么|功能介绍|怎么用)$/.test(question)) {
     if (child) return basicReply('你可以跟我说话、一起玩，或者问我这一步怎么做。', [ACT.play], 'capabilities');
-    return basicReply('你可以问我日期、找星伴里的活动或报告，也可以和我聊天。想查新消息的话，可以直接说「帮我联网查」。', [COURSES, ACT.play], 'capabilities');
+    return basicReply(hostedExperience ? '你可以问我日期、找星伴里的活动或报告，也可以请我陪你练习。' : '你可以问我日期、找星伴里的活动或报告，也可以和我聊天。想查新消息的话，可以直接说「帮我联网查」。', [COURSES, ACT.play], 'capabilities');
   }
   const isSiteQuestion = /星伴|站内|平台里/.test(question);
   const externalSearch = /(?:联网|上网|网上|百度).{0,6}(?:查|搜|找|核实|看看)|(?:帮我|请|给我)(?:再)?联网|搜索网页/;
