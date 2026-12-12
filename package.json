@@ -1,25 +1,34 @@
 {
-  "name": "xingban-candidate-frontend",
-  "version": "0.1.0",
+  "name": "tongyu-family",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SERA·星伴 整平台候选体验版（第6阶段第一批，独立候选实现，不改现用程序）",
+  "description": "童屿同行，面向孤独症儿童家庭的情境化沟通与生活支持系统",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5178",
+    "dev": "vite --host 127.0.0.1 --port 5179",
+    "start": "vite preview --host 127.0.0.1 --port 5178 --strictPort",
     "build": "vue-tsc --noEmit && vite build",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:notes": "node evaluation/train-note.mjs --check && node evaluation/note-blind.mjs replay A && node evaluation/note-release.mjs check GHI && node evaluation/check-note.mjs",
+    "test:eval": "vitest run --config evaluation/vitest.config.ts",
+    "verify": "npm test && npm run typecheck && npm run build && npm run test:eval && npm run test:notes && npm run test:e2e"
   },
   "dependencies": {
     "pinia": "^3.0.3",
     "vue": "^3.5.22",
-    "vue-router": "^4.6.3"
+    "vue-router": "^4.6.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
     "@vitejs/plugin-vue": "^6.0.1",
+    "fake-indexeddb": "6.2.9",
     "typescript": "^5.9.3",
     "vite": "^7.1.9",
-    "vitest": "^3.2.4",
+    "vitest": "5.1.2",
     "vue-tsc": "^3.1.1"
   }
 }

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useDemo } from '../../stores/demo';
+import { useGameSession } from '../../town/gameSession';
 import Icon from '../../ui/Icon.vue';
 
 interface Point { x: number; y: number }
-const store = useDemo();
+const { store, familyGame } = useGameSession();
 const route = useRoute();
 const shared = computed(() => route.query.mode === 'together');
 const activePointer = ref<number | null>(null);
@@ -185,7 +185,7 @@ watch(shared, () => {
     <div v-if="finished" class="draw-together">
       <strong>也可以和家人一起画</strong>
       <p>拿张纸，你先画一笔，然后把笔递给家人。你们可以一起画出一条路。</p>
-      <RouterLink :to="{ name: 'course-card', params: { code: shared ? 'C03-A06' : 'C03-A05' } }">看陪伴做法 <Icon name="arrow" :size="16" /></RouterLink>
+      <RouterLink v-if="!familyGame" :to="{ name: 'course-card', params: { code: shared ? 'C03-A06' : 'C03-A05' } }">看陪伴做法 <Icon name="arrow" :size="16" /></RouterLink>
     </div>
   </section>
 </template>

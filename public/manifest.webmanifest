@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "童屿同行",
+  "short_name": "童屿同行",
+  "description": "面向孤独症儿童家庭的情境化沟通与生活支持系统",
+  "lang": "zh-CN",
+  "start_url": "/#/family",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff9ef",
+  "theme_color": "#fff9ef",
+  "icons": [
+    { "src": "/brand/tongyu-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/tongyu-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -215,7 +215,8 @@ describe('复核05-5 保存失败语义', () => {
 describe('复核05-6 R3 起点可比性', () => {
   it('本期条件一致但起点未知 → 不能与起点对照', async () => {
     const { compareToBaseline, assessComparability } = await import('../src/lib/charts');
-    const key = 'm|家里|v|a|calm|s';
+    // v2 denotes an explicitly confirmed answer; legacy calm may be an old default.
+    const key = 'v2:m|家里|v|a|calm|s';
     const cmp = assessComparability([key, key]);
     expect(cmp.comparable).toBe(true);          // 本期一致
     const base = compareToBaseline(key, null);

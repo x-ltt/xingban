@@ -1,5 +1,5 @@
-import { assessComparability, CONDITION_FIELDS, isKnownCondition } from './charts';
-import { isObservedReviewStep, reviewEvidenceConditionKey, type ReviewEvidence } from './reviewHighlights';
+import { assessComparability } from './charts';
+import { isObservedReviewStep, reviewContextKey, reviewEvidenceConditionKey, type ReviewEvidence } from './reviewHighlights';
 
 export interface ReviewChartSeries {
   key: string;
@@ -27,11 +27,11 @@ export function buildReviewChartSeries(
   const groups = new Map<string, ReviewEvidence[]>();
   for (const record of evidence) {
     if (record.planVersion !== planVersion || !record.steps.some(isObservedReviewStep)) continue;
-    const stepDefinition = [...record.steps].sort((a, b) => a.stepIndex - b.stepIndex)
-      .map(step => [step.stepIndex, step.stepLabel]);
-    const key = JSON.stringify([record.goalId, record.activityCode, stepDefinition]);
+    const key = reviewContextKey(record);
     const group = groups.get(key);
-    if (group) group.push(record);
+    if (group) {
+      if (!group.some(previous => previous.id === record.id)) group.push(record);
+    }
     else groups.set(key, [record]);
   }
 
@@ -42,17 +42,13 @@ export function buildReviewChartSeries(
     group.sort((a, b) => a.observedAt.localeCompare(b.observedAt));
     const first = group[0];
     const conditionKeys = group.map(reviewEvidenceConditionKey);
-    const completeKeys = conditionKeys.every(key => {
-      const fields = key.split('|');
-      return fields.length === CONDITION_FIELDS.length && fields.every(isKnownCondition);
-    });
     series.push({
       key,
       goalId: first.goalId,
       activityCode: first.activityCode,
       records: group.length > 3 ? [first, ...group.slice(-2)] : group,
       totalCount: group.length,
-      comparable: completeKeys && assessComparability(conditionKeys).comparable,
+      comparable: assessComparability(conditionKeys).comparable,
     });
   }
   return series;

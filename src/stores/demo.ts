@@ -319,7 +319,7 @@ export const useDemo = defineStore('demo', {
 
     exportSnapshot(): string {
       return JSON.stringify({
-        _说明: 'SERA·星伴本机状态导出，包含体验档案及使用者在这台设备上填写的内容。',
+        _说明: '童屿同行合成演示状态导出，包含体验档案及使用者在这台设备上填写的内容。',
         _导出时间: new Date().toISOString(),
         _保存状态: this.saveState.status,
         _保存错误: this.saveState.error,

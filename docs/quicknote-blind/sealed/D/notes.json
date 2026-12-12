@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "D001",
+    "text": "一到水池边他就问：“小鱼晚上也睡觉吗？”我说“咱们回去查查”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "小鱼晚上也睡觉吗？",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“咱们回去查查”",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D002",
+    "text": "我正收桌子，孩子说“给我留张报纸吧”，我挑了张干净的留给她。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "给我留张报纸吧",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我挑了张干净的留给她",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D003",
+    "text": "她把橡皮切成两半，说“这半给你”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她把橡皮切成两半",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这半给你",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D004",
+    "text": "“我还差一颗星星。”刚才他跟我说的。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我还差一颗星星。",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D005",
+    "text": "孩子问“能把我的小凳子借给他吗”，我说“你自己决定就好”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "能把我的小凳子借给他吗",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“你自己决定就好”",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D006",
+    "text": "她举着旧牙刷说“这个拿来刷鞋行不行”，我找了双旧鞋给她试。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她举着旧牙刷",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这个拿来刷鞋行不行",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我找了双旧鞋给她试",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D007",
+    "text": "他先说“玩接龙”，游戏开始前改口说“还是玩捉迷藏”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "玩接龙",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "还是玩捉迷藏",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D008",
+    "text": "外面下冰雹了，她用手捂着嘴，小声问“玻璃会碎吗？”",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她用手捂着嘴",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "玻璃会碎吗？",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D009",
+    "text": "我说“你选一条路吧”，儿子指着左边说“走这条，有花”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“你选一条路吧”",
+        "source": "成人自述"
+      },
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "儿子指着左边",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "走这条，有花",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D010",
+    "text": "她递给我一团毛线，说“你拿住头儿”，我捏住了线头。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她递给我一团毛线",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "你拿住头儿",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我捏住了线头",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D011",
+    "text": "哥哥刚出门，他就朝门外喊：“帮我带根玉米！”",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "帮我带根玉米！",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D012",
+    "text": "他问我“刚才那句什么意思”，我把歌词又念了一次。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "刚才那句什么意思",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把歌词又念了一次",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D013",
+    "text": "我问她“要帮忙不”，她说“不用”，过会儿又说“你帮我扶住这边”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问她“要帮忙不”",
+        "source": "成人自述"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "不用",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "你帮我扶住这边",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D014",
+    "text": "小姑娘朝窗外挥了挥手，说“月亮明天见”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "小姑娘朝窗外挥了挥手",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "月亮明天见",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D015",
+    "text": "她说“放低一点，我够不到”，我把话筒架往下调了调。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "放低一点，我够不到",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把话筒架往下调了调",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D016",
+    "text": "他往自己的影子上跳了两下，喊“我踩到啦！”",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他往自己的影子上跳了两下",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我踩到啦！",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D017",
+    "text": "做手工时孩子说：“你等我说好再松手。”我一直按着纸板。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "你等我说好再松手。",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我一直按着纸板",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D018",
+    "text": "我问儿子“还看吗”，他说“存起来，周末看”。我按了收藏。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问儿子“还看吗”",
+        "source": "成人自述"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "存起来，周末看",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我按了收藏",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D019",
+    "text": "她侧过身子跟我说“从这里能看到火车”，我也往那边看了一眼。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她侧过身子",
+        "source": "成人观察"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "从这里能看到火车",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我也往那边看了一眼",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D020",
+    "text": "晾衣服时她说“我负责找一对一对的”，我把袜子都留给她了。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我负责找一对一对的",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把袜子都留给她了",
+        "source": "成人自述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D021",
+    "text": "买菜回来，葱上那圈皮筋是他自己解开的。",
+    "steps": [
+      "解皮筋"
+    ],
+    "expected": [
+      {
+        "subject": "解皮筋",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "解皮筋",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "解皮筋",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D022",
+    "text": "她今天没叫人帮忙，自己把护耳的松紧调好了。",
+    "steps": [
+      "调节护耳"
+    ],
+    "expected": [
+      {
+        "subject": "调节护耳",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "调节护耳",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "调节护耳",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D023",
+    "text": "收环保袋这一项他做完了，谁提醒的没记下来。",
+    "steps": [
+      "收环保袋"
+    ],
+    "expected": [
+      {
+        "subject": "收环保袋",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "收环保袋",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "收环保袋",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D024",
+    "text": "小乌龟的食盆他拿去洗了，已经洗干净。",
+    "steps": [
+      "洗食盆"
+    ],
+    "expected": [
+      {
+        "subject": "洗食盆",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "洗食盆",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "洗食盆",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D025",
+    "text": "我朝车把上的铃铛指了一下，孩子按响了车铃。",
+    "steps": [
+      "按车铃"
+    ],
+    "expected": [
+      {
+        "subject": "按车铃",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "按车铃",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "按车铃",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D026",
+    "text": "只做了个往上提的手势，她就把窗帘绳挂起来了。",
+    "steps": [
+      "挂窗帘绳"
+    ],
+    "expected": [
+      {
+        "subject": "挂窗帘绳",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "挂窗帘绳",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "挂窗帘绳",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D027",
+    "text": "给便当袋贴标签，他把位置弄反了。我口头提醒了下，后来贴好了。",
+    "steps": [
+      "给便当袋贴标签"
+    ],
+    "expected": [
+      {
+        "subject": "给便当袋贴标签",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "给便当袋贴标签",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "给便当袋贴标签",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D028",
+    "text": "我在边上提醒她“外面那层也撕掉”，她就把贴膜撕干净了。",
+    "steps": [
+      "撕贴膜"
+    ],
+    "expected": [
+      {
+        "subject": "撕贴膜",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "撕贴膜",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "撕贴膜",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      }
+    ]
+  },
+  {
+    "id": "D029",
+    "text": "我拿自己的手表演示了一下，他照着把自己的表带扣好了。",
+    "steps": [
+      "扣表带"
+    ],
+    "expected": [
+      {
+        "subject": "扣表带",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "扣表带",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "扣表带",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D030",
+    "text": "今天拆牛皮纸袋我先拆了一个给她看，她学着拆开了剩下的两个。",
+    "steps": [
+      "拆纸袋"
+    ],
+    "expected": [
+      {
+        "subject": "拆纸袋",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "拆纸袋",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "拆纸袋",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D031",
+    "text": "给行李箱套防尘罩挺费力的，最后我和他一起套上了。",
+    "steps": [
+      "套防尘罩"
+    ],
+    "expected": [
+      {
+        "subject": "套防尘罩",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "套防尘罩",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "套防尘罩",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D032",
+    "text": "我托着盆底，她抱着盆沿，我们一起把水盆端进了浴室。",
+    "steps": [
+      "端水盆"
+    ],
+    "expected": [
+      {
+        "subject": "端水盆",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "端水盆",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "端水盆",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D033",
+    "text": "拼装小风车，他装了两遍，扇叶始终没装上。",
+    "steps": [
+      "安装扇叶"
+    ],
+    "expected": [
+      {
+        "subject": "安装扇叶",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "安装扇叶",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "安装扇叶",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D034",
+    "text": "拉开折叠凳时，我示范过一次，她试了几回终究没拉开。",
+    "steps": [
+      "拉开折叠凳"
+    ],
+    "expected": [
+      {
+        "subject": "拉开折叠凳",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "拉开折叠凳",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "拉开折叠凳",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D035",
+    "text": "贴邮票贴到第四张，他说“让我缓缓”，手上这活儿先暂停。",
+    "steps": [
+      "贴邮票"
+    ],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "让我缓缓",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "贴邮票",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "贴邮票",
+        "field": "outcome",
+        "value": "paused",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      },
+      {
+        "subject": "贴邮票",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D036",
+    "text": "她正在给橘子分瓣，分了几瓣就停下来歇着了。",
+    "steps": [
+      "橘子分瓣"
+    ],
+    "expected": [
+      {
+        "subject": "橘子分瓣",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "橘子分瓣",
+        "field": "outcome",
+        "value": "paused",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "橘子分瓣",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D037",
+    "text": "把相纸放进相册是他自己做完的，合上活页夹是我俩合力完成的。",
+    "steps": [
+      "放入相纸",
+      "合上活页夹"
+    ],
+    "expected": [
+      {
+        "subject": "放入相纸",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "放入相纸",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "放入相纸",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述"
+      },
+      {
+        "subject": "合上活页夹",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "合上活页夹",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "合上活页夹",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D038",
+    "text": "她拿到吸管了，戳开封口我口头提示了下位置，她一下就戳开了。",
+    "steps": [
+      "拿吸管",
+      "戳开封口"
+    ],
+    "expected": [
+      {
+        "subject": "拿吸管",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "拿吸管",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "戳开封口",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "戳开封口",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "戳开封口",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "拿吸管",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D039",
+    "text": "拆快递盒时他自己撕掉了面单，揭胶带试了一下没揭下来。",
+    "steps": [
+      "撕面单",
+      "揭胶带"
+    ],
+    "expected": [
+      {
+        "subject": "撕面单",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "撕面单",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "撕面单",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述"
+      },
+      {
+        "subject": "揭胶带",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "揭胶带",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "揭胶带",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D040",
+    "text": "我指了指地毯的边，她把边角压平了，又独自摆好了靠垫。",
+    "steps": [
+      "压平地毯边角",
+      "摆靠垫"
+    ],
+    "expected": [
+      {
+        "subject": "压平地毯边角",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "压平地毯边角",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "压平地毯边角",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述"
+      },
+      {
+        "subject": "摆靠垫",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "摆靠垫",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "摆靠垫",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D041",
+    "text": "小家伙把一只手搁在额头上，我猜他嫌太阳晃眼。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "小家伙把一只手搁在额头上",
+        "source": "成人观察"
+      },
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "他嫌太阳晃眼",
+        "source": "成人推测"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      }
+    ]
+  },
+  {
+    "id": "D042",
+    "text": "我以为她是来要糖的。她说“我是来倒水的呀”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她是来要糖的",
+        "source": "成人推测"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我是来倒水的呀",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": []
+  },
+  {
+    "id": "D043",
+    "text": "他一会儿看表一会儿看门，我没问他在等什么。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他一会儿看表一会儿看门",
+        "source": "成人观察"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      },
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D044",
+    "text": "我对着电话说“晚点再买”，这句别记成孩子讲的。",
+    "steps": [],
+    "expected": [],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      },
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D045",
+    "text": "导航里传出“前方右转”，孩子抬手指了指右面。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "孩子抬手指了指右面",
+        "source": "成人观察"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      },
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D046",
+    "text": "刚才是我听反了，她明明说的是“别拿走”，没说“拿走”。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "别拿走",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D047",
+    "text": "下次出门前如果他问“回来几点”，我就给他看时刻表。",
+    "steps": [],
+    "expected": [],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      },
+      {
+        "subject": "孩子",
+        "field": "behavior"
+      },
+      {
+        "subject": "成人",
+        "field": "response"
+      },
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D048",
+    "text": "我问她“你在等谁”，她把头扭向一边，没说话。",
+    "steps": [],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问她“你在等谁”",
+        "source": "成人自述"
+      },
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她把头扭向一边",
+        "source": "成人观察"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      },
+      {
+        "subject": "成人",
+        "field": "inference"
+      }
+    ]
+  },
+  {
+    "id": "D049",
+    "text": "他隔着房门说“脏袜子扔篮子里了”，我没进屋确认。",
+    "steps": [
+      "投放脏袜子"
+    ],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "脏袜子扔篮子里了",
+        "source": "孩子原话"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      },
+      {
+        "subject": "投放脏袜子",
+        "field": "opportunity"
+      },
+      {
+        "subject": "投放脏袜子",
+        "field": "outcome"
+      },
+      {
+        "subject": "投放脏袜子",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D050",
+    "text": "我猜她已经把米淘好了，厨房那头我还没过去。",
+    "steps": [
+      "淘米"
+    ],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她已经把米淘好了",
+        "source": "成人推测"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      },
+      {
+        "subject": "淘米",
+        "field": "opportunity"
+      },
+      {
+        "subject": "淘米",
+        "field": "outcome"
+      },
+      {
+        "subject": "淘米",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D051",
+    "text": "刷公交卡那会儿我在收伞，孩子刷没刷上没看清。",
+    "steps": [
+      "刷公交卡"
+    ],
+    "expected": [],
+    "unknown": [
+      {
+        "subject": "刷公交卡",
+        "field": "opportunity"
+      },
+      {
+        "subject": "刷公交卡",
+        "field": "outcome"
+      },
+      {
+        "subject": "刷公交卡",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D052",
+    "text": "等他学会认刻度，想再试试让他自己量水。",
+    "steps": [
+      "量水"
+    ],
+    "expected": [],
+    "unknown": [
+      {
+        "subject": "量水",
+        "field": "opportunity"
+      },
+      {
+        "subject": "量水",
+        "field": "outcome"
+      },
+      {
+        "subject": "量水",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D053",
+    "text": "我教她怎么挽裤脚，特意做了一遍示范。她试没试我不清楚。",
+    "steps": [
+      "挽裤脚"
+    ],
+    "expected": [
+      {
+        "subject": "挽裤脚",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "挽裤脚",
+        "field": "opportunity"
+      },
+      {
+        "subject": "挽裤脚",
+        "field": "outcome"
+      }
+    ]
+  },
+  {
+    "id": "D054",
+    "text": "今天电闸没跳，完全没机会练怎么打电话报修。",
+    "steps": [
+      "打电话报修"
+    ],
+    "expected": [
+      {
+        "subject": "打电话报修",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "打电话报修",
+        "field": "outcome"
+      },
+      {
+        "subject": "打电话报修",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D055",
+    "text": "临时改成吃自助餐，没碰上看菜单点菜的机会。",
+    "steps": [
+      "看菜单点菜"
+    ],
+    "expected": [
+      {
+        "subject": "看菜单点菜",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "看菜单点菜",
+        "field": "outcome"
+      },
+      {
+        "subject": "看菜单点菜",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D056",
+    "text": "小盒子扣上是我看错了，他确实按过几次，最终没扣住。",
+    "steps": [
+      "扣上小盒子"
+    ],
+    "expected": [
+      {
+        "subject": "扣上小盒子",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "扣上小盒子",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "扣上小盒子",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D057",
+    "text": "我以为她没把图册放好，回头确认了一下，她确实自己放回原位了。",
+    "steps": [
+      "放回图册"
+    ],
+    "expected": [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她没把图册放好",
+        "source": "成人推测"
+      },
+      {
+        "subject": "放回图册",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "放回图册",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "放回图册",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      }
+    ]
+  },
+  {
+    "id": "D058",
+    "text": "换床头照片中途歇了一阵，孩子后来接着换，已经全部换完了。",
+    "steps": [
+      "换照片"
+    ],
+    "expected": [
+      {
+        "subject": "换照片",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "换照片",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "换照片",
+        "field": "support"
+      }
+    ]
+  },
+  {
+    "id": "D059",
+    "text": "纠正一下，今天摊桌布我只在旁边说了声“拉直”，孩子照提示摊好了，我没动手。",
+    "steps": [
+      "摊桌布"
+    ],
+    "expected": [
+      {
+        "subject": "摊桌布",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "摊桌布",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      },
+      {
+        "subject": "摊桌布",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "孩子",
+        "field": "expression"
+      }
+    ]
+  },
+  {
+    "id": "D060",
+    "text": "他说“画纸都分好了”。我核实了白纸已经分完，彩纸分没分我不敢确定。",
+    "steps": [
+      "分白纸",
+      "分彩纸"
+    ],
+    "expected": [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "画纸都分好了",
+        "source": "孩子原话"
+      },
+      {
+        "subject": "分白纸",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述"
+      },
+      {
+        "subject": "分白纸",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述"
+      }
+    ],
+    "unknown": [
+      {
+        "subject": "成人",
+        "field": "inference"
+      },
+      {
+        "subject": "分白纸",
+        "field": "support"
+      },
+      {
+        "subject": "分彩纸",
+        "field": "opportunity"
+      },
+      {
+        "subject": "分彩纸",
+        "field": "outcome"
+      },
+      {
+        "subject": "分彩纸",
+        "field": "support"
+      }
+    ]
+  }
+]

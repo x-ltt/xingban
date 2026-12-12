@@ -123,7 +123,7 @@ async function printCard() {
     const printWindow = frame.contentWindow;
     if (!page || !printWindow) throw new Error('Missing print frame');
 
-    page.title = '星伴小城随身卡';
+    page.title = '童屿小岛随身卡';
     page.documentElement.lang = 'zh-CN';
     const style = page.createElement('style');
     style.textContent = paperStyles;
@@ -161,7 +161,7 @@ onBeforeUnmount(() => frame?.remove());
     <p v-if="feedback" class="town-card-print-feedback" role="status">{{ feedback }}</p>
 
     <section ref="paper" hidden>
-      <h1 class="paper-heading">星伴小城 · 随身卡</h1>
+      <h1 class="paper-heading">童屿小岛 · 随身卡</h1>
       <p class="paper-guide">用 A4 纸按「实际大小」或 100% 打印，也可以在打印窗口另存为 PDF。</p>
       <div class="paper-outline">
         <span v-for="corner in 4" :key="corner" class="paper-cut-mark" aria-hidden="true"></span>

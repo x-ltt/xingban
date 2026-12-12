@@ -430,7 +430,7 @@ onBeforeUnmount(stopReading);
       <template v-if="view === 'child-space'">
         <header class="town-hero">
           <div class="town-hero-copy">
-            <h1>星伴小城</h1>
+            <h1>童屿小岛</h1>
             <p>{{ store.child.nickname }}，今天想做什么？</p>
           </div>
           <img class="town-hero-art" src="/town/city.webp" alt="">

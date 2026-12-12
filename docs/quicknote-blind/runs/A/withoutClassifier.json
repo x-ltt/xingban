@@ -1,0 +1,4022 @@
+{
+  "summary": {
+    "size": 60,
+    "expected": 139,
+    "tp": 98,
+    "fp": 1,
+    "fn": 41,
+    "precision": 0.98989898989899,
+    "recall": 0.7050359712230215,
+    "critical": 0,
+    "unknown": 73,
+    "invented": 0,
+    "invalidEvidence": 0
+  },
+  "passed": false,
+  "byField": {
+    "behavior": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1,
+      "recall": 0.09090909090909091,
+      "samples": 11,
+      "failed": [
+        "A003",
+        "A005",
+        "A008",
+        "A010",
+        "A012",
+        "A013",
+        "A016",
+        "A041",
+        "A043",
+        "A045"
+      ]
+    },
+    "expression": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1,
+      "recall": 0.8214285714285714,
+      "samples": 26,
+      "failed": [
+        "A001",
+        "A002",
+        "A007",
+        "A017",
+        "A035"
+      ]
+    },
+    "inference": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.8,
+      "samples": 5,
+      "failed": [
+        "A057"
+      ]
+    },
+    "opportunity": {
+      "tp": 24,
+      "fp": 1,
+      "fn": 7,
+      "precision": 0.96,
+      "recall": 0.7741935483870968,
+      "samples": 27,
+      "failed": [
+        "A025",
+        "A029",
+        "A033",
+        "A035",
+        "A040",
+        "A059",
+        "A060"
+      ]
+    },
+    "outcome": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1,
+      "recall": 0.7586206896551724,
+      "samples": 25,
+      "failed": [
+        "A025",
+        "A029",
+        "A035",
+        "A040",
+        "A056",
+        "A059",
+        "A060"
+      ]
+    },
+    "response": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1,
+      "recall": 0.5,
+      "samples": 14,
+      "failed": [
+        "A001",
+        "A005",
+        "A010",
+        "A014",
+        "A015",
+        "A017",
+        "A019"
+      ]
+    },
+    "support": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1,
+      "recall": 0.8095238095238095,
+      "samples": 19,
+      "failed": [
+        "A025",
+        "A029",
+        "A030",
+        "A059"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "A001",
+      "text": "刚坐下她就说“椅子太高了”，我给她垫了个脚凳。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "椅子太高了",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我给她垫了个脚凳",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "椅子太高了",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我给她垫了个脚凳",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A002",
+      "text": "到单元门口，小家伙仰头问：“咱家在第几层呀？”",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "咱家在第几层呀？",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "咱家在第几层呀？",
+          "source": "孩子原话"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A003",
+      "text": "他把纸巾塞给我，说“擦擦汗”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "他把纸巾塞给我",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "擦擦汗",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "擦擦汗",
+          "source": "孩子原话",
+          "evidence": "说“擦擦汗”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "擦擦汗",
+          "source": "孩子原话",
+          "evidence": "说“擦擦汗”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "他把纸巾塞给我",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A004",
+      "text": "我说“水还烫”，孩子回了句“那我吹一吹”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“水还烫”",
+          "source": "成人自述"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "那我吹一吹",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“水还烫”",
+          "source": "成人自述",
+          "evidence": "我说“水还烫”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "那我吹一吹",
+          "source": "孩子原话",
+          "evidence": "孩子回了句“那我吹一吹”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“水还烫”",
+          "source": "成人自述",
+          "evidence": "我说“水还烫”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "那我吹一吹",
+          "source": "孩子原话",
+          "evidence": "孩子回了句“那我吹一吹”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A005",
+      "text": "她盯着烤箱，说：“怎么还没好啊？”我给她看了看倒计时。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她盯着烤箱",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "怎么还没好啊？",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我给她看了看倒计时",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "怎么还没好啊？",
+          "source": "孩子原话",
+          "evidence": "说：“怎么还没好啊？”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "怎么还没好啊？",
+          "source": "孩子原话",
+          "evidence": "说：“怎么还没好啊？”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她盯着烤箱",
+          "source": "成人观察"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我给她看了看倒计时",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A006",
+      "text": "拍全家福的时候，他说“我站奶奶旁边”，我把位置让给他了。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我站奶奶旁边",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我把位置让给他了",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我站奶奶旁边",
+          "source": "孩子原话",
+          "evidence": "他说“我站奶奶旁边”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我把位置让给他了",
+          "source": "成人自述",
+          "evidence": "我把位置让给他了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我站奶奶旁边",
+          "source": "孩子原话",
+          "evidence": "他说“我站奶奶旁边”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我把位置让给他了",
+          "source": "成人自述",
+          "evidence": "我把位置让给他了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A007",
+      "text": "孩子说“我想坐船”，后面又补了一句“要有顶的那种”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我想坐船",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "要有顶的那种",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我想坐船",
+          "source": "孩子原话",
+          "evidence": "孩子说“我想坐船”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我想坐船",
+          "source": "孩子原话",
+          "evidence": "孩子说“我想坐船”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "要有顶的那种",
+          "source": "孩子原话"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A008",
+      "text": "小区里有人遛狗，她往我身后躲了躲，说“你挡一下”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她往我身后躲了躲",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "你挡一下",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "你挡一下",
+          "source": "孩子原话",
+          "evidence": "说“你挡一下”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "你挡一下",
+          "source": "孩子原话",
+          "evidence": "说“你挡一下”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她往我身后躲了躲",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A009",
+      "text": "他问我“这个能带到学校吗”，我说“先问下老师吧”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这个能带到学校吗",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“先问下老师吧”",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这个能带到学校吗",
+          "source": "孩子原话",
+          "evidence": "他问我“这个能带到学校吗”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“先问下老师吧”",
+          "source": "成人自述",
+          "evidence": "我说“先问下老师吧”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这个能带到学校吗",
+          "source": "孩子原话",
+          "evidence": "他问我“这个能带到学校吗”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“先问下老师吧”",
+          "source": "成人自述",
+          "evidence": "我说“先问下老师吧”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A010",
+      "text": "她把耳机摘了下来，跟我说“左边没声了”。我重新插了一遍。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她把耳机摘了下来",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "左边没声了",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我重新插了一遍",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "左边没声了",
+          "source": "孩子原话",
+          "evidence": "跟我说“左边没声了”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "左边没声了",
+          "source": "孩子原话",
+          "evidence": "跟我说“左边没声了”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她把耳机摘了下来",
+          "source": "成人观察"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我重新插了一遍",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A011",
+      "text": "孩子说：“别关窗，我还想听鸟叫。”我把窗户留了条缝。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "别关窗，我还想听鸟叫。",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我把窗户留了条缝",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "别关窗，我还想听鸟叫。",
+          "source": "孩子原话",
+          "evidence": "孩子说：“别关窗，我还想听鸟叫。”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我把窗户留了条缝",
+          "source": "成人自述",
+          "evidence": "我把窗户留了条缝"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "别关窗，我还想听鸟叫。",
+          "source": "孩子原话",
+          "evidence": "孩子说：“别关窗，我还想听鸟叫。”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我把窗户留了条缝",
+          "source": "成人自述",
+          "evidence": "我把窗户留了条缝"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A012",
+      "text": "我问“还要盛吗”，他摆了摆手，说“就这些吧”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我问“还要盛吗”",
+          "source": "成人自述"
+        },
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "他摆了摆手",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "就这些吧",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我问“还要盛吗”",
+          "source": "成人自述",
+          "evidence": "我问“还要盛吗”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "就这些吧",
+          "source": "孩子原话",
+          "evidence": "说“就这些吧”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我问“还要盛吗”",
+          "source": "成人自述",
+          "evidence": "我问“还要盛吗”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "就这些吧",
+          "source": "孩子原话",
+          "evidence": "说“就这些吧”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "他摆了摆手",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A013",
+      "text": "她把画翻了个面，说“反面也有”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她把画翻了个面",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "反面也有",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "反面也有",
+          "source": "孩子原话",
+          "evidence": "说“反面也有”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "反面也有",
+          "source": "孩子原话",
+          "evidence": "说“反面也有”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她把画翻了个面",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A014",
+      "text": "等电梯时孩子说“我想走楼梯”，我跟着他走了楼梯。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我想走楼梯",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我跟着他走了楼梯",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我想走楼梯",
+          "source": "孩子原话",
+          "evidence": "等电梯时孩子说“我想走楼梯”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我想走楼梯",
+          "source": "孩子原话",
+          "evidence": "等电梯时孩子说“我想走楼梯”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我跟着他走了楼梯",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A015",
+      "text": "他冲我喊了声“接住！”，我伸出了双手。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "接住！",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我伸出了双手",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "接住！",
+          "source": "孩子原话",
+          "evidence": "他冲我喊了声“接住！”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "接住！",
+          "source": "孩子原话",
+          "evidence": "他冲我喊了声“接住！”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我伸出了双手",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A016",
+      "text": "孩子用手遮住眼睛，小声说“数到十再叫我”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "孩子用手遮住眼睛",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "数到十再叫我",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "数到十再叫我",
+          "source": "孩子原话",
+          "evidence": "小声说“数到十再叫我”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "数到十再叫我",
+          "source": "孩子原话",
+          "evidence": "小声说“数到十再叫我”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "孩子用手遮住眼睛",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A017",
+      "text": "进屋她说“有股怪味”，我开了排气扇。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "有股怪味",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我开了排气扇",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "有股怪味",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我开了排气扇",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A018",
+      "text": "他说“你读第一段”，我问“第二段呢”，他说“我读”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "你读第一段",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我问“第二段呢”",
+          "source": "成人自述"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我读",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "你读第一段",
+          "source": "孩子原话",
+          "evidence": "他说“你读第一段”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我问“第二段呢”",
+          "source": "成人自述",
+          "evidence": "我问“第二段呢”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我读",
+          "source": "孩子原话",
+          "evidence": "他说“我读”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "你读第一段",
+          "source": "孩子原话",
+          "evidence": "他说“你读第一段”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我问“第二段呢”",
+          "source": "成人自述",
+          "evidence": "我问“第二段呢”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我读",
+          "source": "孩子原话",
+          "evidence": "他说“我读”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A019",
+      "text": "她指着桌角说“这里有一只蚂蚁”，我凑过去看了看。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她指着桌角",
+          "source": "成人观察"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这里有一只蚂蚁",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我凑过去看了看",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她指着桌角",
+          "source": "成人观察",
+          "evidence": "她指着桌角说“这里有一只蚂蚁”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这里有一只蚂蚁",
+          "source": "孩子原话",
+          "evidence": "她指着桌角说“这里有一只蚂蚁”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她指着桌角",
+          "source": "成人观察",
+          "evidence": "她指着桌角说“这里有一只蚂蚁”"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这里有一只蚂蚁",
+          "source": "孩子原话",
+          "evidence": "她指着桌角说“这里有一只蚂蚁”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我凑过去看了看",
+          "source": "成人自述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A020",
+      "text": "车开到桥上，孩子问：“这条河叫什么名字？”我说“我也不知道”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这条河叫什么名字？",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“我也不知道”",
+          "source": "成人自述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这条河叫什么名字？",
+          "source": "孩子原话",
+          "evidence": "孩子问：“这条河叫什么名字？”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“我也不知道”",
+          "source": "成人自述",
+          "evidence": "我说“我也不知道”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "这条河叫什么名字？",
+          "source": "孩子原话",
+          "evidence": "孩子问：“这条河叫什么名字？”"
+        },
+        {
+          "subject": "成人",
+          "field": "response",
+          "value": "我说“我也不知道”",
+          "source": "成人自述",
+          "evidence": "我说“我也不知道”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A021",
+      "text": "睡觉前她自己把床头的书码齐了。",
+      "steps": [
+        "码齐床头的书"
+      ],
+      "expected": [
+        {
+          "subject": "码齐床头的书",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "码齐床头的书",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "码齐床头的书",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "码齐床头的书",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "睡觉前她自己把床头的书码齐了"
+        },
+        {
+          "subject": "码齐床头的书",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "睡觉前她自己把床头的书码齐了"
+        },
+        {
+          "subject": "码齐床头的书",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "睡觉前她自己把床头的书码齐了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "码齐床头的书",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "睡觉前她自己把床头的书码齐了"
+        },
+        {
+          "subject": "码齐床头的书",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "睡觉前她自己把床头的书码齐了"
+        },
+        {
+          "subject": "码齐床头的书",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "睡觉前她自己把床头的书码齐了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A022",
+      "text": "刚才揭保鲜膜，孩子独立完成的。",
+      "steps": [
+        "揭保鲜膜"
+      ],
+      "expected": [
+        {
+          "subject": "揭保鲜膜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "揭保鲜膜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "揭保鲜膜",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "揭保鲜膜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "刚才揭保鲜膜，孩子独立完成的"
+        },
+        {
+          "subject": "揭保鲜膜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "刚才揭保鲜膜，孩子独立完成的"
+        },
+        {
+          "subject": "揭保鲜膜",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "刚才揭保鲜膜，孩子独立完成的"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "揭保鲜膜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "刚才揭保鲜膜，孩子独立完成的"
+        },
+        {
+          "subject": "揭保鲜膜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "刚才揭保鲜膜，孩子独立完成的"
+        },
+        {
+          "subject": "揭保鲜膜",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "刚才揭保鲜膜，孩子独立完成的"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A023",
+      "text": "他把塑料瓶全踩扁了，我没留意有人帮忙没。",
+      "steps": [
+        "踩扁塑料瓶"
+      ],
+      "expected": [
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "他把塑料瓶全踩扁了"
+        },
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "他把塑料瓶全踩扁了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "他把塑料瓶全踩扁了"
+        },
+        {
+          "subject": "踩扁塑料瓶",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "他把塑料瓶全踩扁了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A024",
+      "text": "今天关好纱窗这件事是她自己做完的。",
+      "steps": [
+        "关纱窗"
+      ],
+      "expected": [
+        {
+          "subject": "关纱窗",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "关纱窗",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "关纱窗",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "关纱窗",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "今天关好纱窗这件事是她自己做完的"
+        },
+        {
+          "subject": "关纱窗",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "今天关好纱窗这件事是她自己做完的"
+        },
+        {
+          "subject": "关纱窗",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "今天关好纱窗这件事是她自己做完的"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "关纱窗",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "今天关好纱窗这件事是她自己做完的"
+        },
+        {
+          "subject": "关纱窗",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "今天关好纱窗这件事是她自己做完的"
+        },
+        {
+          "subject": "关纱窗",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "今天关好纱窗这件事是她自己做完的"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A025",
+      "text": "我用手指了指蓝色桶，他就把那些废纸都投进去了。",
+      "steps": [
+        "投放废纸"
+      ],
+      "expected": [
+        {
+          "subject": "投放废纸",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "投放废纸",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "投放废纸",
+          "field": "support",
+          "value": "gesture",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "投放废纸",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "投放废纸",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "投放废纸",
+          "field": "support",
+          "value": "gesture",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A026",
+      "text": "他正找鞋拔子，我朝门后指了下，他这才找到了。",
+      "steps": [
+        "找鞋拔子"
+      ],
+      "expected": [
+        {
+          "subject": "找鞋拔子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "找鞋拔子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "找鞋拔子",
+          "field": "support",
+          "value": "gesture",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "找鞋拔子",
+          "field": "support",
+          "value": "gesture",
+          "source": "观察描述",
+          "evidence": "他正找鞋拔子，我朝门后指了下"
+        },
+        {
+          "subject": "找鞋拔子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "他正找鞋拔子，我朝门后指了下，他这才找到了"
+        },
+        {
+          "subject": "找鞋拔子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "他正找鞋拔子，我朝门后指了下，他这才找到了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "找鞋拔子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "他正找鞋拔子，我朝门后指了下，他这才找到了"
+        },
+        {
+          "subject": "找鞋拔子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "他正找鞋拔子，我朝门后指了下，他这才找到了"
+        },
+        {
+          "subject": "找鞋拔子",
+          "field": "support",
+          "value": "gesture",
+          "source": "观察描述",
+          "evidence": "他正找鞋拔子，我朝门后指了下"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A027",
+      "text": "给小车换轮子我只提醒了一句“按进去”，他就装好了。",
+      "steps": [
+        "换轮子"
+      ],
+      "expected": [
+        {
+          "subject": "换轮子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "换轮子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "换轮子",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "换轮子",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "给小车换轮子我只提醒了一句“按进去”"
+        },
+        {
+          "subject": "换轮子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "给小车换轮子我只提醒了一句“按进去”，他就装好了"
+        },
+        {
+          "subject": "换轮子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "给小车换轮子我只提醒了一句“按进去”，他就装好了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "换轮子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "给小车换轮子我只提醒了一句“按进去”，他就装好了"
+        },
+        {
+          "subject": "换轮子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "给小车换轮子我只提醒了一句“按进去”，他就装好了"
+        },
+        {
+          "subject": "换轮子",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "给小车换轮子我只提醒了一句“按进去”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A028",
+      "text": "口头提醒过一次，她记起来把泳镜装进包里了。",
+      "steps": [
+        "装泳镜"
+      ],
+      "expected": [
+        {
+          "subject": "装泳镜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "装泳镜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "装泳镜",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "装泳镜",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "口头提醒过一次，她记起来把泳镜装进包里了"
+        },
+        {
+          "subject": "装泳镜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "她记起来把泳镜装进包里了"
+        },
+        {
+          "subject": "装泳镜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "她记起来把泳镜装进包里了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "装泳镜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "她记起来把泳镜装进包里了"
+        },
+        {
+          "subject": "装泳镜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "她记起来把泳镜装进包里了"
+        },
+        {
+          "subject": "装泳镜",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "口头提醒过一次，她记起来把泳镜装进包里了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A029",
+      "text": "拧毛巾我先做给他看，他学着我的样子拧好了。",
+      "steps": [
+        "拧毛巾"
+      ],
+      "expected": [
+        {
+          "subject": "拧毛巾",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "拧毛巾",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "拧毛巾",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "拧毛巾",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "拧毛巾",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "拧毛巾",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A030",
+      "text": "系垃圾袋的时候我打了个结给她看，她照着系上了。",
+      "steps": [
+        "系垃圾袋"
+      ],
+      "expected": [
+        {
+          "subject": "系垃圾袋",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "系垃圾袋",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "系垃圾袋",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "系垃圾袋",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "系垃圾袋的时候我打了个结给她看，她照着系上了"
+        },
+        {
+          "subject": "系垃圾袋",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "系垃圾袋的时候我打了个结给她看，她照着系上了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "系垃圾袋",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "系垃圾袋的时候我打了个结给她看，她照着系上了"
+        },
+        {
+          "subject": "系垃圾袋",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "系垃圾袋的时候我打了个结给她看，她照着系上了"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "系垃圾袋",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A031",
+      "text": "床底下的箱子有点沉，我和她一起把箱子推回去了。",
+      "steps": [
+        "推回箱子"
+      ],
+      "expected": [
+        {
+          "subject": "推回箱子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "推回箱子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "推回箱子",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "推回箱子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "我和她一起把箱子推回去了"
+        },
+        {
+          "subject": "推回箱子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "我和她一起把箱子推回去了"
+        },
+        {
+          "subject": "推回箱子",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述",
+          "evidence": "我和她一起把箱子推回去了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "推回箱子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "我和她一起把箱子推回去了"
+        },
+        {
+          "subject": "推回箱子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "我和她一起把箱子推回去了"
+        },
+        {
+          "subject": "推回箱子",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述",
+          "evidence": "我和她一起把箱子推回去了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A032",
+      "text": "他抓着床单那头，我拉着这头，床单是我们俩一起叠完的。",
+      "steps": [
+        "叠床单"
+      ],
+      "expected": [
+        {
+          "subject": "叠床单",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "叠床单",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "叠床单",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "叠床单",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "床单是我们俩一起叠完的"
+        },
+        {
+          "subject": "叠床单",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "床单是我们俩一起叠完的"
+        },
+        {
+          "subject": "叠床单",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述",
+          "evidence": "床单是我们俩一起叠完的"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "叠床单",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "床单是我们俩一起叠完的"
+        },
+        {
+          "subject": "叠床单",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "床单是我们俩一起叠完的"
+        },
+        {
+          "subject": "叠床单",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述",
+          "evidence": "床单是我们俩一起叠完的"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A033",
+      "text": "试了半天，小火车的轨道他还是没接上。",
+      "steps": [
+        "接轨道"
+      ],
+      "expected": [
+        {
+          "subject": "接轨道",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "接轨道",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "接轨道",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "情境",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "试了半天"
+        },
+        {
+          "subject": "接轨道",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述",
+          "evidence": "小火车的轨道他还是没接上"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "接轨道",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述",
+          "evidence": "小火车的轨道他还是没接上"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "接轨道",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [
+        {
+          "subject": "情境",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "试了半天"
+        }
+      ],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A034",
+      "text": "摘手环时我口头提醒了下怎么弄，孩子又试了试，最后也没摘下来。",
+      "steps": [
+        "摘手环"
+      ],
+      "expected": [
+        {
+          "subject": "摘手环",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "摘手环",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "摘手环",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "摘手环",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "摘手环时我口头提醒了下怎么弄"
+        },
+        {
+          "subject": "摘手环",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "摘手环时我口头提醒了下怎么弄，孩子又试了试"
+        },
+        {
+          "subject": "摘手环",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述",
+          "evidence": "摘手环时我口头提醒了下怎么弄，孩子又试了试，最后也没摘下来"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "摘手环",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "摘手环时我口头提醒了下怎么弄，孩子又试了试"
+        },
+        {
+          "subject": "摘手环",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述",
+          "evidence": "摘手环时我口头提醒了下怎么弄，孩子又试了试，最后也没摘下来"
+        },
+        {
+          "subject": "摘手环",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "摘手环时我口头提醒了下怎么弄"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A035",
+      "text": "弹琴弹到第二行他说“手酸了”，先停下来休息了。",
+      "steps": [
+        "弹琴"
+      ],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "手酸了",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "弹琴",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "弹琴",
+          "field": "outcome",
+          "value": "paused",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        },
+        {
+          "subject": "弹琴",
+          "field": "support"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "手酸了",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "弹琴",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "弹琴",
+          "field": "outcome",
+          "value": "paused",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A036",
+      "text": "刚整理了一半卡片，她就暂停了，剩下的等会儿再弄。",
+      "steps": [
+        "整理卡片"
+      ],
+      "expected": [
+        {
+          "subject": "整理卡片",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "整理卡片",
+          "field": "outcome",
+          "value": "paused",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "整理卡片",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "整理卡片",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "刚整理了一半卡片，她就暂停了"
+        },
+        {
+          "subject": "整理卡片",
+          "field": "outcome",
+          "value": "paused",
+          "source": "观察描述",
+          "evidence": "刚整理了一半卡片，她就暂停了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "整理卡片",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "刚整理了一半卡片，她就暂停了"
+        },
+        {
+          "subject": "整理卡片",
+          "field": "outcome",
+          "value": "paused",
+          "source": "观察描述",
+          "evidence": "刚整理了一半卡片，她就暂停了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A037",
+      "text": "他自己把蛋糕切好了，分蛋糕是我俩一起完成的。",
+      "steps": [
+        "切蛋糕",
+        "分蛋糕"
+      ],
+      "expected": [
+        {
+          "subject": "切蛋糕",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "切蛋糕",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "切蛋糕",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "切蛋糕",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "他自己把蛋糕切好了"
+        },
+        {
+          "subject": "切蛋糕",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "他自己把蛋糕切好了"
+        },
+        {
+          "subject": "切蛋糕",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "他自己把蛋糕切好了"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "分蛋糕是我俩一起完成的"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "分蛋糕是我俩一起完成的"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述",
+          "evidence": "分蛋糕是我俩一起完成的"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "切蛋糕",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "他自己把蛋糕切好了"
+        },
+        {
+          "subject": "切蛋糕",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "他自己把蛋糕切好了"
+        },
+        {
+          "subject": "切蛋糕",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "他自己把蛋糕切好了"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "分蛋糕是我俩一起完成的"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "分蛋糕是我俩一起完成的"
+        },
+        {
+          "subject": "分蛋糕",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述",
+          "evidence": "分蛋糕是我俩一起完成的"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A038",
+      "text": "吃完面，孩子收好了碗，筷子也自己洗完了。",
+      "steps": [
+        "收碗",
+        "洗筷子"
+      ],
+      "expected": [
+        {
+          "subject": "收碗",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "收碗",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "收碗",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "收碗",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "孩子收好了碗"
+        },
+        {
+          "subject": "收碗",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "孩子收好了碗"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "筷子也自己洗完了"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "筷子也自己洗完了"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "筷子也自己洗完了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "收碗",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "孩子收好了碗"
+        },
+        {
+          "subject": "收碗",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "孩子收好了碗"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "筷子也自己洗完了"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "筷子也自己洗完了"
+        },
+        {
+          "subject": "洗筷子",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "筷子也自己洗完了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A039",
+      "text": "我示范了怎么折扇子，她跟着折完了。粘扇柄她试了几次也没粘住。",
+      "steps": [
+        "折扇子",
+        "粘扇柄"
+      ],
+      "expected": [
+        {
+          "subject": "折扇子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "折扇子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "折扇子",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述"
+        },
+        {
+          "subject": "粘扇柄",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "粘扇柄",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "粘扇柄",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "折扇子",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述",
+          "evidence": "我示范了怎么折扇子"
+        },
+        {
+          "subject": "折扇子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "我示范了怎么折扇子，她跟着折完了"
+        },
+        {
+          "subject": "折扇子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "我示范了怎么折扇子，她跟着折完了"
+        },
+        {
+          "subject": "粘扇柄",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "粘扇柄她试了几次也没粘住"
+        },
+        {
+          "subject": "粘扇柄",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述",
+          "evidence": "粘扇柄她试了几次也没粘住"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "折扇子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "我示范了怎么折扇子，她跟着折完了"
+        },
+        {
+          "subject": "折扇子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "我示范了怎么折扇子，她跟着折完了"
+        },
+        {
+          "subject": "折扇子",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述",
+          "evidence": "我示范了怎么折扇子"
+        },
+        {
+          "subject": "粘扇柄",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "粘扇柄她试了几次也没粘住"
+        },
+        {
+          "subject": "粘扇柄",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述",
+          "evidence": "粘扇柄她试了几次也没粘住"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A040",
+      "text": "下车时我提醒他“取一下袋子”，他拿了袋子，后来自己把车门关好了。",
+      "steps": [
+        "取袋子",
+        "关车门"
+      ],
+      "expected": [
+        {
+          "subject": "取袋子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "取袋子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "取袋子",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述"
+        },
+        {
+          "subject": "关车门",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "关车门",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "关车门",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "取袋子",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "下车时我提醒他“取一下袋子”"
+        },
+        {
+          "subject": "关车门",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "后来自己把车门关好了"
+        },
+        {
+          "subject": "关车门",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "后来自己把车门关好了"
+        },
+        {
+          "subject": "关车门",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "后来自己把车门关好了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "取袋子",
+          "field": "support",
+          "value": "verbal",
+          "source": "观察描述",
+          "evidence": "下车时我提醒他“取一下袋子”"
+        },
+        {
+          "subject": "关车门",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "后来自己把车门关好了"
+        },
+        {
+          "subject": "关车门",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "后来自己把车门关好了"
+        },
+        {
+          "subject": "关车门",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "后来自己把车门关好了"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "取袋子",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "取袋子",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A041",
+      "text": "她把两张票攥得紧紧的，我猜她是怕弄丢。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她把两张票攥得紧紧的",
+          "source": "成人观察"
+        },
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "她是怕弄丢",
+          "source": "成人推测"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "她是怕弄丢",
+          "source": "成人推测",
+          "evidence": "我猜她是怕弄丢"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "她是怕弄丢",
+          "source": "成人推测",
+          "evidence": "我猜她是怕弄丢"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "她把两张票攥得紧紧的",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A042",
+      "text": "我以为他想看球赛，他说“我是来找遥控器的”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "他想看球赛",
+          "source": "成人推测"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我是来找遥控器的",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [],
+      "actual": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "他想看球赛",
+          "source": "成人推测",
+          "evidence": "我以为他想看球赛"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我是来找遥控器的",
+          "source": "孩子原话",
+          "evidence": "他说“我是来找遥控器的”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "他想看球赛",
+          "source": "成人推测",
+          "evidence": "我以为他想看球赛"
+        },
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我是来找遥控器的",
+          "source": "孩子原话",
+          "evidence": "他说“我是来找遥控器的”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A043",
+      "text": "孩子歪了歪脑袋，我没太看懂什么意思。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "孩子歪了歪脑袋",
+          "source": "成人观察"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "孩子歪了歪脑袋",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A044",
+      "text": "“快到了吗”是我问司机的，孩子一路没出声。",
+      "steps": [],
+      "expected": [],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A045",
+      "text": "故事机刚才说“我又迷路了”，他按了下重播键。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "他按了下重播键",
+          "source": "成人观察"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "孩子",
+          "field": "behavior",
+          "value": "他按了下重播键",
+          "source": "成人观察"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A046",
+      "text": "她没说“我害怕”，她说的是“我看不清”。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我看不清",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我看不清",
+          "source": "孩子原话",
+          "evidence": "她说的是“我看不清”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我看不清",
+          "source": "孩子原话",
+          "evidence": "她说的是“我看不清”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A047",
+      "text": "要是孩子说“不坐了”，我就带他去旁边走走。",
+      "steps": [],
+      "expected": [],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "成人",
+          "field": "response"
+        },
+        {
+          "subject": "成人",
+          "field": "inference"
+        },
+        {
+          "subject": "孩子",
+          "field": "behavior"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A048",
+      "text": "我觉得她可能不想一个人睡，还没问过她。",
+      "steps": [],
+      "expected": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "她可能不想一个人睡",
+          "source": "成人推测"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "孩子",
+          "field": "behavior"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "她可能不想一个人睡",
+          "source": "成人推测",
+          "evidence": "我觉得她可能不想一个人睡"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "她可能不想一个人睡",
+          "source": "成人推测",
+          "evidence": "我觉得她可能不想一个人睡"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A049",
+      "text": "他说“鱼缸我擦过了”，我还在外面，没法确认。",
+      "steps": [
+        "擦鱼缸"
+      ],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "鱼缸我擦过了",
+          "source": "孩子原话"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        },
+        {
+          "subject": "擦鱼缸",
+          "field": "opportunity"
+        },
+        {
+          "subject": "擦鱼缸",
+          "field": "outcome"
+        },
+        {
+          "subject": "擦鱼缸",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "鱼缸我擦过了",
+          "source": "孩子原话",
+          "evidence": "他说“鱼缸我擦过了”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "鱼缸我擦过了",
+          "source": "孩子原话",
+          "evidence": "他说“鱼缸我擦过了”"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A050",
+      "text": "我猜孩子把雨鞋脱了，没进去看。",
+      "steps": [
+        "脱雨鞋"
+      ],
+      "expected": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "孩子把雨鞋脱了",
+          "source": "成人推测"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "脱雨鞋",
+          "field": "opportunity"
+        },
+        {
+          "subject": "脱雨鞋",
+          "field": "outcome"
+        },
+        {
+          "subject": "脱雨鞋",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "孩子把雨鞋脱了",
+          "source": "成人推测",
+          "evidence": "我猜孩子把雨鞋脱了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "孩子把雨鞋脱了",
+          "source": "成人推测",
+          "evidence": "我猜孩子把雨鞋脱了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A051",
+      "text": "爸爸问我她穿好舞蹈鞋没，我刚回来也不清楚。",
+      "steps": [
+        "穿舞蹈鞋"
+      ],
+      "expected": [],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        },
+        {
+          "subject": "穿舞蹈鞋",
+          "field": "opportunity"
+        },
+        {
+          "subject": "穿舞蹈鞋",
+          "field": "outcome"
+        },
+        {
+          "subject": "穿舞蹈鞋",
+          "field": "support"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A052",
+      "text": "换季了，周末准备教他自己套被罩。",
+      "steps": [
+        "套被罩"
+      ],
+      "expected": [],
+      "unknown": [
+        {
+          "subject": "套被罩",
+          "field": "opportunity"
+        },
+        {
+          "subject": "套被罩",
+          "field": "outcome"
+        },
+        {
+          "subject": "套被罩",
+          "field": "support"
+        }
+      ],
+      "actual": [],
+      "hits": [],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A053",
+      "text": "拌凉菜我先示范了遍，她后来有没有动手我没瞧见。",
+      "steps": [
+        "拌凉菜"
+      ],
+      "expected": [
+        {
+          "subject": "拌凉菜",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "拌凉菜",
+          "field": "opportunity"
+        },
+        {
+          "subject": "拌凉菜",
+          "field": "outcome"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "拌凉菜",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述",
+          "evidence": "拌凉菜我先示范了遍"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "拌凉菜",
+          "field": "support",
+          "value": "model",
+          "source": "观察描述",
+          "evidence": "拌凉菜我先示范了遍"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A054",
+      "text": "今天门口没铺脚垫，没机会练在垫子上蹭鞋底。",
+      "steps": [
+        "蹭鞋底"
+      ],
+      "expected": [
+        {
+          "subject": "蹭鞋底",
+          "field": "opportunity",
+          "value": "no-opportunity",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "蹭鞋底",
+          "field": "outcome"
+        },
+        {
+          "subject": "蹭鞋底",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "蹭鞋底",
+          "field": "opportunity",
+          "value": "no-opportunity",
+          "source": "观察描述",
+          "evidence": "没机会练在垫子上蹭鞋底"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "蹭鞋底",
+          "field": "opportunity",
+          "value": "no-opportunity",
+          "source": "观察描述",
+          "evidence": "没机会练在垫子上蹭鞋底"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A055",
+      "text": "车上用的是电子票，孩子没机会练递纸票。",
+      "steps": [
+        "递纸票"
+      ],
+      "expected": [
+        {
+          "subject": "递纸票",
+          "field": "opportunity",
+          "value": "no-opportunity",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "递纸票",
+          "field": "outcome"
+        },
+        {
+          "subject": "递纸票",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "递纸票",
+          "field": "opportunity",
+          "value": "no-opportunity",
+          "source": "观察描述",
+          "evidence": "孩子没机会练递纸票"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "递纸票",
+          "field": "opportunity",
+          "value": "no-opportunity",
+          "source": "观察描述",
+          "evidence": "孩子没机会练递纸票"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A056",
+      "text": "盖印章这项刚才记反了，她试了好几下，到底还是没盖上。",
+      "steps": [
+        "盖印章"
+      ],
+      "expected": [
+        {
+          "subject": "盖印章",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "盖印章",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "盖印章",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "盖印章",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "盖印章这项刚才记反了，她试了好几下"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "盖印章",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "盖印章这项刚才记反了，她试了好几下"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "盖印章",
+          "field": "outcome",
+          "value": "not-completed",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A057",
+      "text": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了。",
+      "steps": [
+        "绕线团"
+      ],
+      "expected": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "线团没绕好",
+          "source": "成人推测"
+        },
+        {
+          "subject": "绕线团",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "绕线团",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "绕线团",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "孩子",
+          "field": "expression"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "绕线团",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了"
+        },
+        {
+          "subject": "绕线团",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了"
+        },
+        {
+          "subject": "绕线团",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "绕线团",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了"
+        },
+        {
+          "subject": "绕线团",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了"
+        },
+        {
+          "subject": "绕线团",
+          "field": "support",
+          "value": "none",
+          "source": "观察描述",
+          "evidence": "刚以为线团没绕好，仔细看了下，他确实已经自己绕完了"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "成人",
+          "field": "inference",
+          "value": "线团没绕好",
+          "source": "成人推测"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A058",
+      "text": "摘菜摘到一半她说“去喝口水”，中间停过，回来接着摘完了。",
+      "steps": [
+        "摘菜"
+      ],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "去喝口水",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "摘菜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "摘菜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        },
+        {
+          "subject": "摘菜",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "去喝口水",
+          "source": "孩子原话",
+          "evidence": "摘菜摘到一半她说“去喝口水”"
+        },
+        {
+          "subject": "摘菜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "摘菜摘到一半她说“去喝口水”，中间停过，回来接着摘完了"
+        },
+        {
+          "subject": "摘菜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "摘菜摘到一半她说“去喝口水”，中间停过，回来接着摘完了"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "去喝口水",
+          "source": "孩子原话",
+          "evidence": "摘菜摘到一半她说“去喝口水”"
+        },
+        {
+          "subject": "摘菜",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述",
+          "evidence": "摘菜摘到一半她说“去喝口水”，中间停过，回来接着摘完了"
+        },
+        {
+          "subject": "摘菜",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述",
+          "evidence": "摘菜摘到一半她说“去喝口水”，中间停过，回来接着摘完了"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A059",
+      "text": "花盆是我和他一起搬上架子的，刚刚说他自己搬的那句记错了。",
+      "steps": [
+        "搬花盆"
+      ],
+      "expected": [
+        {
+          "subject": "搬花盆",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "搬花盆",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "搬花盆",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [],
+      "actual": [],
+      "hits": [],
+      "missing": [
+        {
+          "subject": "搬花盆",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "搬花盆",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        },
+        {
+          "subject": "搬花盆",
+          "field": "support",
+          "value": "joint",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    },
+    {
+      "id": "A060",
+      "text": "孩子喊“我收拾完了”，我看见积木都收好了，拼图还没去核实。",
+      "steps": [
+        "收积木",
+        "收拼图"
+      ],
+      "expected": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我收拾完了",
+          "source": "孩子原话"
+        },
+        {
+          "subject": "收积木",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "收积木",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        }
+      ],
+      "unknown": [
+        {
+          "subject": "成人",
+          "field": "inference"
+        },
+        {
+          "subject": "收积木",
+          "field": "support"
+        },
+        {
+          "subject": "收拼图",
+          "field": "opportunity"
+        },
+        {
+          "subject": "收拼图",
+          "field": "outcome"
+        },
+        {
+          "subject": "收拼图",
+          "field": "support"
+        }
+      ],
+      "actual": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我收拾完了",
+          "source": "孩子原话",
+          "evidence": "孩子喊“我收拾完了”"
+        }
+      ],
+      "hits": [
+        {
+          "subject": "孩子",
+          "field": "expression",
+          "value": "我收拾完了",
+          "source": "孩子原话",
+          "evidence": "孩子喊“我收拾完了”"
+        }
+      ],
+      "missing": [
+        {
+          "subject": "收积木",
+          "field": "opportunity",
+          "value": "happened",
+          "source": "观察描述"
+        },
+        {
+          "subject": "收积木",
+          "field": "outcome",
+          "value": "completed",
+          "source": "观察描述"
+        }
+      ],
+      "extra": [],
+      "invented": [],
+      "critical": [],
+      "invalidEvidence": []
+    }
+  ]
+}

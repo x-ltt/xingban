@@ -46,7 +46,7 @@ export function gasPosition(level: number | null): number | null {
 // 可比条件（R05）
 // ---------------------------------------------------------------------------
 
-/** 参与可比性判断的五个条件字段，顺序固定，与 explainConditionDiff 对应。 */
+/** 参与可比性判断的六个条件字段，顺序与记录、导出和回顾一致。 */
 export const CONDITION_FIELDS = ['材料', '场景', '视觉支持', '成人回应', '时间压力', '步骤版本'] as const;
 
 export interface ConditionInput {
@@ -55,7 +55,7 @@ export interface ConditionInput {
   visualSupport: string;
   /** R05：成人回应必须纳入，它是干预条件的一部分 */
   adultResponse: string;
-  rushed: boolean;
+  rushed: boolean | null;
   stepsVersion: string;
 }
 
@@ -64,7 +64,7 @@ export function isKnownCondition(v: string): boolean {
   const s = String(v || '').trim();
   if (!s) return false;
   // 常见占位写法都不算已知
-  return !['未填', '未记录', '待确认', '未知', '—', '-', 'n/a', 'NA'].includes(s);
+  return !['?', '未填', '未记录', '待确认', '未知', '未核实', '—', '-', 'n/a', 'NA'].includes(s);
 }
 
 /**
@@ -77,18 +77,34 @@ export function conditionsKeyOf(input: ConditionInput): string {
     input.scene,
     input.visualSupport,
     input.adultResponse,
-    input.rushed ? 'rushed' : 'calm',
+    input.rushed === null ? '?' : input.rushed ? 'rushed' : 'calm',
     input.stepsVersion,
   ].map((raw) => {
     const s = String(raw ?? '').trim();
     return isKnownCondition(s) ? s : '?';
   });
-  return parts.join('|');
+  return 'v2:' + parts.map(encodeURIComponent).join('|');
+}
+
+export function conditionParts(key: string | null | undefined): string[] {
+  const versioned = key?.startsWith('v2:');
+  const parts = (versioned ? key!.slice(3) : key ?? '').split('|');
+  if (parts.length !== CONDITION_FIELDS.length) return CONDITION_FIELDS.map(() => '?');
+  if (!versioned) {
+    // A legacy "calm" may be the form's old default. Historical files stay intact.
+    if (parts[4] === 'calm') parts[4] = '?';
+    return parts;
+  }
+  try {
+    return parts.map(decodeURIComponent);
+  } catch {
+    return CONDITION_FIELDS.map(() => '?');
+  }
 }
 
 /** 指纹里是否含未知字段（含未知就不能断言"条件一致"）。 */
 export function hasUnknownCondition(key: string): boolean {
-  return key.split('|').some((p) => p === '?');
+  return conditionParts(key).some(p => !isKnownCondition(p));
 }
 
 /**
@@ -114,7 +130,8 @@ export function assessComparability(keys: string[]): Comparability {
     };
   }
   const first = keys[0];
-  const unknownFields = unknownFieldsOf(first);
+  const unknownFields = CONDITION_FIELDS.filter((_, index) =>
+    keys.some(key => !isKnownCondition(conditionParts(key)[index])));
   if (unknownFields.length) {
     return {
       comparable: false,
@@ -138,26 +155,22 @@ export function assessComparability(keys: string[]): Comparability {
   return { comparable: true, reason: '所有记录的关键条件一致。', unknownFields: [], differingFields: [] };
 }
 
-function unknownFieldsOf(key: string): string[] {
-  const parts = key.split('|');
-  const out: string[] = [];
-  parts.forEach((p, i) => {
-    if (p === '?') out.push(CONDITION_FIELDS[i] || `字段${i + 1}`);
-  });
-  return out;
+export function unknownFieldsOf(key: string): string[] {
+  const parts = conditionParts(key);
+  return CONDITION_FIELDS.filter((_, index) => !isKnownCondition(parts[index]));
 }
 
 /** 两条（或两组首尾）指纹的可读差异说明。 */
 export function explainConditionDiff(a: string, b: string): string[] {
   const labels = CONDITION_FIELDS;
-  const av = a.split('|');
-  const bv = b.split('|');
+  const av = conditionParts(a);
+  const bv = conditionParts(b);
   const diffs: string[] = [];
   for (let i = 0; i < labels.length; i++) {
     const x = av[i] || '?';
     const y = bv[i] || '?';
     if (x === y) continue;
-    if (x === '?' || y === '?') {
+    if (!isKnownCondition(x) || !isKnownCondition(y)) {
       diffs.push(`${labels[i]}至少一侧未填，无法确认一致`);
     } else {
       diffs.push(`${labels[i]}不同（${x} → ${y}）`);

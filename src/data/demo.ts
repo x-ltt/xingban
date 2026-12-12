@@ -243,7 +243,7 @@ export interface Observation {
   burdenNote: string;
   note: string;
   /** 成人是否赶时间：影响可比性 */
-  rushed: boolean;
+  rushed: boolean | null;
   /** 本记录的条件指纹，用于判断可比性 */
   conditionsKey: string;
   savedAt: string;

@@ -12,3 +12,28 @@ logs/
 Thumbs.db
 .DS_Store
 
+
+# 仅本机使用的草稿、任务说明及运行痕迹
+/db/
+/docker-compose.yml
+/server/src/
+/docs/童屿同行-*.md
+/docs/acceptance/evidence/
+/docs/acceptance/童屿同行-首版验收记录.csv
+/docs/benchmark-20261212/*
+!/docs/benchmark-20261212/cases.json
+/docs/upgrade/*
+!/docs/upgrade/independent/
+!/docs/upgrade/holdout/
+!/docs/upgrade/final-blind/
+!/docs/upgrade/H0*.csv
+!/docs/upgrade/first-final-blind.result.json
+/docs/quicknote-blind/*
+!/docs/quicknote-blind/training.json
+!/docs/quicknote-blind/protocol-*.json
+!/docs/quicknote-blind/baseline/
+!/docs/quicknote-blind/sealed/
+!/docs/quicknote-blind/runs/
+!/docs/quicknote-blind/发布复验.md
+/docs/quicknote-blind/baseline/*.zip
+/docs/acceptance/工程评测与复验报告.md

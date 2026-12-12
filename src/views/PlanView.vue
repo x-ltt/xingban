@@ -130,7 +130,7 @@ const goalCards = computed(() => goals.value.map((goal) => {
       <header class="support-town-heading">
         <div>
           <h2 id="plan-town-title">给孩子准备小城活动</h2>
-          <p>带着家长准备的线索，孩子可以在星伴小城里看故事、做卡片。</p>
+          <p>带着家长准备的线索，孩子可以在童屿小岛里看故事、做卡片。</p>
         </div>
         <img :src="recommendation?.image || '/town/school.webp'" alt="" width="1536" height="1024">
       </header>
@@ -146,7 +146,7 @@ const goalCards = computed(() => goals.value.map((goal) => {
         </li>
       </ul>
       <RouterLink to="/child-space" class="support-text-link support-child-link" data-pet-avoid>
-        打开星伴小城儿童端 <Icon name="arrow" :size="16" />
+        打开童屿小岛儿童端 <Icon name="arrow" :size="16" />
       </RouterLink>
     </section>
   </div>

@@ -98,7 +98,7 @@ export function viewAsDraft(input: {
 /** 导出用的完整 JSON：草稿与正式版本使用同一结构，内容来自同一个 view */
 export function reportJsonOf(view: ReportView): string {
   return JSON.stringify({
-    _说明: 'SERA·星伴报告数据导出。体验档案和本机填写结果按正文所列来源显示。',
+    _说明: '童屿同行演示报告数据导出。体验档案和本机填写结果按正文所列来源显示。',
     _导出时间: new Date().toISOString(),
     _导出范围: view.fromSnapshot
       ? '已保存的报告快照（冻结内容，不随当前状态变化）'

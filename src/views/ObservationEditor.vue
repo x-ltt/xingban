@@ -24,7 +24,8 @@ import {
   type Observation, type ObservationStepRecord, type OpportunityState,
   type StepOutcome, type SupportLevel,
 } from '../data/demo';
-import { conditionsKeyOf } from '../lib/charts';
+import { conditionsKeyOf, unknownFieldsOf } from '../lib/charts';
+import { localDay } from '../family/dates';
 import Panel from '../ui/Panel.vue';
 
 const route = useRoute();
@@ -55,13 +56,13 @@ const selectedActivity = ref('');
 const selectedVersion = ref<number | null>(null);
 const selectedSession = ref('');
 
-const observedAt = ref(new Date().toISOString().slice(0, 10));
+const observedAt = ref(localDay());
 const observer = ref('家长（演示）');
 const scene = ref('');
 const materials = ref('');
 const visualSupport = ref('');
 const adultResponse = ref('');
-const rushed = ref(false);
+const rushed = ref<boolean | null>(null);
 const childExpression = ref('');
 const experience = ref<ChildExperience>('unknown');
 const experienceSource = ref<ExperienceSource>('observation');
@@ -223,7 +224,7 @@ function hydrateFromRecord(): void {
   materials.value = v.materials;
   visualSupport.value = v.visualSupport;
   adultResponse.value = v.adultResponse;
-  rushed.value = v.rushed;
+  rushed.value = v.rushed === false && !v.conditionsKey.startsWith('v2:') ? null : v.rushed;
   childExpression.value = v.childExpression;
   experience.value = v.childExperience;
   experienceSource.value = v.experienceSource;
@@ -252,13 +253,13 @@ function initFromQuery(): void {
     const g = store.goalById(selectedGoalId.value);
     if (g?.activityCodes?.length === 1) selectedActivity.value = g.activityCodes[0];
   }
-  observedAt.value = new Date().toISOString().slice(0, 10);
+  observedAt.value = localDay();
   observer.value = '家长（演示）';
   scene.value = '';
   materials.value = '';
   visualSupport.value = '';
   adultResponse.value = '';
-  rushed.value = false;
+  rushed.value = null;
   childExpression.value = '';
   experience.value = 'unknown';
   experienceSource.value = 'observation';
@@ -477,13 +478,7 @@ const conditionsKey = computed(() =>
   }),
 );
 
-const unknownConditions = computed(() => {
-  const out: string[] = [];
-  if (!materials.value.trim()) out.push('材料');
-  if (!scene.value.trim()) out.push('场景');
-  if (!visualSupport.value.trim()) out.push('成人回应');
-  return out;
-});
+const unknownConditions = computed(() => unknownFieldsOf(conditionsKey.value));
 
 /** 预填（演示资料，明确标注且可清空） */
 function fillDemoPrefill() {
@@ -625,7 +620,7 @@ function retrySaveCurrentForm() {
 function exportDraft() {
   const obs = buildObservation();
   const payload = {
-    _说明: 'SERA·星伴 候选体验版 · 观察草稿导出。这是当前表单的内容，不是已保存记录。',
+    _说明: '童屿同行合成演示 · 观察草稿导出。这是当前表单的内容，不是已保存记录。',
     _状态: '未保存草稿（unsaved draft）',
     _是否已保存: false,
     _导出时间: new Date().toISOString(),
@@ -653,7 +648,7 @@ function exportDraft() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = '星伴-观察草稿-未保存-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '') + '.json';
+  a.download = '童屿同行-演示观察草稿-未保存-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '') + '.json';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -773,8 +768,9 @@ function exportDraft() {
     <div class="field">
       <label>成人当时是否赶时间</label>
       <div class="chip-row">
-        <button type="button" class="chip" :aria-pressed="!rushed" @click="rushed = false">不赶时间</button>
-        <button type="button" class="chip" :aria-pressed="rushed" @click="rushed = true">赶时间</button>
+        <button type="button" class="chip" :aria-pressed="rushed === null" @click="rushed = null">未知</button>
+        <button type="button" class="chip" :aria-pressed="rushed === false" @click="rushed = false">不赶时间</button>
+        <button type="button" class="chip" :aria-pressed="rushed === true" @click="rushed = true">赶时间</button>
       </div>
     </div>
   </div>

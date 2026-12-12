@@ -4,7 +4,7 @@ import {
 } from '../data/demo';
 import { cardByCode } from '../data/courses';
 import { FAMILY_FINDING_PREFIX, familyObservationById } from '../data/familyObservations';
-import { CONDITION_FIELDS, assessComparability, isKnownCondition } from './charts';
+import { assessComparability, hasUnknownCondition } from './charts';
 
 export type StatusKind = 'change' | 'support' | 'feeling' | 'observed';
 
@@ -38,8 +38,7 @@ function activityName(record: Observation) {
 }
 
 function completeConditions(key: string) {
-  const parts = (key || '').split('|');
-  return parts.length === CONDITION_FIELDS.length && parts.every((part) => part !== '?' && isKnownCondition(part));
+  return !hasUnknownCondition(key);
 }
 
 function changedStep(current: Observation, previous: Observation): ObservationStepRecord | undefined {

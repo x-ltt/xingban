@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { TOWN_STORIES } from '../../data/town';
-import { useDemo } from '../../stores/demo';
+import { useGameSession } from '../../town/gameSession';
 import Icon from '../../ui/Icon.vue';
 
 interface Position { x: number; y: number }
@@ -84,7 +84,7 @@ const scenes: { id: string; name: string; places: Destination[] }[] = [
 ];
 const start: Position = { x: 15, y: 76 };
 const route = useRoute();
-const store = useDemo();
+const { store, familyGame } = useGameSession();
 const scene = ref(scenes[0]);
 const story = computed(() => TOWN_STORIES[scene.value.id]);
 const board = ref<HTMLElement | null>(null);
@@ -221,7 +221,7 @@ function savePhrase() {
         </div>
         <div class="trail-actions">
           <button v-if="!saved" class="primary" type="button" @click="savePhrase" data-pet-avoid>把这句话做成卡</button>
-          <RouterLink v-else class="btn" :to="{ name: 'town-tools' }" data-pet-avoid>打开我的卡片 <Icon name="arrow" :size="17" /></RouterLink>
+          <RouterLink v-else class="btn" :to="familyGame ? '/family/island?cards=1' : { name: 'town-tools' }" data-pet-avoid>打开我的卡片 <Icon name="arrow" :size="17" /></RouterLink>
           <p v-if="feedback" class="trail-feedback" role="status">{{ feedback }}</p>
         </div>
       </div>

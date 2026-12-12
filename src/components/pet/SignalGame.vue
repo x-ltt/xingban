@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { useDemo } from '../../stores/demo';
+import { useGameSession } from '../../town/gameSession';
 import { shareActivityCue } from '../../lib/activityCompanion';
 import Icon from '../../ui/Icon.vue';
 
-const store = useDemo();
+const { store } = useGameSession();
 const moving = ref(false);
 let pointer: number | null = null;
 

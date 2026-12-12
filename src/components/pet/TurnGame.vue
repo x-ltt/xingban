@@ -12,7 +12,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useDemo } from '../../stores/demo';
+import { useGameSession } from '../../town/gameSession';
 import { shareActivityCue } from '../../lib/activityCompanion';
 import {
   initialState, start, petTurnDone, childResponds, pause, resume, restart, end,
@@ -20,7 +20,7 @@ import {
   type GameState,
 } from '../../lib/turnGame';
 
-const store = useDemo();
+const { store } = useGameSession();
 const route = useRoute();
 
 const game = ref<GameState>(initialState(store.prefs.sound ? 'sound' : 'quiet'));

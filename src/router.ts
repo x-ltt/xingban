@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
 import { useDemo } from './stores/demo';
+import { allowDemo, isDemoAllowed, legacyFamilySection, openLegacyInDemo, takeLegacyPath } from './family/modes';
 
 /**
  * 路由表。
@@ -18,7 +19,9 @@ export const FAMILY_ROUTES: { path: string; label: string; icon: string; short: 
 ];
 
 const routes: RouteRecordRaw[] = [
-  { path: '/', redirect: '/home' },
+  { path: '/', redirect: '/family' },
+  { path: '/family/:section?', name: 'family', meta: { family: true }, component: () => import('./family/FamilyApp.vue') },
+  { path: '/demo', redirect: () => { allowDemo(true); return takeLegacyPath(); } },
   { path: '/home', name: 'home', component: () => import('./views/HomeView.vue') },
 
   { path: '/child-profile', name: 'child-profile', component: () => import('./views/ProfileView.vue') },
@@ -104,7 +107,7 @@ const routes: RouteRecordRaw[] = [
   // 演示说明
   { path: '/about-demo', name: 'about-demo', component: () => import('./views/AboutDemo.vue') },
 
-  { path: '/:pathMatch(.*)*', redirect: '/home' },
+  { path: '/:pathMatch(.*)*', redirect: '/family' },
 ];
 
 export const router = createRouter({
@@ -133,4 +136,15 @@ export const router = createRouter({
     }
     return { top: 0 };
   },
+});
+
+router.beforeEach(to => {
+  if (to.meta.family) {
+    allowDemo(false);
+    return true;
+  }
+  if (isDemoAllowed()) return true;
+  const section = legacyFamilySection(to.path);
+  if (section === 'legacy') openLegacyInDemo(to.fullPath);
+  return { name: 'family', params: { section }, replace: true };
 });

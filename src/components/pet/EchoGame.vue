@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { useDemo } from '../../stores/demo';
+import { useGameSession } from '../../town/gameSession';
 import { shareActivityCue } from '../../lib/activityCompanion';
 import Icon from '../../ui/Icon.vue';
 
 const props = defineProps<{ scene: string }>();
-const store = useDemo();
+const { store } = useGameSession();
 const stories = [
   { id: 'rain', name: '小雨来了', image: '/town/rain.webp', hint: '用鼓点画出一阵雨，想疏一点或密一点都可以。' },
   { id: 'train', name: '火车开了', image: '/town/train.webp', hint: '给火车拍一小段出发的节奏。' },

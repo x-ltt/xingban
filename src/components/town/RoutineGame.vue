@@ -2,12 +2,12 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { ROUTINE_ORDER_LABELS, TOWN_ROUTINES } from '../../data/townRoutines';
-import { useDemo } from '../../stores/demo';
+import { useGameSession } from '../../town/gameSession';
 import Icon from '../../ui/Icon.vue';
 import RoutinePicture from './RoutinePicture.vue';
 
 const route = useRoute();
-const store = useDemo();
+const { store, familyGame } = useGameSession();
 const routine = ref(TOWN_ROUTINES[0]);
 const order = ref<(string | null)[]>([]);
 const destinations = computed(() => routine.value.destinations);
@@ -179,7 +179,7 @@ function saveRoutine() {
         <strong>{{ destinations ? '每样东西都找到家了。' : '这是你排好的顺序。' }}</strong>
         <div class="routine-actions">
           <button v-if="!saved" type="button" class="primary" @click="saveRoutine">收进我的卡片</button>
-          <RouterLink v-else class="btn" :to="{ name: 'town-tools' }">打开我的卡片 <Icon name="arrow" :size="17" /></RouterLink>
+          <RouterLink v-else class="btn" :to="familyGame ? '/family/island?cards=1' : { name: 'town-tools' }">打开我的卡片 <Icon name="arrow" :size="17" /></RouterLink>
           <button type="button" @click="reset">重新摆</button>
         </div>
       </div>

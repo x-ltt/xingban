@@ -36,7 +36,7 @@ const goalPatterns = {
     supports: '准备新的地点或顺序提示，并把「再等一下」和「暂停」的选择放在孩子容易看到的位置。',
     adultResponse: '有机会就提前说清哪里变了，给孩子一点时间，再接住孩子的选择。',
     observeHow: '记下哪一件事变了、用过哪些提示、孩子怎么表达，以及家长是否容易做到。',
-    activities: ['C04-A01'],
+    activities: ['C04-A04', 'C04-A01'],
   },
 };
 

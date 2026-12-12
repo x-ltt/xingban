@@ -1,0 +1,26 @@
+{
+  "inputs": [
+    {
+      "file": "docs/acceptance/fixtures/quick-dev.v1.json",
+      "sha256": "1d76cdd33b3d07e1738f1e1d7efa628d2c29fe73c0720c2bf63455f55d92f6d5",
+      "notes": 40
+    },
+    {
+      "file": "docs/upgrade/independent/notes.json",
+      "sha256": "0b869dcca337e69268f39aa977dfbacc622c83b3ea4d29f2a4fedb9e4809a976",
+      "notes": 60
+    },
+    {
+      "file": "docs/upgrade/holdout/notes.json",
+      "sha256": "c9ce305c719449f43b2652d584abb512419b4558fe007a911ff80083cb8086bb",
+      "notes": 60
+    },
+    {
+      "file": "docs/upgrade/final-blind/notes.json",
+      "sha256": "30a9f236a422cfcd0b25d575502bf53524e3f4e55da89aa22c508a994ced8129",
+      "notes": 60
+    }
+  ],
+  "rows": 308,
+  "positive": 75
+}

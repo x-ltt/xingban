@@ -1,0 +1,407 @@
+// src/family/actionWeights.ts
+var actionWeights = [-0.1261392, -0.7080754, 1.6226523, -0.1631626, -2.624388, -0.8247234, -0.0429429, 1.6763169, 0.0931461, -0.1947304, 1.7678031, 0.8785199, -1.0041135, 1.8576346, -1.1304269, -1.9027997, -1.1343706, -1.0840905, -0.5489402, -0.6482994, -0.7574612, -0.2619625, -2.5881799, -1.6525838, 0.8828285, 0.5193217, -0.3478241, -2.4779254, -0.4658782];
+
+// src/family/noteLanguage.ts
+var closing = { "\u201C": "\u201D", "\u300C": "\u300D", "\u300E": "\u300F", '"': '"', "\u2018": "\u2019", "'": "'" };
+function segments(raw) {
+  const parts = [];
+  let start = 0, boundary = true;
+  const stack = [];
+  function emit(end) {
+    const text = raw.slice(start, end).trim();
+    if (text) {
+      const offset = raw.indexOf(text, start);
+      parts.push({ text, start: offset, end: offset + text.length, boundary, incomplete: !!stack.length });
+      boundary = false;
+    }
+    start = end;
+  }
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i];
+    if (stack.length && c === stack.at(-1)) {
+      stack.pop();
+      if (!stack.length && /^(?:我|孩子|[他她]|然后|接着|后来|又说|又问|妈妈|爸爸)/.test(raw.slice(i + 1).trimStart()))
+        emit(i + 1);
+    } else if (closing[c]) stack.push(closing[c]);
+    else if (!stack.length && /[，,。；;！!？?\r\n]/.test(c)) {
+      if (/[，,]/.test(c) && /我在想$/.test(raw.slice(start, i))) continue;
+      emit(i + Number(/[?？]/.test(c)));
+      if (!/[，,]/.test(c)) boundary = true;
+      start = i + 1;
+    }
+  }
+  emit(raw.length);
+  return parts;
+}
+var quotation = /[“「『"‘']([^”」』"’']*)[”」』"’']/gu;
+var child = /^(?:他|她|孩子|小朋友|宝宝|小孩|娃)(?!们|人|家|爸|妈)/;
+function plain(text) {
+  return text.replace(quotation, "\u25C7");
+}
+function stripTime(text) {
+  return text.replace(
+    /^(?:(?:但|可是|然后|后来|最后|接着|刚才|刚刚|今天|这时|当时|一开始|这次|过了一会儿?|结果|其实|随后|于是|当场|随即))+/,
+    ""
+  );
+}
+var doubt = /不确定|不能确定|能不能|愿不愿意|没核实|没确认|没弄清|不敢确定|似乎|是不是|会不会|有没有|到底|是否|不清楚|不知道|不记得|不太记得|记不清|好像|可能|也许|才怪|似乎|据说|应该|大概|估计|猜测|不一定|说不准|(?:了|好|完|过)没(?:有)?$|[吗么?？]$|(\p{Script=Han})(?:没|不)\1/u;
+var notWitnessed = /(?:没(?:有)?|未(?:能)?|不曾)(?:亲眼|实际|去|仔细|再|能)?(?:看|听|留意|注意|观察|核实|确认|记录|听说|提到|说|讲|喊|回答|开口|出声|作答|回应|选择)|不知情|没在场/;
+var speculative = /如果|假如|假设|要是|只要|等到|下次|明[天早晚]|以后|改天|打算|准备让|计划|希望|想让|本来想|等.+再|(?:好了|完了)再|还要|将要|假装|模拟|练习说|万一|明后天|后天|将来|下一次|想象|假使|倘若/;
+var inference = /^(?:我(?:猜想?|觉得|还?以为|推测|怀疑|估计|感觉|在想|想(?=[他她孩]))|看起来)[，,:：\s]*(.+)$/;
+function actionFeatures(text, hasSteps, continuation) {
+  const t = plain(text);
+  return [
+    true,
+    child.test(t),
+    /^我(?!们|俩|和)/.test(t),
+    /^我(?:们|俩|和)/.test(t),
+    hasSteps,
+    continuation,
+    /◇/.test(t),
+    /了/.test(t),
+    /着/.test(t),
+    /过/.test(t),
+    /把|让|被/.test(t),
+    /给|向|朝|往|对|跟|在|从/.test(t),
+    /先|就|又|再|还|只|马上/.test(t),
+    /(.)了\1/u.test(t),
+    /自己|独立|一起/.test(t),
+    /没|不|未/.test(t),
+    /说|喊|讲|问|告诉/.test(t),
+    /指|示范|手势|提醒|提示/.test(t),
+    /完|好|结束|机会|暂停/.test(t),
+    doubt.test(t),
+    notWitnessed.test(t),
+    speculative.test(t),
+    inference.test(t),
+    /想|需要|喜欢|觉得|以为|害怕|愿意|知道/.test(t),
+    /起|上|下|去|来|住|开|进|到|出|回/.test(t),
+    /一|两|几/.test(t),
+    t.length >= 5,
+    hasSteps && /把|了|好/.test(t),
+    /看见|看到|听见|听到|发现/.test(t)
+  ].map(Number);
+}
+
+// src/family/noteSteps.ts
+function normalize(s) {
+  return s.replace(/[\s了的]/g, "").replace(/清洗/g, "\u6D17").replace(/打开/g, "\u5F00").replace(/(拿|带|挂|穿|戴|关)上/g, "$1").replace(/拿出来/g, "\u53D6\u51FA").replace(/配成对/g, "\u914D\u5BF9").replace(/小?(.)[子儿]/gu, "$1").replace(/好(?=.)/g, "");
+}
+function matchStep(name, clause) {
+  if (!name) return false;
+  if (clause.includes(name)) return true;
+  const t = normalize(clause), n = normalize(name);
+  if (n.length < 2) return false;
+  if (t.includes(n)) return true;
+  for (let i = 1; i <= Math.min(3, n.length - 1); i++) {
+    const head = n.slice(0, i), tail = n.slice(i);
+    const at = t.indexOf(tail);
+    if (at >= 0 && (t.slice(0, at) + t.slice(at + tail.length)).includes(head)) return true;
+  }
+  if (/^[给用把将]/.test(n) && n.length >= 4) {
+    const rest = n.slice(1);
+    return t.includes(rest.slice(0, -2)) && t.includes(rest.slice(-2, -1));
+  }
+  return false;
+}
+function stepMatches(labels, clause) {
+  const matches = [...new Set(labels)].filter((n) => matchStep(n, clause));
+  return matches.filter((n) => !matches.some((other) => other !== n && other.includes(n)));
+}
+function maskObject(name, body) {
+  if (!name) return body;
+  for (let split = 1; split <= Math.min(3, name.length - 2); split++) {
+    const object = name.slice(split);
+    if (body.includes("\u628A" + object) || body.includes("\u5C06" + object)) return body.replace(object, "\u25A1");
+  }
+  if (body.includes(name) && name.length > 2) return body.replace(name, name[0] + "\u25A1");
+  return body;
+}
+var noChance = /没(?:有)?(?:过)?[^。]{0,20}机会|没来得及试|用不上|没有条件试/;
+var attempted = /有(?:过)?机会|试着|试了|试过|尝试|试试|试下|试一|试到|做到一半|到一半/;
+var paused = /暂停|停下|停了一下|先停|停住|中途停|半途停|做到这儿就停/;
+var together = /一起|一块儿|共同|合力|合着|[我咱]俩/;
+function helpType(t) {
+  if (/(?:没(?:有)?|未|不曾|不用|不需要)(?:再|给.{1,3})?(?:指|提醒|示范|提示|帮|用手势)/.test(t)) return;
+  if (/示范|演示|做了?一遍给.{1,4}看/.test(t)) return "model";
+  if (/口头|提醒|出声提示|说了?(?:声|一句)[^。]*(?:要|先|记得|别忘)|告诉.{1,3}怎么/.test(t)) return "verbal";
+  if (/指了|指着|指向|指给.*看|用手指|手势|指一下/.test(t)) return "gesture";
+}
+var missingEvidence = /没(?:有)?(?:提|看|说|听|想|试|开始|动手|机会|办法|记录|讲|问|留意|确认|核实|练|轮到|来得及)|未(?:观察|记录|提及|开始)|没(?:有)?(?:再|给.{1,3})?(?:指|示范|提醒|提示|帮)|不曾提醒|未曾提醒/;
+function incomplete(t, label) {
+  if (missingEvidence.test(t)) return false;
+  const neg = /(?:没(?:有)?|未(?:能)?|不曾)(?:能|敢)?(.+)/.exec(t)?.[1];
+  if (!neg) return false;
+  return label.startsWith(neg[0]) || /^(?:做|完成|装|收|拿|放|带|穿|戴|系|摆|理|开|关|洗|扣|搬|整理)|^.{1,3}(?:完|好|上|下|进去|出来|紧|住|开|对|到)/.test(
+    neg
+  );
+}
+function complete(t, label) {
+  if (/还没|没|未能|尚未|未完成|失败|没成功|不成|先试|一半|部分|一部分|刚开始|试了|试过|试着|试试|尝试|正在|忘了|差点|差一点|差些|险些|快要|快.{1,4}了|准备|想要|想把|将要|打算|拒绝|不愿|不肯|不想|只差|剩下|不能|还差|停了|^等|才开始|开始了|提醒|示范|看了|看见了|听了|练了|找了|等了|用了|拿着|问了/.test(
+    t
+  ))
+    return false;
+  if (/(?:完成|做好|做完|弄好|弄完|结束)(?:了|的|啦|喽|$)/.test(t)) return true;
+  if (/.(?:好|完|妥|紧|扁|平|稳|牢|满|直|干净|干|齐|整齐|对|到位|到|住|开|上|下|回去|进去|起来|下来|出来|回来了|成功)(?:了|的$|啦|喽)/.test(
+    t
+  ))
+    return true;
+  if (/(?:放|装|塞|倒|收|挂|摆|插|送|推|搬|带|扔|夹|贴)(?:进|回|到|在|入|上).{0,12}了/.test(t)) return true;
+  if (/(?:翻|装|放|拿|戴|搬|收|带|穿|做|系|整理|摆|合|开|关|洗|刷|叠|取|挂|擦|倒|摆|拧|贴|扣|折|卷|盛|拉|压|拆|撕)了/.test(
+    t
+  ))
+    return true;
+  return label.length > 1 && !/了.{0,4}(?:次|遍|回|会|下)/.test(t) && (t.includes(label + "\u4E86") || t.includes(label[0] + "\u4E86" + label.slice(1)));
+}
+function freeObject(t) {
+  if (/^(?:他|她|孩子|小朋友|我|自己|大人|爸爸|妈妈|家长|今天|现在|还|从|在|刚|已经|如果|后来|先|再|就|只|大家)/.test(
+    t
+  ))
+    return "";
+  return /^([\p{Script=Han}\d]{1,10}?)(?=(?:自己|独自|没(?:有)?|装|放|拿|戴|搬|收|带|穿|系|摆|合|开|关)(?:装|放|拿|戴|搬|收|带|穿|系|摆|合|开|关|好|完|了|到))/u.exec(
+    t
+  )?.[1] ?? "";
+}
+
+// src/family/quickNote.ts
+var thirdParty = /^(?:听说|据说|据他人|听.+说)|(?:妈妈|爸爸|老师|爷爷|奶奶|家长|哥哥|姐姐|弟弟|妹妹|大人|别人|阿姨|外婆|外公)(?:告诉|说|提到|觉得|问|喊)|(?:电视|视频|故事|绘本|动画|广播|录音|玩偶|玩具|电影|台词|角色|书里|屏幕).*(?:说|讲|喊|问|写)/;
+var otherActor = /(?:是|由)我(?!俩|们|和)|我(?:自己|替|帮|来|给[他她]做)|妈妈|爸爸|爷爷|奶奶|大人|成人|家长|老师|哥哥|姐姐|弟弟|妹妹|叔叔|阿姨|外婆|外公/;
+var speech = /说的是|喊的是|问的是|说了(?:一句|声)?|说|问我|问|喊|讲|告诉我|回答|答道|回我|回了句|嘟囔|叫道|念叨/;
+var correction = /^(?:我(?:刚才)?|刚才)?(?:不对|说错了|记错了|更正|纠正|其实是|应该是|改口说)/;
+var conditional = /如果|假如|假设|要是|只要|等到|万一/;
+var silence = /^(?:没|未|不)|(?:没(?:有)?|不曾|未曾?|别|不|不能|不肯|没有再|并非|并没(?:有)?|不是|没听.{0,3}|让.{0,3}|想|打算|希望|准备|会|可能|学着|试着|假装|模仿)(?:亲口|大声|小声|再|真|真的)?$/;
+var emptySpeech = /^(?:话|过|了|的|什么|一句话|了一句|一声|完|了声|着|起来)$/;
+var attributed = /^(?:说|喊|讲|问|告诉我|回答|答道|叫道|回我|回了句)/;
+function childSpeech(text, previousChild) {
+  const quote = new RegExp(quotation).exec(text);
+  const prefix = quote ? text.slice(0, quote.index) : text;
+  const hit = speech.exec(prefix);
+  if (!hit) return;
+  const before = prefix.slice(0, hit.index);
+  if (silence.test(before) || /听|转述|复述|学着|学我|代替|重复|如果|下次|要是|假如|假装|别人|别人家|录音|模仿|让我|要他|让[他她]|想让|(?:猜|觉得|希望)|叫[他她]|教[他她]|梦见|梦到|据说|[他她]们|的孩子/.test(
+    before
+  ))
+    return;
+  const speaker = /(?:孩子|他|她|小朋友|宝宝|小孩|娃)(?!们|人|家|爸|妈)/.exec(before);
+  if (speaker) {
+    if (speaker.index > 0 && !/(?:到一半|中途|的时候|时|^刚才|^今天|^当时|^后来|^刚刚)$/.test(before.slice(0, speaker.index)))
+      return;
+    if (/^(?:我|大人|老师|妈妈|爸爸)/.test(before)) return;
+  } else if (!previousChild || !quote || /^我|妈妈|爸爸|老师|别人|大人|[他她]人|[他她]们/.test(before)) return;
+  const tail = prefix.slice(hit.index + hit[0].length).replace(/^[：:\s]*/, "");
+  if (quote && tail && !/^(?:了|的|了一句|一句|了一声|了句|着|道|我|我说|是|的是|了声)$/.test(tail)) return;
+  if (quote && /^(?:了?[吗么]|了?[?？]|了?没有|是.{1,5}说的|是假的|这句话)/.test(text.slice(quote.index + quote[0].length)))
+    return;
+  if (!quote && (!speaker || emptySpeech.test(tail) || /[“「『"‘']/.test(tail) || /[?？]$/.test(tail) || !attributed.test(hit[0])))
+    return;
+  const words = quote?.[1] ?? tail.replace(/^(?:想|要)(?=\S)/, "");
+  if (!words.trim()) return;
+  const movement = child.test(before) && /(?:着|向|跟着|靠近|凑近|指了|拉住|拿起|看了|举起|捂住)/.test(before) && !/(?:对着我|看着我轻声)$/.test(before) ? before : "";
+  return { words, movement, quoted: !!quote };
+}
+function scoreAction(text, hasSteps, continuation) {
+  const x = actionFeatures(text, hasSteps, continuation);
+  return 1 / (1 + Math.exp(-x.reduce((sum, v, i) => sum + v * actionWeights[i], 0)));
+}
+function extractNote(original, labels = []) {
+  return draftNote(original, labels).map(
+    (f) => f.source === "\u5B69\u5B50\u539F\u8BDD" ? { ...f, value: f.value.replace(/^[“「"：:]+|[”」"。！!？?]+$/g, "").trim() } : f
+  );
+}
+function draftNote(original, labels = []) {
+  return analyzeNote(original, labels, true);
+}
+function analyzeNote(original, labels, useModel) {
+  const facts = /* @__PURE__ */ new Map();
+  let seq = 0, last = "", anchor = 0, childContext = false, adultContext = false;
+  let pending;
+  let conditionalScope = false, lastKeys = [], correctionStart;
+  let lastStart = 0, age = 0;
+  const stepKey = (name, field) => JSON.stringify([name, field]);
+  function retract(name) {
+    for (const field of ["opportunity", "outcome", "support"]) facts.delete(stepKey(name, field));
+  }
+  for (const part of segments(original)) {
+    let add2 = function(subject, field, value, source, from = start, key = String(seq++)) {
+      facts.set(key, { subject, field, value, source, evidence: evidence(from) });
+      keys.push(key);
+      lastKeys = keys;
+      lastStart = part.start;
+    }, observed2 = function(name, field, value, from = start) {
+      add2(name, field, value, "\u89C2\u5BDF\u63CF\u8FF0", from, stepKey(name, field));
+    };
+    var add = add2, observed = observed2;
+    let { text } = part;
+    const isCorrection = correction.exec(text);
+    if (isCorrection) {
+      correctionStart = lastStart;
+      lastKeys.forEach((key) => facts.delete(key));
+      pending = void 0;
+      text = text.slice(isCorrection[0].length).replace(/^[：:\s]+/, "");
+      if (!text) continue;
+    }
+    let t = stripTime(text);
+    const raw = plain(t);
+    const priorChild = childContext && !part.boundary, priorAdult = adultContext && !part.boundary;
+    childContext = child.test(t);
+    adultContext = /^我/.test(t);
+    const changes = correctionStart !== void 0;
+    const start = correctionStart ?? part.start;
+    correctionStart = void 0;
+    const evidence = (from = start) => original.slice(Math.min(start, from), part.end);
+    const keys = [];
+    if (part.boundary) {
+      conditionalScope = false;
+      pending = void 0;
+    }
+    if (++age > 3 || part.boundary && age > 1) last = "";
+    if (part.incomplete || !raw) continue;
+    if (notWitnessed.test(raw) || doubt.test(raw)) pending = void 0;
+    if (conditional.test(raw)) conditionalScope = true;
+    if (conditionalScope || thirdParty.test(raw) || /(?:电视|电影|视频|故事|绘本|动画|广播|录音|书|屏幕)(?:上|里|中).*(?:看|听|他|她|孩子|小朋友)/.test(raw) || /^(?:我说的|我刚才说的|我的原话|我说错|我记错)/.test(raw)) {
+      childContext = false;
+      adultContext = false;
+      continue;
+    }
+    const matches = stepMatches(labels, raw);
+    const named = matches.length === 1 ? matches[0] : "";
+    if (matches.length > 1) {
+      last = "";
+      pending = void 0;
+    }
+    if (named) {
+      last = named;
+      anchor = part.start;
+      age = 0;
+    }
+    const guess = inference.exec(t);
+    if (guess) {
+      add2("\u6210\u4EBA", "inference", guess[1].replace(/[？?。！!]$/, ""), "\u6210\u4EBA\u63A8\u6D4B");
+      childContext = false;
+      continue;
+    }
+    if (speculative.test(raw) && !child.test(raw)) continue;
+    const said = childSpeech(t, priorChild);
+    if (said) {
+      if (said.movement) add2("\u5B69\u5B50", "behavior", said.movement, "\u6210\u4EBA\u89C2\u5BDF");
+      add2("\u5B69\u5B50", "expression", said.words, "\u5B69\u5B50\u539F\u8BDD", start, said.quoted ? String(seq++) : "nonliteral");
+      childContext = true;
+      continue;
+    }
+    if (speculative.test(raw) || doubt.test(raw) || notWitnessed.test(raw) || /没开始|还没试|想让|不是|没有自己|没自己|不能说|不属于|并非|没动手|还未开始|不算|本以为|看上去|似的|仿佛|^听|^据/.test(
+      raw
+    ))
+      continue;
+    const sign = /^(?:孩子|他|她|小朋友|宝宝)(?:指向|指了指|指了|递出|递了|举起|拿出了?)(.{1,40})$/.exec(t);
+    if (sign && /卡|休息|暂停|帮忙|不要|拒绝|继续|安静/.test(sign[1])) {
+      add2("\u5B69\u5B50", "expression", sign[1], "\u6210\u4EBA\u89C2\u5BDF", start, "nonliteral");
+      continue;
+    }
+    if (/不赶时间|没(?:有)?赶时间/.test(raw)) observed2("\u60C5\u5883", "rushed", "false");
+    else if (/赶时间|赶车了|赶公交|赶地铁/.test(raw)) observed2("\u60C5\u5883", "rushed", "true");
+    const witnessed = /^我(?:只|刚|刚才|亲眼|最后|后来)?(?:看见|看着|看到|发现|观察到|确认)(?:了)?(?=他|她|孩子|小朋友|宝宝)/.test(
+      raw
+    );
+    if (witnessed) t = t.replace(/^我.*?(?:看见|看着|看到|发现|观察到|确认)了?/, "");
+    const literal = plain(t);
+    const body = maskObject(named, literal);
+    if (noChance.test(literal)) {
+      const name = named || "\u60C5\u5883";
+      if (named) retract(named);
+      observed2(name, "opportunity", "no-opportunity");
+      pending = void 0;
+      continue;
+    }
+    const prompt = labels.length && /^我.*(?:说|提醒|提示)/.test(body) && /[“「『"‘'](?:记得|别忘|请|先要)/.test(t);
+    const help = prompt ? "verbal" : child.test(body) && !/(?:我|大人)(?:给|帮|做|指|提醒|示范)/.test(body) ? void 0 : helpType(body);
+    if (help && matches.length < 2 && (labels.length || help !== "gesture" || !body.startsWith("\u6211\u628A"))) {
+      const quotedTarget = !named && body.includes("\u25C7") ? stepMatches(labels, t) : [];
+      if (quotedTarget.length === 1) {
+        last = quotedTarget[0];
+        anchor = part.start;
+        age = 0;
+      }
+      if (named || last) observed2(named || last, "support", help, named ? start : anchor);
+      else pending = { value: help, start };
+      continue;
+    }
+    if (pending && named) {
+      observed2(named, "support", pending.value, pending.start);
+      pending = void 0;
+    }
+    const joint = together.test(body);
+    const adult = /^我/.test(body) || priorAdult && /^就把/.test(body);
+    const adultQuote = /^我(?:先|就|又|还|马上|轻声|也)?(?:说|问|解释|回答|答|回应|回|告诉|安慰|跟.{1,4}说|对.{1,4}说)/.test(body);
+    if (adult && !joint && !witnessed) {
+      if (!changes && !/说不上|记不得|说不清|不记得|没法确定/.test(body) && !/^(?:我(?:没|未|不|要|想|会|准备|打算|希望|正在想|只看到|只听到|记得|看到|看见|发现|猜|听到|听见|以为|在想|刚才记|说的|说错|忘记|忘了|担心|根本没))/.test(
+        body
+      ) && (adultQuote || /^我(?:先停|先等|把|收起)|^就把/.test(body) || useModel && scoreAction(t, !!labels.length, false) >= 0.45)) {
+        add2("\u6210\u4EBA", "response", t, "\u6210\u4EBA\u81EA\u8FF0");
+      }
+      continue;
+    }
+    if (!joint && /我(?:已经|早就|刚才|刚刚|先|就|自己|帮|把|亲自|替|给|放|戴|拿|装|做|穿|完成|洗|收|叠|开|关)/.test(body) && !child.test(body) || body.includes("\u25C7") || matches.length > 1 || !joint && otherActor.test(body) && !child.test(body))
+      continue;
+    const elliptical = /^(?:(?:他|她|孩子|小朋友|宝宝|最后|然后|这一步|也|还是|都|又|就|全|自己|先|一个人|独自|独立|才|已经|跟着|照着|继续|中途|我俩|我们|一起|合着|合力|是|后来|还|没|有|终于|确实|结果|在|但|再|动作|途中|当时|接着|却|不小心|刚))*?(?:试|完成|做|弄|暂停|停下|停住|停了|结束|好[了的]|完[了的])/.test(
+      body
+    );
+    const scoped = last && (!part.boundary || changes) && !/^当前|^当场|^这次暂停/.test(text) && (elliptical || /动作.*(?:停下|暂停)/.test(body) || body.includes(last[0]) || /^(?:他|她|孩子|小朋友|又|就|全|还是|也|都|没|已经|最后|照着|跟着|才|后来|我俩|我们|一起|是|合着|合力|中途)*.{1,2}(?:好|完|紧|住|上|开|对|下)(?:了|的)?$/.test(
+      body
+    ) && !body.includes("\u628A"));
+    const target = named || (scoped ? last : "") || (!labels.length ? freeObject(body) : "");
+    const contextStart = named || !last ? start : anchor;
+    const explicit = attempted.test(literal);
+    if (explicit) observed2(target || "\u60C5\u5883", "opportunity", "happened", contextStart);
+    if (paused.test(body)) {
+      if (target && (named || !/^先停/.test(body)) && !/^先暂停$/.test(body)) {
+        observed2(!named && /^后来暂停/.test(text) ? "\u60C5\u5883" : target, "opportunity", "happened", contextStart);
+        observed2(target, "outcome", "paused", contextStart);
+        if (facts.get(stepKey(target, "support"))?.value === "none") facts.delete(stepKey(target, "support"));
+      } else if (/当前暂停|这次暂停|当场暂停/.test(text)) observed2("\u60C5\u5883", "opportunity", "happened");
+      continue;
+    }
+    const isChild = child.test(body);
+    const continued = priorChild && !isChild && /^(?:又|还|把|看|手|脚|头|只是|接着|转身|伸|拉|指|点|摇)/.test(body);
+    const concrete = /^(?:他|她|孩子|小朋友)(?:.+着.+着$|转身|径直|默默|往.+走|向.+走|捂住|张开|抬头|拉住|指了指|摇了摇头|点了点头|帮我|把.+(?:推开|推到|举起|递给|挪开|藏在))/.test(
+      body
+    );
+    if ((isChild || continued) && !/(?:应该|认为|觉得|喜欢|不愿|好像|害怕|也许|可能|想要|想去|想让|希望|看起来|说|讲|喊|告诉|不想|不肯|不高兴|没|未|准备|拒绝|猜|估计|需要)/.test(
+      body
+    ) && (concrete || !target && !explicit && useModel && scoreAction(t, !!labels.length, continued) >= 0.45)) {
+      add2("\u5B69\u5B50", "behavior", t, "\u6210\u4EBA\u89C2\u5BDF");
+      childContext = true;
+      continue;
+    }
+    if (!target || !joint && otherActor.test(body) || /(?:[他她]|孩子)说|问|喊|告诉|听到|听见|刚要|准备|试图|本来|原来想|帮[他她]|替[他她]|打算|想要|可以|学会|学着|能够|已经会|催|练习|需要|愿意|可能|让.{1,4}去/.test(
+      body
+    ))
+      continue;
+    if (/(?:由|是)(?:别人|其他人|同伴|同学)|(?:没(?:有)?|不)是|(?:[他她]的|孩子的).*(?:爸|妈)|[他她]人|代劳|(?:看见|看到|听说|听见).*别人|未必|快完成|差点|好像|不会|说过|让[他她]自己|请[他她]|要[他她]|要求|提醒|希望|想象|以为|假设|才算|就可以|就能|教[他她]|能自己|该|昨晚说|明明没/.test(
+      body
+    ))
+      continue;
+    if (!joint && /(?:是|由|让)(?:[\u4e00-\u9fff]{1,4})(?:帮忙|代替|代为|替他|替她)/.test(body)) continue;
+    if (incomplete(body, target)) {
+      observed2(target, "outcome", "not-completed", contextStart);
+      if (facts.get(stepKey(target, "support"))?.value === "none") facts.delete(stepKey(target, "support"));
+    } else if (complete(body, target) || literal.includes(target + "\u4E86") && complete(literal, target)) {
+      observed2(target, "opportunity", "happened", contextStart);
+      observed2(target, "outcome", "completed", contextStart);
+      if (joint) observed2(target, "support", "joint", contextStart);
+      else if (/自己|一个人|独自|独立|没有(?:任何|额外)?提示/.test(body) && !facts.has(stepKey(target, "support")))
+        observed2(target, "support", "none", contextStart);
+    }
+  }
+  return [...facts.values()];
+}
+function quickNoteQuestion(facts) {
+  if (facts.some((fact) => fact.field === "outcome" || fact.field === "result")) return "";
+  if (facts.some((fact) => fact.field === "expression")) return "\u540E\u6765\u53D1\u751F\u4E86\u4EC0\u4E48\uFF1F\u8BB0\u4E0D\u6E05\u65F6\u53EF\u4EE5\u7559\u7A7A\u3002";
+  return "\u8FD9\u6B21\u6700\u60F3\u8BB0\u4E0B\u54EA\u4E2A\u4E8B\u5B9E\uFF1F\u4E5F\u53EF\u4EE5\u53EA\u4FDD\u7559\u539F\u8BDD\u3002";
+}
+export {
+  analyzeNote,
+  draftNote,
+  extractNote,
+  quickNoteQuestion
+};

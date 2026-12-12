@@ -23,7 +23,7 @@ import ReviewStepChart from '../components/ReviewStepChart.vue';
 import ReviewReportOverview from '../components/ReviewReportOverview.vue';
 import { assessComparability, explainConditionDiff, compareToBaseline, type DomainRow } from '../lib/charts';
 import { viewFromSnapshot, viewAsDraft, type ReportView } from '../lib/reportView';
-import { deriveReviewHighlights, type ReviewEvidence, type ReviewHighlights } from '../lib/reviewHighlights';
+import { deriveReviewHighlights, reviewContextKey, type ReviewEvidence, type ReviewHighlights } from '../lib/reviewHighlights';
 import { buildReviewChartSeries } from '../lib/reviewChartSeries';
 import type { TownObservation } from '../data/town';
 
@@ -78,7 +78,7 @@ const goals = computed(() => plan.value.goals);
 const goalReviews = computed(() =>
   goals.value.map((g) => {
     const obs = observations.value
-      .filter((o) => o.goalId === g.id)
+      .filter((o) => o.goalId === g.id && o.planId === plan.value.planId && o.planVersion === plan.value.version)
       .sort((a, b) => a.observedAt.localeCompare(b.observedAt));
 
     const happened = obs.flatMap((o) => o.steps.filter((s) => s.opportunity === 'happened'));
@@ -92,7 +92,9 @@ const goalReviews = computed(() =>
 
     // R05：本期记录之间的可比性
     const keys = obs.map((o) => o.conditionsKey);
-    const cmp = assessComparability(keys);
+    const cmp = new Set(obs.map(reviewContextKey)).size > 1
+      ? { comparable: false, reason: '活动或步骤版本不同，分开展示。', differingFields: ['活动或步骤定义'], unknownFields: [] }
+      : assessComparability(keys);
 
     /**
      * 复核 05 · 6：本期条件一致 ≠ 可与起点对照。
@@ -273,6 +275,8 @@ const view = computed<ReportView>(() => {
        */
       evidenceSnapshot: observations.value.map((o) => ({
         id: o.id,
+        childId: o.childId,
+        planId: o.planId,
         goalId: o.goalId,
         activityCode: o.activityCode,
         planVersion: o.planVersion,
@@ -337,7 +341,7 @@ const body = computed(() => view.value.body as {
   }[];
   observations: {
     id: string; observedAt: string; goalId: string; goalCode?: string; scene: string;
-    familyBurden: string; rushed: boolean;
+    familyBurden: string; rushed: boolean | null;
     completed: number; independent: number; notCompleted: number; paused: number;
   }[];
 });

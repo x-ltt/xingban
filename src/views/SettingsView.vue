@@ -148,7 +148,7 @@ function forgetLastPath() {
 const exported = ref(false);
 
 function exportAll() {
-  downloadStateJson(JSON.parse(store.exportSnapshot()), '星伴-演示状态');
+  downloadStateJson(JSON.parse(store.exportSnapshot()), '童屿同行-演示状态');
   exported.value = true;
   refreshStorage();
   window.setTimeout(() => { exported.value = false; }, 3000);
@@ -166,7 +166,7 @@ function copyDiagnostics() {
     userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent,
     href: typeof location === 'undefined' ? '' : location.origin + location.hash,
   });
-  downloadStateJson({ 诊断信息: text }, '星伴-诊断信息');
+  downloadStateJson({ 诊断信息: text }, '童屿同行-演示诊断');
   flash('已导出一份诊断信息（不含观察正文和密码）。');
 }
 

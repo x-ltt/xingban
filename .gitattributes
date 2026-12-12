@@ -1,0 +1,21 @@
+# The independent reports hash original bytes, including line endings.
+src/family/quickNote.ts text eol=lf
+src/family/noteSteps.ts text eol=lf
+src/family/noteLanguage.ts text eol=lf
+src/family/actionWeights.ts text eol=lf
+src/family/QuickNoteForm.vue text eol=lf
+evaluation/train-note.mjs text eol=lf
+evaluation/note-blind.mjs text eol=lf
+tests/quicknote.test.ts text eol=lf
+docs/quicknote-blind/runs/** -text
+docs/quicknote-blind/sealed/** -text
+docs/quicknote-blind/baseline/*.txt -text
+docs/quicknote-blind/training.json text eol=lf
+docs/acceptance/fixtures/*.json -text
+docs/upgrade/independent/*.json -text
+docs/upgrade/holdout/*.json -text
+docs/upgrade/final-blind/*.json -text
+evaluation/note-release.mjs text eol=lf
+tests/note-context.test.ts text eol=lf
+docs/quicknote-blind/protocol-*.json text eol=lf
+docs/acceptance/fixtures/frozen-hashes.json whitespace=cr-at-eol

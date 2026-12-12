@@ -51,7 +51,7 @@ watch([host, isBag], ([element, backpack], _previous, onCleanup) => {
 
 <template>
   <div class="town-game-view">
-    <nav class="town-game-navigation" aria-label="星伴小城">
+    <nav class="town-game-navigation" aria-label="童屿小岛">
       <BackButton to="/child-space/workshop">回游戏工坊</BackButton>
       <RouterLink class="btn ghost" to="/child-space/tools">打开我的卡片</RouterLink>
     </nav>

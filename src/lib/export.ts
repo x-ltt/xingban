@@ -17,7 +17,7 @@ export function printCurrentView() {
 /** 下载当前选中报告版本的完整 JSON 数据。 */
 export function downloadReportJson(report: ReportSnapshot, childCode: string) {
   const payload = {
-    _说明: '本文件为 SERA·星伴 候选体验版的报告数据导出，内容为合成演示资料。',
+    _说明: '本文件为 童屿同行合成演示的报告数据导出，内容为合成演示资料。',
     _导出时间: new Date().toISOString(),
     _导出范围: '当前选中版本（不是最新版本，也不是屏幕截图）',
     report: {
@@ -37,7 +37,7 @@ export function downloadReportJson(report: ReportSnapshot, childCode: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `星伴-${report.kind}-v${report.version}-${childCode}.json`;
+  a.download = `童屿同行-演示-${report.kind}-v${report.version}-${childCode}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -45,7 +45,7 @@ export function downloadReportJson(report: ReportSnapshot, childCode: string) {
 }
 
 /** 下载任意演示状态（供验收核对，不是正式备份）。 */
-export function downloadStateJson(state: unknown, name = '星伴-演示状态') {
+export function downloadStateJson(state: unknown, name = '童屿同行-演示-演示状态') {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

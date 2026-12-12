@@ -1,7 +1,7 @@
-﻿param([switch]$NoOpen)
+﻿param([switch]$NoOpen, [ValidateRange(1024,65535)][int]$Port = 5178)
 $ErrorActionPreference = 'Stop'
 
-$address = 'http://127.0.0.1:5178/'
+$address = "http://127.0.0.1:$Port/"
 $frontend = $PSScriptRoot
 $vite = Join-Path $frontend 'node_modules\vite\bin\vite.js'
 $index = Join-Path $frontend 'dist\index.html'
@@ -21,41 +21,25 @@ function Test-CurrentBuild {
 }
 
 try {
+    if (-not (Test-Path -LiteralPath (Join-Path $frontend 'dist\version.json') -PathType Leaf)) {
+        throw '请先运行 npm run build，生成童屿同行正式包。'
+    }
     $entryHtml = [IO.File]::ReadAllText($index).Trim()
     if (-not (Test-CurrentBuild)) {
-        $runtime = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe'
-        if (-not (Test-Path -LiteralPath $runtime -PathType Leaf)) {
-            $runtime = (Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
-        }
+        $runtime = (Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
         if (-not (Test-Path -LiteralPath $vite -PathType Leaf)) {
-            throw "Could not find the platform's Vite runtime."
+            throw '依赖尚未安装，请先运行 npm ci。'
         }
-
-        $ports = @(Get-NetTCPConnection -LocalPort 5178 -State Listen -ErrorAction SilentlyContinue)
+        $ports = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
         if ($ports.Count) {
-            $runningIds = @($ports.OwningProcess | Sort-Object -Unique)
-            $existing = @($runningIds | ForEach-Object {
-                Get-CimInstance Win32_Process -Filter "ProcessId=$_"
-            })
-            foreach ($process in $existing) {
-                $command = [string]$process.CommandLine
-                if ($process.Name -ne 'node.exe' -or
-                    $command.IndexOf($vite, [StringComparison]::OrdinalIgnoreCase) -lt 0 -or
-                    $command -notmatch '--port 5178\b') {
-                    throw 'Port 5178 is in use by a different application.'
-                }
-            }
-            foreach ($process in $existing) {
-                Stop-Process -Id $process.ProcessId -ErrorAction Stop
-                Wait-Process -Id $process.ProcessId -Timeout 5 -ErrorAction SilentlyContinue
-            }
+            throw "端口 $Port 正在使用。请用 -Port 5181 等空闲端口启动。"
         }
 
         New-Item -ItemType Directory -Path $logDir -Force | Out-Null
         $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
         $launchArgs = @{
             FilePath = $runtime
-            ArgumentList = '"{0}" preview --host 127.0.0.1 --port 5178 --strictPort' -f $vite
+            ArgumentList = '"{0}" preview --host 127.0.0.1 --port {1} --strictPort' -f $vite, $Port
             WorkingDirectory = $frontend
             RedirectStandardOutput = Join-Path $logDir "desktop-$stamp.out.log"
             RedirectStandardError = Join-Path $logDir "desktop-$stamp.err.log"
@@ -73,10 +57,10 @@ try {
         if (-not $ready) { throw "The platform failed to start. See logs\desktop-$stamp.err.log." }
     }
     if ($NoOpen) { Write-Output "Ready: $address"; exit 0 }
-    Start-Process ($address + '#/home')
+    Start-Process ($address + '#/family')
 } catch {
     if ($NoOpen) { throw }
     Add-Type -AssemblyName PresentationFramework
-    [void][System.Windows.MessageBox]::Show(('星伴暂时打不开。' + [Environment]::NewLine + $_.Exception.Message), '星伴平台')
+    [void][System.Windows.MessageBox]::Show(('童屿同行暂时打不开。' + [Environment]::NewLine + $_.Exception.Message), '童屿同行')
     exit 1
 }

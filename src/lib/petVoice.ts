@@ -42,8 +42,9 @@ export function usePetVoice(
   onTranscript: (text: string) => void,
   getVolume: () => number,
   browser: VoiceWindow | undefined = typeof window === 'undefined' ? undefined : window as unknown as VoiceWindow,
+  options: { localOnly?: boolean } = {},
 ) {
-  const RecognitionConstructor = browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition;
+  const RecognitionConstructor = options.localOnly ? undefined : browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition;
   const synth = browser?.speechSynthesis;
   const Utterance = browser?.SpeechSynthesisUtterance;
   const state = ref<RecognitionState>('idle');
@@ -60,16 +61,21 @@ export function usePetVoice(
   }
 
   function play(text: string) {
-    if (!synth || !Utterance || state.value !== 'idle' || !text.trim()) return;
+    if (state.value !== 'idle' || !text.trim()) return;
+    if (!synth || !Utterance) { notice.value = noPlayback; return; }
     stopSpeech();
     notice.value = '';
     const next = new Utterance(text);
     next.lang = 'zh-CN';
     next.rate = 0.9;
     next.volume = getVolume();
-    const voices = synth.getVoices();
+    const voices = synth.getVoices().filter(voice => !options.localOnly || voice.localService);
     next.voice = voices.find((voice) => /^zh[-_]cn$/i.test(voice.lang))
       ?? voices.find((voice) => /^zh(?:[-_]|$)/i.test(voice.lang)) ?? null;
+    if (options.localOnly && !next.voice) {
+      notice.value = '这台设备没有可用的本地中文朗读音色，可以继续看图和文字。';
+      return;
+    }
     function finish() {
       if (utterance !== next) return;
       utterance = undefined;

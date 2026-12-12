@@ -1,0 +1,390 @@
+{
+  "T01": {
+    "note": "空白家庭直接显示制卡、“我想说”和临时使用提示。首次出示未要求建档、登录或口令。",
+    "evidence": [
+      "e2e/chromium/T01-empty-home.png"
+    ]
+  },
+  "T02": {
+    "note": "显式打开演示后修改并持久化偏好。回家庭、刷新和旧 R3 深链均无演示资料。旧损坏备份不变。",
+    "evidence": [
+      "e2e/chromium/T43-compatibility-routes.json"
+    ]
+  },
+  "T03": {
+    "note": "空白变化卡、次日情境复用、书包的主链已运行。换用植物园、社区活动室、外婆和菜市场物品仍能按输入生成。",
+    "evidence": [
+      "e2e/chromium/T34-cold-offline-handoff.png",
+      "e2e/chromium/T31-a4-long-child.pdf"
+    ]
+  },
+  "T04": {
+    "note": "无目标、G04 和 G04＋G01 分别检查。首页保留变化和表达入口，并无装包强制跳转。",
+    "evidence": [
+      "e2e/chromium/T04-two-goals.png"
+    ]
+  },
+  "T05": {
+    "note": "原卡逐步改时间、改人及设为未知，独立字段保持；检查儿童、成人、交接和朗读文本。浏览器复核新打印不含旧值。",
+    "evidence": [
+      "e2e/chromium/T31-a4-short-duplex.pdf",
+      "e2e/chromium/U02-retracted.png",
+      "e2e/webkit/U02-retracted.png",
+      "../../upgrade/changes.result.json"
+    ]
+  },
+  "T06": {
+    "note": "旧接送设置与新变化分开。新卡的接送人、地点、承诺、选项和时间未经确认保持空白。",
+    "evidence": [
+      "algorithm/change-pairs.result.json"
+    ]
+  },
+  "T07": {
+    "note": "配图和选项从新版投影、朗读与打印移除，旧版仍可在记录中打开。",
+    "evidence": [
+      "e2e/chromium/T07-previous-version.png",
+      "e2e/chromium/T31-a4-short-duplex.pdf"
+    ]
+  },
+  "T08": {
+    "note": "在浏览器固定时钟里跨过上海零点，今日卡从首页移除，旧卡仍可在历史查看。",
+    "evidence": [
+      "e2e/chromium/T08-shanghai-midnight-history.png",
+      "e2e/chromium/U06-change-home.png",
+      "e2e/webkit/U06-change-home.png"
+    ]
+  },
+  "T09": {
+    "note": "首页一次操作打开表达板，随后可求助或暂停。当前现场求助和暂停可直接点按。",
+    "evidence": [
+      "e2e/chromium/T10-child-paused.png"
+    ]
+  },
+  "T10": {
+    "note": "两次通过本地语音 API 合成夹具触发播放，暂停、拒绝各取消一次；改选不自动恢复，不记即退出。",
+    "evidence": [
+      "e2e/chromium/T10-voice-events.json",
+      "e2e/webkit/T10-voice-events.json",
+      "e2e/chromium/U01-clarify.png",
+      "e2e/webkit/U01-clarify.png"
+    ]
+  },
+  "T11": {
+    "note": "切换只用卡片前后家庭库修订号一致，推荐或记录邀请收起，常用表达仍可达。",
+    "evidence": [
+      "e2e/chromium/T36-vault-metadata.json",
+      "e2e/chromium/T44-layout.json"
+    ]
+  },
+  "T12": {
+    "note": "暂停表达、成人实际收起积木和未知结果在保存、回顾与恢复后的记录中分别出现。沉默、猜测留在各自来源。",
+    "evidence": [
+      "e2e/chromium/T23-r3-current.png",
+      "algorithm/quick-holdout.result.json"
+    ]
+  },
+  "T13": {
+    "note": "演示装包游戏制作卡片，持久化计数中现实观察仍为零；家庭侧只出示并退出也不产生记录。",
+    "evidence": [
+      "e2e/chromium/T43-compatibility-routes.json"
+    ]
+  },
+  "T14": {
+    "note": "单独保留方法，再关闭和打开，方法可用且生活记录仍为空。",
+    "evidence": [
+      "e2e/chromium/T39-backup-rejection.json"
+    ]
+  },
+  "T15": {
+    "note": "24 个预先冻结的推荐案例中，同类、材料、归属和停用均进入判定。禁止项与错误继续均为零。 另测 70 组主动推荐，40 组首选正确、30 组正确不推。",
+    "evidence": [
+      "algorithm/recommend.result.json",
+      "e2e/chromium/U04-reuse.png",
+      "e2e/webkit/U04-reuse.png",
+      "../../upgrade/methods.result.json"
+    ]
+  },
+  "T16": {
+    "note": "点按仅这次不用、撤回、停用、恢复、编辑、删除实际改变检索结果；冲突、无历史在冻结样例检验。",
+    "evidence": [
+      "algorithm/recommend.result.json",
+      "e2e/chromium/T39-backup-rejection.json"
+    ]
+  },
+  "T17": {
+    "note": "同一清单对象支持步骤增删调序，以及第二个生活清单。旧版通过历史访问。",
+    "evidence": [
+      "e2e/chromium/T31-a4-long-child.pdf",
+      "e2e/chromium/T07-previous-version.png",
+      "e2e/chromium/U03-scene-320.png",
+      "e2e/webkit/U03-scene-320.png"
+    ]
+  },
+  "T18": {
+    "note": "水壶明确完成且无额外提示；雨伞只记录手势，结果保留未知；课本没有自动填入。 本项针对指定输入。旧版首次盲测未达标。A 至 F 批已用于回归。独立封存的 G、H、I 三批分别通过，合计 345 项命中、6 项误提、82 项漏提、0 项关键误判。",
+    "evidence": [
+      "e2e/chromium/T18-quick-confirm.png",
+      "algorithm/quick-dev.result.json",
+      "../../quicknote-blind/runs/release-GHI/results.json",
+        "../../quicknote-blind/chromium.json",
+        "../../quicknote-blind/webkit.json",
+        "../../quicknote-blind/runs/release-GHI/checksums.json",
+        "../../upgrade/first-final-blind.result.json",
+      "../../upgrade/final-blind.result.json"
+    ]
+  },
+  "T19": {
+    "note": "开发反例与另写的领域反例检验否定、纠正与成人完成。均保留可核对来源。",
+    "evidence": [
+      "algorithm/quick-dev.result.json"
+    ]
+  },
+  "T20": {
+    "note": "孩子休息原话和成人推测分开，无机会不填完成。",
+    "evidence": [
+      "algorithm/quick-dev.result.json",
+      "algorithm/quick-holdout.result.json"
+    ]
+  },
+  "T21": {
+    "note": "三个入口共用确认表。取消后不写入，编辑或清除候选、跳过单一追问后可提交。",
+    "evidence": [
+      "e2e/chromium/T18-quick-confirm.png",
+        "e2e/chromium/quicknote-reviewed-mobile.png",
+        "e2e/webkit/quicknote-reviewed-mobile.png"
+    ]
+  },
+  "T22": {
+    "note": "在两引擎模拟麦克风拒绝、不支持、无密钥、超时和无效返回。模拟拦截没有向外部服务发送信息。",
+    "evidence": [
+      "e2e/chromium/T22-faults.json",
+      "e2e/webkit/T22-faults.json"
+    ]
+  },
+  "T23": {
+    "note": "建立目标之前先保存快记；之后人工建立计划、选择版本、补齐并形成 R3。",
+    "evidence": [
+      "e2e/chromium/T23-r3-current.png",
+      "e2e/webkit/T23-r3-current.png"
+    ]
+  },
+  "T24": {
+    "note": "同一现场来源双击保存保持一条；故障后重试不会多写。独立事件即使正文相同仍各保留一条。",
+    "evidence": [
+      "e2e/chromium/T40-storage-fail-draft-retained.png"
+    ]
+  },
+  "T25": {
+    "note": "已发生无结果、无机会、暂停、未完成、明确完成和帮助分别断言，混合帮助无细节时正式保存被拒绝。",
+    "evidence": [
+      "algorithm/quick-holdout.result.json"
+    ]
+  },
+  "T26": {
+    "note": "逐项及双空条件测试。历史 calm 未核实，未覆盖旧原值。视觉支持和成人回应用各自字段名。",
+    "evidence": [
+      "baseline/known-failures.log",
+      "unit-results.json"
+    ]
+  },
+  "T27": {
+    "note": "测试不同家庭、儿童、计划、目标、活动、步骤与分隔符，另有同条件两条对照。R3 无起点时无提升结论。",
+    "evidence": [
+      "e2e/chromium/T23-r3-current.png"
+    ]
+  },
+  "T28": {
+    "note": "R1、R2、R3 形成后修改档案、事件与步骤，历史文档内容数组字节一致；旧卡可以回看。",
+    "evidence": [
+      "e2e/chromium/T07-previous-version.png",
+      "e2e/chromium/U05-cross-scene.png",
+      "e2e/webkit/U05-cross-scene.png"
+    ]
+  },
+  "T29": {
+    "note": "从事件选择生成家庭摘要。接收者视图从空选开始，只取家长确认的投影。",
+    "evidence": [
+      "e2e/chromium/T29-family-summary.pdf",
+      "e2e/chromium/T34-cold-offline-handoff.png"
+    ]
+  },
+  "T30": {
+    "note": "私密标记在家庭记录、纸卡原因与演示隔离夹具中。撤销回应后，接收者辅助文本、PDF 与 JSON 无标记和内部编号。",
+    "evidence": [
+      "e2e/chromium/T30-accessible-receiver.json",
+      "e2e/chromium/T30-allowlisted-output.json",
+      "e2e/chromium/T30-allowlisted-recipient.pdf",
+      "print-rendered/content-check.json"
+    ]
+  },
+  "T31": {
+    "note": "Chromium 生成实际 A4 PDF。常规样张各一页，满 24 步长清单共三页，逐步核对文字顺序与裁切区。WebKit 核对打印布局。",
+    "evidence": [
+      "print-rendered/T31-a4-short-duplex-1.png",
+      "print-rendered/T31-a4-long-child-1.png",
+      "print-rendered/T31-a4-adult-1.png",
+      "print-rendered/T31-a4-handoff-1.png",
+      "launch/T31-multipage-child.pdf",
+      "print-rendered/metadata.json",
+      "print-rendered/content-check.json",
+      "print-rendered/overview.png"
+    ]
+  },
+  "T32": {
+    "note": "断网生成旧交接副本，撤销一个字段后再次下载。两份实际文件的回应字段不同，并显示已分享副本需自行回收。",
+    "evidence": [
+      "e2e/chromium/T32-offline-copy-before-withdraw.json",
+      "e2e/chromium/T30-offline-recipient.json"
+    ]
+  },
+  "T33": {
+    "note": "正式应用检查清单、两个尺寸的图标和活动服务线程。两引擎断网重开时笔记本插画可读。开发端口没有正式构建的服务线程。",
+    "evidence": [
+      "e2e/chromium/T33-pwa.json",
+      "e2e/webkit/T33-pwa.json",
+      "e2e/webkit/T34-navigation-cache-variant.json",
+      "launch/dev-origin.json"
+    ]
+  },
+  "T34": {
+    "note": "两引擎断网制卡、表达、首存和留办法，关页重开后复用、回顾及交接。固定首页在构造缓存变体时仍可离线加载。WebKit 另做 10 次独立冷启动均成功。",
+    "evidence": [
+      "e2e/chromium/T34-cold-offline-handoff.png",
+      "e2e/webkit/T34-cold-offline-handoff.png",
+      "e2e/chromium/T34-navigation-cache-variant.json",
+      "e2e/webkit/T34-navigation-cache-variant.json",
+      "launch/T34-webkit-cold-starts.json",
+      "final-verify.log",
+      "e2e/chromium/U08-public-assets.json",
+      "e2e/webkit/U08-public-assets.json"
+    ]
+  },
+  "T35": {
+    "note": "更新夹具缺一个预缓存图片时安装失败，旧构建与旧记录可用。新夹具成功后切换到新构建，坏库也能经加密备份确认修复。",
+    "evidence": [
+      "e2e/chromium/T35-update-fixture.json",
+      "e2e/webkit/T35-update-fixture.json",
+      "e2e/webkit/T39-damaged-vault-restored.png"
+    ]
+  },
+  "T36": {
+    "note": "两引擎检查家庭路径的请求、异常、URL、静态缓存索引和实际密封的 IndexedDB。未出现家庭正文或未授权 API 请求。 对独立公开资源库中的文件逐一核对构建摘要。",
+    "evidence": [
+      "e2e/chromium/T36-journey-network.json",
+      "e2e/webkit/T36-journey-network.json",
+      "e2e/chromium/T36-vault-metadata.json",
+      "e2e/chromium/U08-public-assets.json",
+      "e2e/webkit/U08-public-assets.json"
+    ]
+  },
+  "T37": {
+    "note": "进入及刷新儿童视图、其他标签、私密直达和错误口令均不显示家长正文，正确解锁后仍可读取。",
+    "evidence": [
+      "e2e/chromium/T37-locked-other-tab.png",
+      "e2e/webkit/T37-locked-other-tab.png",
+      "launch/browser-details.json"
+    ]
+  },
+  "T38": {
+    "note": "两种引擎各自空资料恢复、再次导入去重，并实际 Chromium 与 WebKit 双向交换备份。",
+    "evidence": [
+      "e2e/chromium/T38-cross-engine.json",
+      "e2e/webkit/T38-cross-engine.json",
+      "e2e/chromium/T38-clean-restore-dedupe.png",
+      "launch/fusion-transfer.json"
+    ]
+  },
+  "T39": {
+    "note": "错误口令、修改头与密文、截断、未知版本拒绝写入。同编号冲突保留旧库，结构损坏走独立修复。",
+    "evidence": [
+      "e2e/chromium/T39-backup-rejection.json",
+      "e2e/webkit/T39-backup-rejection.json"
+    ]
+  },
+  "T40": {
+    "note": "浏览器注入空间不足后提示未保存，保留草稿。拒写与已经入队后中断在事务测试验证，重试无重复。",
+    "evidence": [
+      "e2e/chromium/T40-storage-fail-draft-retained.png",
+      "e2e/webkit/T40-storage-fail-draft-retained.png"
+    ]
+  },
+  "T41": {
+    "note": "单条删除移除关联、旧副本不能隐式还原。整个家庭库清空后确认为空，未改旧演示备份。",
+    "evidence": [
+      "e2e/chromium/T36-vault-metadata.json"
+    ]
+  },
+  "T42": {
+    "note": "走查原版视觉、家庭首页快捷入口、手机空状态、加载、无图出示、写入失败、断网、锁定与旧深链。两引擎实点家庭支持组的三项链接。",
+    "evidence": [
+      "e2e/chromium/T01-empty-home.png",
+      "e2e/chromium/T40-storage-fail-draft-retained.png",
+      "e2e/chromium/T44-child-390.png",
+      "e2e/chromium/T43-old-tools-in-demo.png",
+      "launch/T42-loading-state.png",
+      "launch/T42-legacy-home-reference.png",
+      "launch/T42-home-links-390.png",
+      "launch/family-empty-states.png",
+      "launch/T18-quick-evidence-390.png",
+      "launch/T10-pause-320.png",
+      "launch/side-tab-layout.json"
+    ]
+  },
+  "T43": {
+    "note": "家庭模式可直接用课程、档案、原问卷、家长支持、科普和故事游戏。实做计划与观察，交接默认空选。兼容演示的旧入口和资料继续隔离。",
+    "evidence": [
+      "e2e/chromium/T43-compatibility-routes.json",
+      "e2e/webkit/T43-compatibility-routes.json",
+      "launch/T43-legacy-support.pdf",
+      "e2e/chromium/fusion-activity.png",
+      "e2e/webkit/fusion-profile.png",
+      "e2e/chromium/fusion-island-390.png"
+    ]
+  },
+  "T44": {
+    "note": "四种规定视口检查首屏的制卡、表达、日常清单、记一句和横向宽度。缩短视口模拟输入法占用，输入及整理按钮仍可见可点。",
+    "evidence": [
+      "e2e/chromium/T44-layout.json",
+      "e2e/chromium/T44-home-320.png",
+      "e2e/chromium/T44-home-390.png",
+      "e2e/chromium/T44-home-768.png",
+      "e2e/chromium/T44-home-1440.png",
+      "e2e/chromium/T44-keyboard-height-emulation.png",
+      "e2e/chromium/fusion-courses-390.png",
+      "e2e/webkit/fusion-knowledge-390.png",
+      "e2e/chromium/fusion-home-390.png"
+    ]
+  },
+  "T45": {
+    "note": "键盘激活表达，Escape 关闭对话并还焦点。核对 200% 浏览排版、减少动态、无声和 44 CSS 像素触控区。",
+    "evidence": [
+      "e2e/chromium/T45-zoom-200-reduced-motion.png",
+      "e2e/chromium/T44-layout.json",
+      "launch/browser-details.json"
+    ]
+  },
+  "T46": {
+    "note": "实际运行原有与新增单测、类型检查、正式构建和完整 verify。新代码、浏览器测试和评测参与类型检查。",
+    "evidence": [
+      "final-verify.log",
+      "unit-results.json"
+    ]
+  },
+  "T47": {
+    "note": "Chromium、WebKit 正式主链实跑，跨引擎恢复通过。旧兼容脚本启动后的构建号与本机正式包一致。",
+    "evidence": [
+      "e2e/chromium/T36-journey-network.json",
+      "e2e/webkit/T36-journey-network.json",
+      "launch/desktop.json"
+    ]
+  },
+  "T48": {
+    "note": "最终构建用新测试资料复跑三故事、冻结实验、损坏修复和断网。链接、截图、打印结果、原始日志和答辩稿核对。",
+    "evidence": [
+      "final-verify.log",
+      "manual-review.json",
+      "algorithm/quick-holdout.result.json",
+      "algorithm/recommend.result.json"
+    ]
+  }
+}

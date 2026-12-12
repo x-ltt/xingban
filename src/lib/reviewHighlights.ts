@@ -10,7 +10,7 @@ type ReviewStep = Pick<ObservationStepRecord, 'stepIndex' | 'stepLabel' | 'suppo
 };
 
 export type ReviewEvidence = Pick<Observation, 'id' | 'goalId' | 'activityCode' | 'planVersion' | 'observedAt' | 'scene'> &
-  Partial<Pick<Observation, 'materials' | 'visualSupport' | 'adultResponse' | 'rushed' | 'conditionsKey' | 'childExpression' | 'childExperience' | 'experienceSource' | 'note'>> & {
+  Partial<Pick<Observation, 'childId' | 'planId' | 'materials' | 'visualSupport' | 'adultResponse' | 'rushed' | 'conditionsKey' | 'childExpression' | 'childExperience' | 'experienceSource' | 'note'>> & {
     steps: ReviewStep[];
   };
 
@@ -90,9 +90,15 @@ export function reviewEvidenceConditionKey(record: ReviewEvidence): string {
     scene: record.scene,
     visualSupport: record.visualSupport ?? '',
     adultResponse: record.adultResponse ?? '',
-    rushed: record.rushed ?? false,
+    rushed: record.rushed ?? null,
     stepsVersion: typeof record.rushed === 'boolean' ? record.steps.map(step => step.stepLabel).join('>') : '',
   });
+}
+
+export function reviewContextKey(record: ReviewEvidence): string {
+  const steps = [...record.steps].sort((a, b) => a.stepIndex - b.stepIndex)
+    .map(step => [step.stepIndex, step.stepLabel]);
+  return JSON.stringify([record.childId, record.planId, record.planVersion, record.goalId, record.activityCode, steps]);
 }
 
 function latestGoalIn(input: ReviewHighlightInput): NonNullable<SavedGoal['latest']> | undefined {
@@ -138,7 +144,8 @@ export function deriveReviewHighlights(input: ReviewHighlightInput): ReviewHighl
   const latest = entries[0];
   if (!latest) return fallbackHighlights(input);
 
-  const series = entries.filter(record => record.goalId === latest.goalId && record.activityCode === latest.activityCode);
+  const context = reviewContextKey(latest);
+  const series = entries.filter(record => reviewContextKey(record) === context);
   const first = series.at(-1)!;
   const canCompare = Number.isFinite(Date.parse(first.observedAt))
     && Date.parse(first.observedAt) < Date.parse(latest.observedAt)

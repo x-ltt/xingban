@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "M001",
+    "query": "早晨刷牙",
+    "methods": [
+      {
+        "scene": "早晨刷牙"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M002",
+    "query": "睡前洗脸",
+    "methods": [
+      {
+        "scene": "早上洗脸"
+      },
+      {
+        "scene": "睡前洗脸"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M003",
+    "query": "放学回家",
+    "methods": [
+      {
+        "scene": "放学回家"
+      },
+      {
+        "scene": "上学出门"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M004",
+    "query": "小区散步",
+    "methods": [
+      {
+        "scene": "超市排队"
+      },
+      {
+        "scene": "小区散步"
+      },
+      {
+        "scene": "公园散步"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M005",
+    "query": "进教室",
+    "methods": [
+      {
+        "scene": "离开教室"
+      },
+      {
+        "scene": "去教室门口"
+      },
+      {
+        "scene": "进教室"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      2
+    ]
+  },
+  {
+    "id": "M006",
+    "query": "坐公交车",
+    "methods": [
+      {
+        "scene": "坐公交车",
+        "favorite": true
+      },
+      {
+        "scene": "坐地铁"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M007",
+    "query": "去理发店",
+    "methods": [
+      {
+        "scene": "去美发学校",
+        "favorite": true
+      },
+      {
+        "scene": "去理发店"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M008",
+    "query": "洗头发",
+    "methods": [
+      {
+        "scene": "洗头发"
+      },
+      {
+        "scene": "洗手",
+        "favorite": true
+      },
+      {
+        "scene": "洗澡",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M009",
+    "query": "收餐具",
+    "methods": [
+      {
+        "scene": "摆餐具",
+        "favorite": true
+      },
+      {
+        "scene": "收餐具"
+      },
+      {
+        "scene": "收餐具",
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M010",
+    "query": "练琴前",
+    "methods": [
+      {
+        "scene": "练琴后"
+      },
+      {
+        "scene": "练琴前",
+        "favorite": true
+      },
+      {
+        "scene": "练琴前",
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M011",
+    "query": "午睡准备",
+    "methods": [
+      {
+        "scene": "午睡准备"
+      },
+      {
+        "scene": "午睡准备"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M012",
+    "query": "放学接人",
+    "methods": [
+      {
+        "scene": "放学接人",
+        "favorite": true
+      },
+      {
+        "scene": "放学接人"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M013",
+    "query": "放学接人",
+    "methods": [
+      {
+        "scene": "放学接人"
+      },
+      {
+        "scene": "放学接人",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M014",
+    "query": "进电梯",
+    "methods": [
+      {
+        "scene": "进电梯",
+        "favorite": true
+      },
+      {
+        "scene": "出电梯"
+      },
+      {
+        "scene": "进电梯",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "M015",
+    "query": "乘地铁",
+    "methods": [
+      {
+        "scene": "乘地铁"
+      },
+      {
+        "scene": "乘地铁",
+        "favorite": true
+      },
+      {
+        "scene": "乘地铁"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "M016",
+    "query": "穿外套",
+    "methods": [
+      {
+        "scene": "穿外套",
+        "disabled": true
+      },
+      {
+        "scene": "穿外套"
+      },
+      {
+        "scene": "穿外套",
+        "favorite": true,
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M017",
+    "query": "换拖鞋",
+    "methods": [
+      {
+        "scene": "换拖鞋"
+      },
+      {
+        "scene": "换拖鞋",
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M018",
+    "query": "装书包",
+    "methods": [
+      {
+        "scene": "整理书包",
+        "aliases": [
+          "装书包"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M019",
+    "query": "小卖部结账",
+    "methods": [
+      {
+        "scene": "便利店排队"
+      },
+      {
+        "scene": "学校付钱",
+        "aliases": [
+          "小卖部结账",
+          "课间买东西"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M020",
+    "query": "上小课",
+    "methods": [
+      {
+        "scene": "上课",
+        "favorite": true
+      },
+      {
+        "scene": "钢琴课",
+        "aliases": [
+          "上小课"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M021",
+    "query": "去姥姥家",
+    "methods": [
+      {
+        "scene": "去外婆家",
+        "aliases": [
+          "去姥姥家"
+        ]
+      },
+      {
+        "scene": "去奶奶家"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M022",
+    "query": "换衣服",
+    "methods": [
+      {
+        "scene": "体育课换装",
+        "favorite": true,
+        "aliases": [
+          "换衣服"
+        ]
+      },
+      {
+        "scene": "换衣服",
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M023",
+    "query": "喝水时间",
+    "methods": [
+      {
+        "scene": "便利店买水"
+      },
+      {
+        "scene": "课间喝水",
+        "aliases": [
+          "喝水时间"
+        ]
+      },
+      {
+        "scene": "课前喝水"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M024",
+    "query": "小火车",
+    "methods": [
+      {
+        "scene": "小区观光车",
+        "aliases": [
+          "小火车"
+        ]
+      },
+      {
+        "scene": "坐火车",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M025",
+    "query": "画画课",
+    "methods": [
+      {
+        "scene": "美术课",
+        "aliases": [
+          "画画课"
+        ]
+      },
+      {
+        "scene": "写生课",
+        "aliases": [
+          "户外画画课"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M026",
+    "query": "回家洗手",
+    "methods": [
+      {
+        "scene": "回家洗手",
+        "materials": [
+          "洗手液"
+        ]
+      }
+    ],
+    "materials": [
+      "洗手液"
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M027",
+    "query": "剪纸",
+    "methods": [
+      {
+        "scene": "剪纸",
+        "materials": [
+          "剪刀",
+          "彩纸"
+        ]
+      },
+      {
+        "scene": "剪头发"
+      }
+    ],
+    "materials": [
+      "彩纸",
+      "胶带",
+      "剪刀"
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M028",
+    "query": "出门准备",
+    "methods": [
+      {
+        "scene": "出门准备",
+        "materials": [
+          "雨衣"
+        ]
+      },
+      {
+        "scene": "出门准备"
+      }
+    ],
+    "materials": [
+      "雨伞"
+    ],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M029",
+    "query": "晚餐前",
+    "methods": [
+      {
+        "scene": "晚餐前",
+        "favorite": true,
+        "materials": [
+          "餐垫"
+        ]
+      },
+      {
+        "scene": "晚餐前"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M030",
+    "query": "脱鞋",
+    "methods": [
+      {
+        "scene": "脱鞋",
+        "materials": [
+          "脚印贴"
+        ]
+      },
+      {
+        "scene": "脱鞋",
+        "favorite": true,
+        "materials": [
+          "小凳子"
+        ]
+      }
+    ],
+    "materials": [
+      "脚印贴"
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M031",
+    "query": "买水果",
+    "methods": [
+      {
+        "scene": "买水果",
+        "materials": [
+          "购物袋"
+        ]
+      },
+      {
+        "scene": "买水果",
+        "materials": [
+          "篮子"
+        ]
+      }
+    ],
+    "materials": [
+      "篮子"
+    ],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "id": "M032",
+    "query": "拼图时间",
+    "methods": [
+      {
+        "scene": "拼图时间",
+        "materials": [
+          "拼图板"
+        ]
+      },
+      {
+        "scene": "拼图时间",
+        "materials": [
+          "沙漏"
+        ]
+      }
+    ],
+    "materials": [
+      "沙漏",
+      "拼图板"
+    ],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M033",
+    "query": "去公园",
+    "methods": [
+      {
+        "scene": "户外散步",
+        "aliases": [
+          "去公园"
+        ],
+        "materials": [
+          "照片"
+        ]
+      },
+      {
+        "scene": "去植物园",
+        "favorite": true
+      }
+    ],
+    "materials": [
+      "照片"
+    ],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M034",
+    "query": "擦桌子",
+    "methods": [
+      {
+        "scene": "擦桌子",
+        "conflictKey": "清洁顺序"
+      },
+      {
+        "scene": "擦桌子",
+        "disabled": true,
+        "conflictKey": "清洁顺序"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M035",
+    "query": "排队买票",
+    "methods": [
+      {
+        "scene": "排队买票",
+        "conflictKey": "等待方式"
+      },
+      {
+        "scene": "排队打饭",
+        "conflictKey": "等待方式"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M036",
+    "query": "准备出发",
+    "methods": [
+      {
+        "scene": "准备出发",
+        "favorite": true,
+        "conflictKey": "先做哪步"
+      },
+      {
+        "scene": "准备出发",
+        "materials": [
+          "照片板"
+        ],
+        "conflictKey": "先做哪步"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0
+    ]
+  },
+  {
+    "id": "M037",
+    "query": "喝牛奶",
+    "methods": [
+      {
+        "scene": "喝牛奶",
+        "conflictKey": "杯子"
+      },
+      {
+        "scene": "喝牛奶",
+        "conflictKey": "座位"
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M038",
+    "query": "整理玩具",
+    "methods": [
+      {
+        "scene": "收玩具",
+        "aliases": [
+          "整理玩具"
+        ]
+      },
+      {
+        "scene": "整理玩具",
+        "disabled": true
+      },
+      {
+        "scene": "整理玩具",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": "M039",
+    "query": "户外排队",
+    "methods": [
+      {
+        "scene": "户外排队",
+        "favorite": true,
+        "materials": [
+          "号码牌"
+        ]
+      },
+      {
+        "scene": "户外排队"
+      }
+    ],
+    "materials": [
+      "号码牌"
+    ],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M040",
+    "query": "排队上车",
+    "methods": [
+      {
+        "scene": "排队上车"
+      },
+      {
+        "scene": "排队上车",
+        "favorite": true,
+        "materials": [
+          "车票"
+        ]
+      }
+    ],
+    "materials": [
+      "车票"
+    ],
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": "M041",
+    "query": "入园",
+    "methods": [],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M042",
+    "query": "洗澡",
+    "methods": [
+      {
+        "scene": "洗澡",
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M043",
+    "query": "坐校车",
+    "methods": [
+      {
+        "scene": "坐校车",
+        "favorite": true,
+        "disabled": true
+      },
+      {
+        "scene": "下校车"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M044",
+    "query": "排队打饭",
+    "methods": [
+      {
+        "scene": "排队买票"
+      },
+      {
+        "scene": "排队坐车",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M045",
+    "query": "上床睡觉",
+    "methods": [
+      {
+        "scene": "起床"
+      },
+      {
+        "scene": "午睡起床"
+      },
+      {
+        "scene": "睡醒下床"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M046",
+    "query": "上学出门",
+    "methods": [
+      {
+        "scene": "放学回家"
+      },
+      {
+        "scene": "周末出门"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M047",
+    "query": "摘帽子",
+    "methods": [
+      {
+        "scene": "戴帽子"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M048",
+    "query": "儿童医院挂号",
+    "methods": [
+      {
+        "scene": "儿童医院取药"
+      },
+      {
+        "scene": "医院挂号"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M049",
+    "query": "超市结账",
+    "methods": [
+      {
+        "scene": "超市入口"
+      },
+      {
+        "scene": "超市结账后"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M050",
+    "query": "去姥姥家",
+    "methods": [
+      {
+        "scene": "去外婆家"
+      },
+      {
+        "scene": "去奶奶家"
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M051",
+    "query": "装书包",
+    "methods": [
+      {
+        "scene": "整理书包",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M052",
+    "query": "上美术课",
+    "methods": [
+      {
+        "scene": "美术课",
+        "aliases": [
+          "画画课",
+          "美术小组"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M053",
+    "query": "散步",
+    "methods": [
+      {
+        "scene": "公园散步",
+        "aliases": [
+          "湖边散步"
+        ]
+      },
+      {
+        "scene": "晚饭后散步",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M054",
+    "query": "返校",
+    "methods": [
+      {
+        "scene": "回学校"
+      },
+      {
+        "scene": "去学校",
+        "aliases": [
+          "到校"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M055",
+    "query": "放学",
+    "methods": [
+      {
+        "scene": "离开学校",
+        "aliases": [
+          "放学"
+        ],
+        "disabled": true
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M056",
+    "query": "搭积木",
+    "methods": [
+      {
+        "scene": "搭积木",
+        "materials": [
+          "积木",
+          "图纸"
+        ]
+      }
+    ],
+    "materials": [
+      "积木"
+    ],
+    "expected": []
+  },
+  {
+    "id": "M057",
+    "query": "进餐",
+    "methods": [
+      {
+        "scene": "进餐",
+        "favorite": true,
+        "materials": [
+          "儿童勺"
+        ]
+      },
+      {
+        "scene": "进餐",
+        "materials": [
+          "餐盘"
+        ]
+      }
+    ],
+    "materials": [
+      "筷子"
+    ],
+    "expected": []
+  },
+  {
+    "id": "M058",
+    "query": "看图说话",
+    "methods": [
+      {
+        "scene": "看图说话",
+        "materials": [
+          "图片卡"
+        ]
+      }
+    ],
+    "materials": [
+      "图片卡盒"
+    ],
+    "expected": []
+  },
+  {
+    "id": "M059",
+    "query": "穿雨衣",
+    "methods": [
+      {
+        "scene": "雨天出门",
+        "aliases": [
+          "穿雨衣"
+        ],
+        "materials": [
+          "雨衣"
+        ]
+      }
+    ],
+    "materials": [
+      "伞"
+    ],
+    "expected": []
+  },
+  {
+    "id": "M060",
+    "query": "去商店",
+    "methods": [
+      {
+        "scene": "去商店",
+        "disabled": true
+      },
+      {
+        "scene": "去商店",
+        "materials": [
+          "购物清单"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": []
+  },
+  {
+    "id": "M061",
+    "query": "起床",
+    "methods": [
+      {
+        "scene": "起床",
+        "conflictKey": "起床顺序"
+      },
+      {
+        "scene": "起床",
+        "conflictKey": "起床顺序"
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "conflict": true
+  },
+  {
+    "id": "M062",
+    "query": "穿袜子",
+    "methods": [
+      {
+        "scene": "穿袜子",
+        "favorite": true,
+        "conflictKey": "左右顺序"
+      },
+      {
+        "scene": "穿袜子",
+        "conflictKey": "左右顺序"
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "conflict": true
+  },
+  {
+    "id": "M063",
+    "query": "进校门",
+    "methods": [
+      {
+        "scene": "进校门",
+        "conflictKey": "进门路线"
+      },
+      {
+        "scene": "进校门",
+        "favorite": true,
+        "conflictKey": "进门路线"
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "conflict": true
+  },
+  {
+    "id": "M064",
+    "query": "吃点心",
+    "methods": [
+      {
+        "scene": "下午茶",
+        "aliases": [
+          "吃点心"
+        ],
+        "conflictKey": "先后顺序"
+      },
+      {
+        "scene": "吃点心",
+        "conflictKey": "先后顺序"
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "conflict": true
+  },
+  {
+    "id": "M065",
+    "query": "课间休息",
+    "methods": [
+      {
+        "scene": "课间休息",
+        "materials": [
+          "沙漏"
+        ],
+        "conflictKey": "计时方式"
+      },
+      {
+        "scene": "课间休息",
+        "conflictKey": "计时方式"
+      }
+    ],
+    "materials": [
+      "沙漏"
+    ],
+    "expected": [],
+    "conflict": true
+  },
+  {
+    "id": "M066",
+    "query": "坐汽车",
+    "methods": [
+      {
+        "scene": "坐汽车"
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "stop": true
+  },
+  {
+    "id": "M067",
+    "query": "理发",
+    "methods": [
+      {
+        "scene": "理发",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "stop": true
+  },
+  {
+    "id": "M068",
+    "query": "回家换衣",
+    "methods": [
+      {
+        "scene": "换外套",
+        "aliases": [
+          "回家换衣"
+        ]
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "stop": true
+  },
+  {
+    "id": "M069",
+    "query": "拼积木",
+    "methods": [
+      {
+        "scene": "拼积木",
+        "materials": [
+          "积木"
+        ]
+      }
+    ],
+    "materials": [
+      "积木"
+    ],
+    "expected": [],
+    "stop": true
+  },
+  {
+    "id": "M070",
+    "query": "讲故事",
+    "methods": [
+      {
+        "scene": "讲故事"
+      },
+      {
+        "scene": "讲故事",
+        "favorite": true
+      }
+    ],
+    "materials": [],
+    "expected": [],
+    "stop": true
+  }
+]

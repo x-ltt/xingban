@@ -1,0 +1,2256 @@
+{
+  "candidate": [
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "明天还来这家吗？",
+        "source": "孩子原话",
+        "evidence": "孩子就问“明天还来这家吗？”"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我正要按播放",
+        "source": "成人自述",
+        "evidence": "我正要按播放"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "等一下，我得去拿爆米花。",
+        "source": "孩子原话",
+        "evidence": "她忽然说：“等一下，我得去拿爆米花。”"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我帮他挖了一小坑",
+        "source": "成人自述",
+        "evidence": "我帮他挖了一小坑"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我冲厨房喊“谁来尝尝”",
+        "source": "成人自述",
+        "evidence": "我冲厨房喊“谁来尝尝”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "算我一个",
+        "source": "孩子原话",
+        "evidence": "他在客厅回我“算我一个”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她举起小手",
+        "source": "成人观察",
+        "evidence": "她举起小手喊“轮到我了！”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "轮到我了！",
+        "source": "孩子原话",
+        "evidence": "她举起小手喊“轮到我了！”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把话筒递了过去",
+        "source": "成人自述",
+        "evidence": "我把话筒递了过去"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这个笑话不好笑",
+        "source": "孩子原话",
+        "evidence": "孩子跟我说“这个笑话不好笑”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“那换你讲一个”",
+        "source": "成人自述",
+        "evidence": "我说“那换你讲一个”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他拽了拽安全座椅的带子",
+        "source": "成人观察",
+        "evidence": "他拽了拽安全座椅的带子"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "勒得慌",
+        "source": "孩子原话",
+        "evidence": "说“勒得慌”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我停车看了下",
+        "source": "成人自述",
+        "evidence": "我停车看了下"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把闹钟往后调了一分钟",
+        "source": "成人自述",
+        "evidence": "我把闹钟往后调了一分钟"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我要蘸醋",
+        "source": "孩子原话",
+        "evidence": "他说“我要蘸醋”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "算了，不蘸了",
+        "source": "孩子原话",
+        "evidence": "想了想又说“算了，不蘸了”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他把纸对着光举起来",
+        "source": "成人观察",
+        "evidence": "他把纸对着光举起来"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "能看见里面的字",
+        "source": "孩子原话",
+        "evidence": "说“能看见里面的字”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我也凑上去瞧",
+        "source": "成人自述",
+        "evidence": "我也凑上去瞧"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "你坐在我看得到的地方。",
+        "source": "孩子原话",
+        "evidence": "她说：“你坐在我看得到的地方。”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我搬了把椅子坐到正对面",
+        "source": "成人自述",
+        "evidence": "我搬了把椅子坐到正对面"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "蜗牛也会打伞吗？",
+        "source": "孩子原话",
+        "evidence": "孩子问“蜗牛也会打伞吗？”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "咱俩拉钩吧",
+        "source": "孩子原话",
+        "evidence": "说“咱俩拉钩吧”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我跟他拉了钩",
+        "source": "成人自述",
+        "evidence": "我跟他拉了钩"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这张照片能洗两份吗？",
+        "source": "孩子原话",
+        "evidence": "她问我：“这张照片能洗两份吗？”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问“另一份给谁”",
+        "source": "成人自述",
+        "evidence": "我问“另一份给谁”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "给同桌",
+        "source": "孩子原话",
+        "evidence": "她说“给同桌”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他拿手比了个圈",
+        "source": "成人观察",
+        "evidence": "他拿手比了个圈"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "饼要这么大",
+        "source": "孩子原话",
+        "evidence": "跟我说“饼要这么大”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "先别扫地，我在拼呢",
+        "source": "孩子原话",
+        "evidence": "刚刚她说“先别扫地，我在拼呢”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把扫帚放回去了",
+        "source": "成人自述",
+        "evidence": "我把扫帚放回去了"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我点头了",
+        "source": "成人自述",
+        "evidence": "我点头了"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“这次你来当队长”",
+        "source": "成人自述",
+        "evidence": "我说“这次你来当队长”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "包在我身上",
+        "source": "孩子原话",
+        "evidence": "他拍了拍胸口说“包在我身上”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她隔着被子",
+        "source": "成人观察",
+        "evidence": "她隔着被子喊“讲小兔子的那个”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "讲小兔子的那个",
+        "source": "孩子原话",
+        "evidence": "她隔着被子喊“讲小兔子的那个”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我给她讲了小兔子的故事",
+        "source": "成人自述",
+        "evidence": "我给她讲了小兔子的故事"
+      }
+    ],
+    [
+      {
+        "subject": "贴窗花",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      },
+      {
+        "subject": "贴窗花",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      },
+      {
+        "subject": "贴窗花",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴日历贴纸",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "今天的日历贴纸他已经贴上了"
+      },
+      {
+        "subject": "贴日历贴纸",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "今天的日历贴纸他已经贴上了"
+      }
+    ],
+    [
+      {
+        "subject": "开罐盖",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她自己打开罐盖了"
+      },
+      {
+        "subject": "开罐盖",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "她自己打开罐盖了"
+      },
+      {
+        "subject": "开罐盖",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "她自己打开罐盖了"
+      }
+    ],
+    [
+      {
+        "subject": "戴玩具戒指",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "孩子就把玩具戒指戴好了"
+      },
+      {
+        "subject": "戴玩具戒指",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "孩子就把玩具戒指戴好了"
+      }
+    ],
+    [
+      {
+        "subject": "挂抹布",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述",
+        "evidence": "他拿着脏抹布找地方挂，我指给他看"
+      },
+      {
+        "subject": "挂抹布",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他拿着脏抹布找地方挂，我指给他看，他挂上了"
+      },
+      {
+        "subject": "挂抹布",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他拿着脏抹布找地方挂，我指给他看，他挂上了"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴姓名条",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "贴姓名条只给了口头提示"
+      },
+      {
+        "subject": "贴姓名条",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他把三本书的姓名条都贴好了"
+      },
+      {
+        "subject": "贴姓名条",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他把三本书的姓名条都贴好了"
+      }
+    ],
+    [
+      {
+        "subject": "削铅笔",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述",
+        "evidence": "第一次削铅笔，我拿一支给他示范"
+      },
+      {
+        "subject": "削铅笔",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "第一次削铅笔，我拿一支给他示范，他照着削好了另一支"
+      },
+      {
+        "subject": "削铅笔",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "第一次削铅笔，我拿一支给他示范，他照着削好了另一支"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "铺狗窝",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      },
+      {
+        "subject": "铺狗窝",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      },
+      {
+        "subject": "铺狗窝",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      }
+    ],
+    [
+      {
+        "subject": "晾被子",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "晾被子她个子够不着，我托着一半，我俩一块儿晾上了"
+      },
+      {
+        "subject": "晾被子",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "晾被子她个子够不着，我托着一半，我俩一块儿晾上了"
+      },
+      {
+        "subject": "晾被子",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "晾被子她个子够不着，我托着一半，我俩一块儿晾上了"
+      }
+    ],
+    [
+      {
+        "subject": "情境",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "拼最后那块地图，他转来转去试了好几遍"
+      }
+    ],
+    [
+      {
+        "subject": "给纽扣穿线",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述",
+        "evidence": "纽扣穿线我示范给她看了"
+      },
+      {
+        "subject": "给纽扣穿线",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "纽扣穿线我示范给她看了，她也试了"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "先歇一下",
+        "source": "孩子原话",
+        "evidence": "他喊“先歇一下”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "包书皮",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "书皮是她自己包好的"
+      },
+      {
+        "subject": "包书皮",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "书皮是她自己包好的"
+      },
+      {
+        "subject": "包书皮",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "书皮是她自己包好的"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      }
+    ],
+    [
+      {
+        "subject": "摘衣架",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "衣架全摘下来了"
+      },
+      {
+        "subject": "摘衣架",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "衣架全摘下来了"
+      },
+      {
+        "subject": "捆衣架",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下"
+      },
+      {
+        "subject": "捆衣架",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下，她就捆好了"
+      },
+      {
+        "subject": "捆衣架",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下，她就捆好了"
+      }
+    ],
+    [
+      {
+        "subject": "取坐垫",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他自己把坐垫取下了"
+      },
+      {
+        "subject": "取坐垫",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他自己把坐垫取下了"
+      },
+      {
+        "subject": "取坐垫",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "他自己把坐垫取下了"
+      },
+      {
+        "subject": "解背带",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "解背带试了两次没解开"
+      },
+      {
+        "subject": "解背带",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述",
+        "evidence": "解背带试了两次没解开"
+      }
+    ],
+    [
+      {
+        "subject": "收胶棒",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述",
+        "evidence": "我朝抽屉指了指，他把剪刀放了进去，又自己收好了胶棒"
+      },
+      {
+        "subject": "收胶棒",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      },
+      {
+        "subject": "收胶棒",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "他还惦记着那家玩具店",
+        "source": "成人推测",
+        "evidence": "我觉得他还惦记着那家玩具店"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她是渴了",
+        "source": "成人推测",
+        "evidence": "我猜她是渴了"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "水是要拿来浇花的",
+        "source": "孩子原话",
+        "evidence": "她却说“水是要拿来浇花的”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "孩子刚才连续按了两次门铃",
+        "source": "成人观察",
+        "evidence": "孩子刚才连续按了两次门铃"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她在指路牌下面站了会儿",
+        "source": "成人观察",
+        "evidence": "她在指路牌下面站了会儿"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "等小齐",
+        "source": "孩子原话",
+        "evidence": "他讲的是“等小齐”"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我再拿",
+        "source": "成人自述",
+        "evidence": "我再拿"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她只把房门开了条缝",
+        "source": "成人观察",
+        "evidence": "她只把房门开了条缝"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问“想出来吗”",
+        "source": "成人自述",
+        "evidence": "我问“想出来吗”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "阳台门已经让他关上了",
+        "source": "成人推测",
+        "evidence": "我以为阳台门已经让他关上了"
+      }
+    ],
+    [],
+    [],
+    [
+      {
+        "subject": "带校卡",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "有没有带校卡要等他回来才知道，我出门前只口头提醒过"
+      }
+    ],
+    [
+      {
+        "subject": "上自动扶梯",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述",
+        "evidence": "没机会上自动扶梯"
+      }
+    ],
+    [
+      {
+        "subject": "吹蜡烛",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述",
+        "evidence": "吹蜡烛这个环节没有机会做"
+      }
+    ],
+    [
+      {
+        "subject": "绑蝴蝶结",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她确实试着绑了蝴蝶结"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她没收好发夹",
+        "source": "成人推测",
+        "evidence": "我以为她没收好发夹"
+      },
+      {
+        "subject": "收发夹",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "孩子的确把发夹都收好了"
+      },
+      {
+        "subject": "收发夹",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "孩子的确把发夹都收好了"
+      }
+    ],
+    [
+      {
+        "subject": "翻故事卡",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "翻故事卡时停过一次，后面他自己把整套都翻完了"
+      },
+      {
+        "subject": "翻故事卡",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "翻故事卡时停过一次，后面他自己把整套都翻完了"
+      },
+      {
+        "subject": "翻故事卡",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "翻故事卡时停过一次，后面他自己把整套都翻完了"
+      }
+    ],
+    [
+      {
+        "subject": "挤洗手液",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "挤洗手液我没扶他的手，只口头提醒了一下"
+      },
+      {
+        "subject": "挤洗手液",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "挤洗手液我没扶他的手，只口头提醒了一下，他就挤出来了"
+      },
+      {
+        "subject": "挤洗手液",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "挤洗手液我没扶他的手，只口头提醒了一下，他就挤出来了"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我都带了",
+        "source": "孩子原话",
+        "evidence": "她说“我都带了”"
+      },
+      {
+        "subject": "装舞裙",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "我看到她已经把舞裙装好了"
+      },
+      {
+        "subject": "装舞裙",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "我看到她已经把舞裙装好了"
+      }
+    ]
+  ],
+  "withoutClassifier": [
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "明天还来这家吗？",
+        "source": "孩子原话",
+        "evidence": "孩子就问“明天还来这家吗？”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "等一下，我得去拿爆米花。",
+        "source": "孩子原话",
+        "evidence": "她忽然说：“等一下，我得去拿爆米花。”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "算我一个",
+        "source": "孩子原话",
+        "evidence": "他在客厅回我“算我一个”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她举起小手",
+        "source": "成人观察",
+        "evidence": "她举起小手喊“轮到我了！”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "轮到我了！",
+        "source": "孩子原话",
+        "evidence": "她举起小手喊“轮到我了！”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把话筒递了过去",
+        "source": "成人自述",
+        "evidence": "我把话筒递了过去"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这个笑话不好笑",
+        "source": "孩子原话",
+        "evidence": "孩子跟我说“这个笑话不好笑”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“那换你讲一个”",
+        "source": "成人自述",
+        "evidence": "我说“那换你讲一个”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "勒得慌",
+        "source": "孩子原话",
+        "evidence": "说“勒得慌”"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把闹钟往后调了一分钟",
+        "source": "成人自述",
+        "evidence": "我把闹钟往后调了一分钟"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我要蘸醋",
+        "source": "孩子原话",
+        "evidence": "他说“我要蘸醋”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "算了，不蘸了",
+        "source": "孩子原话",
+        "evidence": "想了想又说“算了，不蘸了”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他把纸对着光举起来",
+        "source": "成人观察",
+        "evidence": "他把纸对着光举起来"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "能看见里面的字",
+        "source": "孩子原话",
+        "evidence": "说“能看见里面的字”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "你坐在我看得到的地方。",
+        "source": "孩子原话",
+        "evidence": "她说：“你坐在我看得到的地方。”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "蜗牛也会打伞吗？",
+        "source": "孩子原话",
+        "evidence": "孩子问“蜗牛也会打伞吗？”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "咱俩拉钩吧",
+        "source": "孩子原话",
+        "evidence": "说“咱俩拉钩吧”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这张照片能洗两份吗？",
+        "source": "孩子原话",
+        "evidence": "她问我：“这张照片能洗两份吗？”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问“另一份给谁”",
+        "source": "成人自述",
+        "evidence": "我问“另一份给谁”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "给同桌",
+        "source": "孩子原话",
+        "evidence": "她说“给同桌”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "饼要这么大",
+        "source": "孩子原话",
+        "evidence": "跟我说“饼要这么大”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "先别扫地，我在拼呢",
+        "source": "孩子原话",
+        "evidence": "刚刚她说“先别扫地，我在拼呢”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把扫帚放回去了",
+        "source": "成人自述",
+        "evidence": "我把扫帚放回去了"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“这次你来当队长”",
+        "source": "成人自述",
+        "evidence": "我说“这次你来当队长”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "包在我身上",
+        "source": "孩子原话",
+        "evidence": "他拍了拍胸口说“包在我身上”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "她隔着被子",
+        "source": "成人观察",
+        "evidence": "她隔着被子喊“讲小兔子的那个”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "讲小兔子的那个",
+        "source": "孩子原话",
+        "evidence": "她隔着被子喊“讲小兔子的那个”"
+      }
+    ],
+    [
+      {
+        "subject": "贴窗花",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      },
+      {
+        "subject": "贴窗花",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      },
+      {
+        "subject": "贴窗花",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴日历贴纸",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "今天的日历贴纸他已经贴上了"
+      },
+      {
+        "subject": "贴日历贴纸",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "今天的日历贴纸他已经贴上了"
+      }
+    ],
+    [
+      {
+        "subject": "开罐盖",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她自己打开罐盖了"
+      },
+      {
+        "subject": "开罐盖",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "她自己打开罐盖了"
+      },
+      {
+        "subject": "开罐盖",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "她自己打开罐盖了"
+      }
+    ],
+    [
+      {
+        "subject": "戴玩具戒指",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "孩子就把玩具戒指戴好了"
+      },
+      {
+        "subject": "戴玩具戒指",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "孩子就把玩具戒指戴好了"
+      }
+    ],
+    [
+      {
+        "subject": "挂抹布",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述",
+        "evidence": "他拿着脏抹布找地方挂，我指给他看"
+      },
+      {
+        "subject": "挂抹布",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他拿着脏抹布找地方挂，我指给他看，他挂上了"
+      },
+      {
+        "subject": "挂抹布",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他拿着脏抹布找地方挂，我指给他看，他挂上了"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴姓名条",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "贴姓名条只给了口头提示"
+      },
+      {
+        "subject": "贴姓名条",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他把三本书的姓名条都贴好了"
+      },
+      {
+        "subject": "贴姓名条",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他把三本书的姓名条都贴好了"
+      }
+    ],
+    [
+      {
+        "subject": "削铅笔",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述",
+        "evidence": "第一次削铅笔，我拿一支给他示范"
+      },
+      {
+        "subject": "削铅笔",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "第一次削铅笔，我拿一支给他示范，他照着削好了另一支"
+      },
+      {
+        "subject": "削铅笔",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "第一次削铅笔，我拿一支给他示范，他照着削好了另一支"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "铺狗窝",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      },
+      {
+        "subject": "铺狗窝",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      },
+      {
+        "subject": "铺狗窝",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      }
+    ],
+    [
+      {
+        "subject": "晾被子",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "晾被子她个子够不着，我托着一半，我俩一块儿晾上了"
+      },
+      {
+        "subject": "晾被子",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "晾被子她个子够不着，我托着一半，我俩一块儿晾上了"
+      },
+      {
+        "subject": "晾被子",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "晾被子她个子够不着，我托着一半，我俩一块儿晾上了"
+      }
+    ],
+    [
+      {
+        "subject": "情境",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "拼最后那块地图，他转来转去试了好几遍"
+      }
+    ],
+    [
+      {
+        "subject": "给纽扣穿线",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述",
+        "evidence": "纽扣穿线我示范给她看了"
+      },
+      {
+        "subject": "给纽扣穿线",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "纽扣穿线我示范给她看了，她也试了"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "先歇一下",
+        "source": "孩子原话",
+        "evidence": "他喊“先歇一下”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "包书皮",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "书皮是她自己包好的"
+      },
+      {
+        "subject": "包书皮",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "书皮是她自己包好的"
+      },
+      {
+        "subject": "包书皮",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "书皮是她自己包好的"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      }
+    ],
+    [
+      {
+        "subject": "摘衣架",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "衣架全摘下来了"
+      },
+      {
+        "subject": "摘衣架",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "衣架全摘下来了"
+      },
+      {
+        "subject": "捆衣架",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下"
+      },
+      {
+        "subject": "捆衣架",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下，她就捆好了"
+      },
+      {
+        "subject": "捆衣架",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下，她就捆好了"
+      }
+    ],
+    [
+      {
+        "subject": "取坐垫",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他自己把坐垫取下了"
+      },
+      {
+        "subject": "取坐垫",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他自己把坐垫取下了"
+      },
+      {
+        "subject": "取坐垫",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "他自己把坐垫取下了"
+      },
+      {
+        "subject": "解背带",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "解背带试了两次没解开"
+      },
+      {
+        "subject": "解背带",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述",
+        "evidence": "解背带试了两次没解开"
+      }
+    ],
+    [
+      {
+        "subject": "收胶棒",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述",
+        "evidence": "我朝抽屉指了指，他把剪刀放了进去，又自己收好了胶棒"
+      },
+      {
+        "subject": "收胶棒",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      },
+      {
+        "subject": "收胶棒",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "他还惦记着那家玩具店",
+        "source": "成人推测",
+        "evidence": "我觉得他还惦记着那家玩具店"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她是渴了",
+        "source": "成人推测",
+        "evidence": "我猜她是渴了"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "水是要拿来浇花的",
+        "source": "孩子原话",
+        "evidence": "她却说“水是要拿来浇花的”"
+      }
+    ],
+    [],
+    [],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "等小齐",
+        "source": "孩子原话",
+        "evidence": "他讲的是“等小齐”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问“想出来吗”",
+        "source": "成人自述",
+        "evidence": "我问“想出来吗”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "阳台门已经让他关上了",
+        "source": "成人推测",
+        "evidence": "我以为阳台门已经让他关上了"
+      }
+    ],
+    [],
+    [],
+    [
+      {
+        "subject": "带校卡",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "有没有带校卡要等他回来才知道，我出门前只口头提醒过"
+      }
+    ],
+    [
+      {
+        "subject": "上自动扶梯",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述",
+        "evidence": "没机会上自动扶梯"
+      }
+    ],
+    [
+      {
+        "subject": "吹蜡烛",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述",
+        "evidence": "吹蜡烛这个环节没有机会做"
+      }
+    ],
+    [
+      {
+        "subject": "绑蝴蝶结",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她确实试着绑了蝴蝶结"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她没收好发夹",
+        "source": "成人推测",
+        "evidence": "我以为她没收好发夹"
+      },
+      {
+        "subject": "收发夹",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "孩子的确把发夹都收好了"
+      },
+      {
+        "subject": "收发夹",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "孩子的确把发夹都收好了"
+      }
+    ],
+    [
+      {
+        "subject": "翻故事卡",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "翻故事卡时停过一次，后面他自己把整套都翻完了"
+      },
+      {
+        "subject": "翻故事卡",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "翻故事卡时停过一次，后面他自己把整套都翻完了"
+      },
+      {
+        "subject": "翻故事卡",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "翻故事卡时停过一次，后面他自己把整套都翻完了"
+      }
+    ],
+    [
+      {
+        "subject": "挤洗手液",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "挤洗手液我没扶他的手，只口头提醒了一下"
+      },
+      {
+        "subject": "挤洗手液",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "挤洗手液我没扶他的手，只口头提醒了一下，他就挤出来了"
+      },
+      {
+        "subject": "挤洗手液",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "挤洗手液我没扶他的手，只口头提醒了一下，他就挤出来了"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我都带了",
+        "source": "孩子原话",
+        "evidence": "她说“我都带了”"
+      },
+      {
+        "subject": "装舞裙",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "我看到她已经把舞裙装好了"
+      },
+      {
+        "subject": "装舞裙",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "我看到她已经把舞裙装好了"
+      }
+    ]
+  ],
+  "baseline": [
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "明天还来这家吗？",
+        "source": "孩子原话",
+        "evidence": "孩子就问“明天还来这家吗？”"
+      }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把话筒递了过去",
+        "source": "成人自述",
+        "evidence": "我把话筒递了过去"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这个笑话不好笑",
+        "source": "孩子原话",
+        "evidence": "孩子跟我说“这个笑话不好笑”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“那换你讲一个”",
+        "source": "成人自述",
+        "evidence": "我说“那换你讲一个”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "勒得慌",
+        "source": "孩子原话",
+        "evidence": "说“勒得慌”"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把闹钟往后调了一分钟",
+        "source": "成人自述",
+        "evidence": "我把闹钟往后调了一分钟"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我要蘸醋",
+        "source": "孩子原话",
+        "evidence": "他说“我要蘸醋”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "behavior",
+        "value": "他把纸对着光举起来",
+        "source": "成人观察",
+        "evidence": "他把纸对着光举起来"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "能看见里面的字",
+        "source": "孩子原话",
+        "evidence": "说“能看见里面的字”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "你坐在我看得到的地方。",
+        "source": "孩子原话",
+        "evidence": "她说：“你坐在我看得到的地方。”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "蜗牛也会打伞吗？",
+        "source": "孩子原话",
+        "evidence": "孩子问“蜗牛也会打伞吗？”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "咱俩拉钩吧",
+        "source": "孩子原话",
+        "evidence": "说“咱俩拉钩吧”"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "这张照片能洗两份吗？",
+        "source": "孩子原话",
+        "evidence": "她问我：“这张照片能洗两份吗？”"
+      },
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "给同桌",
+        "source": "孩子原话",
+        "evidence": "她说“给同桌”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "先别扫地，我在拼呢",
+        "source": "孩子原话",
+        "evidence": "刚刚她说“先别扫地，我在拼呢”"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我把扫帚放回去了",
+        "source": "成人自述",
+        "evidence": "我把扫帚放回去了"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我说“这次你来当队长”",
+        "source": "成人自述",
+        "evidence": "我说“这次你来当队长”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴窗花",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      },
+      {
+        "subject": "贴窗花",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      },
+      {
+        "subject": "贴窗花",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "她自己贴好了两张窗花"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴日历贴纸",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "今天的日历贴纸他已经贴上了"
+      },
+      {
+        "subject": "贴日历贴纸",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "今天的日历贴纸他已经贴上了"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "戴玩具戒指",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "孩子就把玩具戒指戴好了"
+      },
+      {
+        "subject": "戴玩具戒指",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "孩子就把玩具戒指戴好了"
+      }
+    ],
+    [
+      {
+        "subject": "挂抹布",
+        "field": "support",
+        "value": "gesture",
+        "source": "观察描述",
+        "evidence": "我指给他看"
+      },
+      {
+        "subject": "挂抹布",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他挂上了"
+      },
+      {
+        "subject": "挂抹布",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他挂上了"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴姓名条",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "贴姓名条只给了口头提示"
+      },
+      {
+        "subject": "贴姓名条",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他把三本书的姓名条都贴好了"
+      },
+      {
+        "subject": "贴姓名条",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "他把三本书的姓名条都贴好了"
+      }
+    ],
+    [
+      {
+        "subject": "削铅笔",
+        "field": "support",
+        "value": "model",
+        "source": "观察描述",
+        "evidence": "我拿一支给他示范"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "铺狗窝",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      },
+      {
+        "subject": "铺狗窝",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      },
+      {
+        "subject": "铺狗窝",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "狗窝是我和孩子一起铺好的"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "情境",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "他转来转去试了好几遍"
+      }
+    ],
+    [
+      {
+        "subject": "情境",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她也试了"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "先歇一下",
+        "source": "孩子原话",
+        "evidence": "他喊“先歇一下”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "贴透明胶",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      },
+      {
+        "subject": "贴透明胶",
+        "field": "support",
+        "value": "joint",
+        "source": "观察描述",
+        "evidence": "贴透明胶这步我俩一起完成了"
+      }
+    ],
+    [
+      {
+        "subject": "捆衣架",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "捆衣架时我口头提醒了一下"
+      }
+    ],
+    [
+      {
+        "subject": "解背带",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "解背带试了两次没解开"
+      },
+      {
+        "subject": "解背带",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述",
+        "evidence": "解背带试了两次没解开"
+      }
+    ],
+    [
+      {
+        "subject": "收胶棒",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      },
+      {
+        "subject": "收胶棒",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      },
+      {
+        "subject": "收胶棒",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "又自己收好了胶棒"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "他还惦记着那家玩具店",
+        "source": "成人推测",
+        "evidence": "我觉得他还惦记着那家玩具店"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她是渴了",
+        "source": "成人推测",
+        "evidence": "我猜她是渴了"
+      }
+    ],
+    [],
+    [],
+    [],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "的是“等小齐",
+        "source": "孩子原话",
+        "evidence": "他讲的是“等小齐”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "她只把房门",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她只把房门开了条缝"
+      },
+      {
+        "subject": "她只把房门",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "她只把房门开了条缝"
+      },
+      {
+        "subject": "成人",
+        "field": "response",
+        "value": "我问“想出来吗”",
+        "source": "成人自述",
+        "evidence": "我问“想出来吗”"
+      }
+    ],
+    [],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "阳台门已经让他关上了",
+        "source": "成人推测",
+        "evidence": "我以为阳台门已经让他关上了"
+      }
+    ],
+    [],
+    [],
+    [],
+    [
+      {
+        "subject": "上自动扶梯",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述",
+        "evidence": "没机会上自动扶梯"
+      }
+    ],
+    [
+      {
+        "subject": "吹蜡烛",
+        "field": "opportunity",
+        "value": "no-opportunity",
+        "source": "观察描述",
+        "evidence": "吹蜡烛这个环节没有机会做"
+      }
+    ],
+    [
+      {
+        "subject": "绑蝴蝶结",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "她确实试着绑了蝴蝶结"
+      },
+      {
+        "subject": "绑蝴蝶结",
+        "field": "outcome",
+        "value": "not-completed",
+        "source": "观察描述",
+        "evidence": "可两根带子没系上"
+      }
+    ],
+    [
+      {
+        "subject": "成人",
+        "field": "inference",
+        "value": "她没收好发夹",
+        "source": "成人推测",
+        "evidence": "我以为她没收好发夹"
+      },
+      {
+        "subject": "收发夹",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "孩子的确把发夹都收好了"
+      },
+      {
+        "subject": "收发夹",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "孩子的确把发夹都收好了"
+      }
+    ],
+    [
+      {
+        "subject": "翻故事卡",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "后面他自己把整套都翻完了"
+      },
+      {
+        "subject": "翻故事卡",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "后面他自己把整套都翻完了"
+      },
+      {
+        "subject": "翻故事卡",
+        "field": "support",
+        "value": "none",
+        "source": "观察描述",
+        "evidence": "后面他自己把整套都翻完了"
+      }
+    ],
+    [
+      {
+        "subject": "挤洗手液",
+        "field": "support",
+        "value": "verbal",
+        "source": "观察描述",
+        "evidence": "只口头提醒了一下"
+      }
+    ],
+    [
+      {
+        "subject": "孩子",
+        "field": "expression",
+        "value": "我都带了",
+        "source": "孩子原话",
+        "evidence": "她说“我都带了”"
+      },
+      {
+        "subject": "装舞裙",
+        "field": "opportunity",
+        "value": "happened",
+        "source": "观察描述",
+        "evidence": "我看到她已经把舞裙装好了"
+      },
+      {
+        "subject": "装舞裙",
+        "field": "outcome",
+        "value": "completed",
+        "source": "观察描述",
+        "evidence": "我看到她已经把舞裙装好了"
+      }
+    ]
+  ]
+}

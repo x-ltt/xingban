@@ -53,7 +53,7 @@ function onDownload() {
   const a = document.createElement('a');
   a.href = url;
   const label = props.view.body.simulated === true ? '模拟示例' : props.view.isDraft ? '草稿' : 'v' + props.view.version;
-  a.download = `星伴-${props.view.kind}-${label}-${props.view.childCode}.json`;
+  a.download = `童屿同行-演示-${props.view.kind}-${label}-${props.view.childCode}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -133,7 +133,7 @@ const saveBlocked = computed(() => store.saveState.status === 'failed');
 
   <footer class="report-foot small muted">
     <img src="/brand/xingban-milky-yellow.png" alt="" width="28" height="28">
-    <span>SERA·星伴</span>
+    <span>童屿同行 · 合成演示</span>
   </footer>
 </article>
 </template>

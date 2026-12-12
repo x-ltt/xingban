@@ -6,7 +6,7 @@ import { breathCue, practiceClock, RainSound } from './relaxation-audio';
 import { RELAXATION_PRESENTATION, RELAXATION_TRACKS, type RelaxationMethod } from './relaxation-methods';
 import type { ParentPracticeRecord } from '../../data/caregiver';
 
-const props = defineProps<{ method: RelaxationMethod; saveError: string; returning: boolean }>();
+const props = defineProps<{ method: RelaxationMethod; saveError: string; returning: boolean; family?: boolean }>();
 const emit = defineEmits<{ save: [record: ParentPracticeRecord, returnToList: boolean] }>();
 const method = props.method;
 const feelings = ['轻松一点', '和刚才差不多', '更不舒服'];
@@ -32,7 +32,7 @@ const audioStarting = ref(false);
 const audioError = ref('');
 const phaseHeading = ref<HTMLElement>();
 const rain = new RainSound();
-const narrator = usePetVoice(() => undefined, () => volume.value / 100);
+const narrator = usePetVoice(() => undefined, () => volume.value / 100, undefined, { localOnly: !!props.family });
 const voiceNotice = narrator.notice;
 
 let tick: number | undefined;
@@ -198,7 +198,7 @@ function finish(outcome: ParentPracticeRecord['outcome']) {
     seconds: seconds.value,
     ...(isMusic ? { musicTrack: track.value.title } : {}),
   };
-  emit('save', completed.value, false);
+  if (!props.family) emit('save', completed.value, false);
   if (completed.value.outcome === 'completed' && readPrompts.value) narrator.play('这次练习结束了。慢慢看看周围。');
 }
 
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
       </label>
       <p v-if="saveError" class="relaxation-alert" role="alert">{{ saveError }}</p>
       <div class="relaxation-actions">
-        <button type="submit" class="primary" :disabled="returning" data-pet-avoid>完成并返回 <Icon name="arrow" :size="16" /></button>
+        <button type="submit" class="primary" :disabled="returning" data-pet-avoid>{{ family ? '保存练习并返回' : '完成并返回' }} <Icon name="arrow" :size="16" /></button>
       </div>
     </form>
 
