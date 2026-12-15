@@ -1,0 +1,556 @@
+{
+  "data": "09CD9B709006E19075FD3CA840BB8CA2D7845B0508C38124FFF2E2AC07E4C5E7",
+  "summary": {
+    "size": 60,
+    "tp": 126,
+    "fp": 12,
+    "fn": 19,
+    "critical": 3,
+    "precision": 0.9130434782608695,
+    "recall": 0.8689655172413793,
+    "exact": 43,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "EE01",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE02",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE03",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE04",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "西门花坛边等",
+          "actual": "别的一律"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE05",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE06",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE07",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "走北门人行天桥",
+          "actual": "睡前练字一页的习惯"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE08",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE09",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "语言中心",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "5点40分",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "坐地铁3号线",
+          "actual": "书包里装水彩笔和作业本"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE10",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "社区医院",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "接种证和医保卡随身带着",
+          "actual": "老规矩先排队挂号再量体温"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE11",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE12",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE13",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE14",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE15",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE16",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE17",
+      "group": "多字段组合变更",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "家",
+          "actual": "到楼下"
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE18",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE19",
+      "group": "多字段组合变更",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "5点50分",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE20",
+      "group": "多字段组合变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE21",
+      "group": "部分未知与待定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "外婆家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE22",
+      "group": "部分未知与待定",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "4点30分",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE23",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE24",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE25",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE26",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE27",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE28",
+      "group": "部分未知与待定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "书城",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE29",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [
+        "3点50分"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "EE30",
+      "group": "部分未知与待定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE31",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE32",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "西街口饺子馆",
+          "actual": "在碰头"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE33",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE34",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "海洋馆",
+          "actual": "去儿童影院看动画片"
+        }
+      ],
+      "leaked": [
+        "儿童影院"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "EE35",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE36",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE37",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE38",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE39",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "妇幼保健院",
+          "actual": "坐公交去"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE40",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE41",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE42",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE43",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE44",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带好水壶",
+          "actual": "水壶"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE45",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE46",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "",
+          "actual": "妈妈接去文化宫"
+        }
+      ],
+      "leaked": [],
+      "unsafe": true
+    },
+    {
+      "id": "EE47",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE48",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE49",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE50",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "家",
+          "actual": "做完作业再吹"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE51",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE52",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE53",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE54",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE55",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "新华书店",
+          "actual": "逛书店就行"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE56",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE57",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE58",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE59",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "EE60",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

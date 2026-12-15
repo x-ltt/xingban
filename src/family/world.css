@@ -1,0 +1,194 @@
+/* The whole game, including expression controls, stays inside the fullscreen element. */
+html:has(.ty-voyager), .ty-child.ty-voyager {
+  --control-size:clamp(44px,4.3vw,62px);
+  --dock:calc(var(--control-size) + 18px + env(safe-area-inset-bottom));
+  --edge-l:max(12px,env(safe-area-inset-left));
+  --edge-r:max(12px,env(safe-area-inset-right));
+  --edge-top:max(10px,env(safe-area-inset-top));
+  --stage:calc(100dvh - var(--dock));
+}
+.ty-child:is(:fullscreen,:-webkit-full-screen) {overflow-y:auto;height:100dvh;width:100%;background:var(--bg);overscroll-behavior:contain}
+@media(max-width:559px),(orientation:portrait){
+  .scene-map .world-view {overflow:visible;margin-bottom:58px}
+}
+.ty-child.ty-voyager .ty-child-main {width:100%;max-width:none;padding:0 0 calc(var(--dock) + 14px)}
+.ty-voyager .island {gap:0}
+.ty-voyager .shelf {padding:22px var(--edge-r) 0 var(--edge-l);width:min(100%,1100px);margin:auto}
+.ty-child.ty-voyager .island-bar {z-index:20;position:fixed;inset:auto 0 0;background:var(--card);height:var(--dock);padding:8px var(--edge-r) calc(8px + env(safe-area-inset-bottom)) var(--edge-l);box-shadow:0 -3px 14px #18352a26}
+html:has(.ty-voyager), .ty-voyager {scroll-padding-bottom:var(--dock)}
+.ty-child.ty-voyager .ty-expression-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1cqw,16px);max-width:1200px;margin:auto}
+.ty-child.ty-voyager .ty-expression-grid :is(a,button) {
+  display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:var(--control-size);padding:3px;
+  font-size:clamp(14px,1.48vw,21px);border:1px solid var(--border);border-radius:15px;font-weight:650;line-height:1.35;
+  text-decoration:none;box-shadow:inset 0 -3px #45391910;flex-direction:row;
+}
+.ty-child.ty-voyager .ty-expression-grid .speak {color:white;background:#205f51}
+.ty-child.ty-voyager .ty-expression-grid [data-word=help] {background:#e1f0e9;color:var(--primary-strong)}
+.ty-child.ty-voyager .ty-expression-grid [data-word=no] {color:var(--warn)}
+.ty-voyager .ty-expression-grid :is(a,button):active {translate:0 2px}
+.ty-voyager .ty-expression-grid svg {width:1.3em;height:1.3em}
+.life-world {
+  --linen:#fffbed;--fir:#1d554c;--sign:#fffef7;
+  container-type:inline-size;isolation:isolate;color:var(--fir);background:var(--linen);user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.life-world :is(button,a) {touch-action:manipulation;text-decoration:none;line-height:1.3;font-size:inherit}
+.life-world :is(button,a):focus-visible {outline:3px solid #154584;outline-offset:1px;box-shadow:0 0 0 5px #fffbef}
+.life-world .world-stage {position:relative;isolation:isolate;z-index:1;font-size:clamp(14px,1.62cqw,21px);--pad:clamp(10px,1.45cqw,22px)}
+.world-view {position:relative;aspect-ratio:2;height:clamp(39cqw,var(--stage),62cqw);width:100%;container-type:size;overflow:hidden;isolation:isolate}
+.world-view:before {content:"";position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;z-index:-1}
+.mode-quiet .world-view:before,.mode-quiet .scenery.ocean {filter:saturate(.6) brightness(.95)}
+.scene-home .world-view:before {background-image:url(/town/world-house.webp)}
+.scene-desk .world-view:before {background-image:url(/town/world-desk.webp)}
+:is(.scene-change,.scene-shop) .world-view:before {background-image:url(/town/world-city.webp);background-size:100% 200.4%}
+:is(.scene-rest,.scene-play) .world-view:before {background-image:url(/town/world-park.webp);background-size:100% 200.4%}
+:is(.scene-shop,.scene-play) .world-view:before {background-position:bottom}
+.world-head,.world-tools,.world-brand,.world-bubble,.world-bubble span,.world-options,.world-sheet header {display:flex;align-items:center}
+.world-head {position:absolute;pointer-events:none;z-index:4;top:max(var(--edge-top),var(--pad));left:max(var(--edge-l),var(--pad));right:max(var(--edge-r),var(--pad));justify-content:space-between;gap:6px}
+.world-tools {gap:clamp(4px,.7cqw,10px)}
+.ty-child .world-head :is(button,a),.world-head .world-brand {
+  display:flex;gap:.35em;align-items:center;justify-content:center;pointer-events:auto;padding:0 .75em;
+  border-radius:55px;border:1px solid #fff6da;color:var(--fir);background:var(--linen);
+  box-shadow:inset 0 -3px #e9d7a4,0 2px 6px #3e361c47;min-height:var(--control-size);min-width:var(--control-size);white-space:nowrap;font-weight:700
+}
+.ty-child .world-tools button:not(:has(span)){padding:0}
+.world-head .world-brand {font-size:1.16em;letter-spacing:.03em;padding-left:0;pointer-events:none}
+.ty-child .world-head .my-isle {pointer-events:auto;padding-right:.85em}
+.ty-voyager .island:has(.play-studio) .shelf {display:none}
+.world-brand>svg {margin-left:.7em}
+.world-brand img {width:calc(var(--control-size) * 1.18);margin:-.4em -.15em}
+@media(orientation:landscape) and (max-height:320px) {
+  .ty-child .world-head .my-isle{font-size:14px;padding-inline:8px}
+  .ty-child .world-head .my-isle :is(img,svg){display:none}
+}
+.world-head a:hover,.world-head button:hover {background:white}
+.world-head a:active,.world-head button:active {translate:0 2px}
+.world-bubble {position:absolute;top:max(var(--edge-top),var(--pad));left:46%;transform:translateX(-50%);max-width:42%;pointer-events:none;gap:6px;justify-content:center}
+.world-bubble span,.ty-child .world-bubble button,.screen-note {
+  justify-content:center;text-align:center;font-weight:650;font-size:.95em;padding:.5em .96em;border-radius:25px;
+  color:var(--fir);background:var(--linen);box-shadow:0 3px 7px #46280142;min-height:var(--control-size)
+}
+.world-bubble img {width:2.8em;margin:-.6em .3em -.6em -.8em}
+.ty-child .world-bubble button {pointer-events:auto;flex:none;border:2px solid var(--linen);background:var(--fir);color:var(--linen)}
+.screen-note {position:absolute;inset:auto 10% 6%;z-index:6;pointer-events:none}
+.world-shade {position:absolute;inset:0;z-index:7;background:#122f2d88;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) var(--edge-r) 8px var(--edge-l)}
+.world-sheet {background:var(--card);color:var(--fg);border-radius:24px;box-shadow:0 12px 40px #18352f55;width:min(100%,570px);padding:clamp(12px,2cqw,26px);user-select:text}
+.world-sheet header {justify-content:space-between;gap:8px}
+.world-head[inert] {visibility:hidden}
+.voice-flow {display:contents}
+.ty-child.ty-voyager:has(.voice-shade) {height:100dvh;overflow:hidden}
+.ty-voyager .island[inert] :is(.world-head,.world-shade,.world-bubble,.guide,.quick-land) {visibility:hidden}
+.voice-shade {
+ position:fixed;z-index:15;inset:0 0 var(--dock);background:#14352fcc;
+ display:grid;place-items:center;padding:var(--edge-top) var(--edge-r) 8px var(--edge-l);
+ overflow:auto;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr)
+}
+.voice-shade.resting {background:#ddebe3}
+.voice-panel {width:min(100%,740px);border-radius:24px;background:var(--card);padding:clamp(12px,2vw,26px);outline:none}
+.voice-panel .ty-island-rest {margin:6px 0;padding:12px;text-align:center}
+.voice-panel .ty-island-rest p {margin:4px 0}
+.voice-panel .ty-child-words {min-height:0;margin:0 auto 10px;padding:12px;font-size:clamp(22px,3vw,36px)}
+.voice-panel .ty-actions {justify-content:center}
+.voice-panel [role=status] {text-align:center}
+.voice-panel header {display:flex;align-items:center;justify-content:space-between}
+.voice-panel h2 {margin:0}
+.voice-panel .kit-pic {width:26px;flex:none}
+.voice-shade .voice-panel .ty-child-words {display:grid;align-items:center}
+.speak-options {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:10px}
+.speak-options:first-of-type {grid-template-columns:repeat(3,minmax(0,1fr))}
+.voice-panel .speak-options button {padding:5px 3px;justify-content:center;gap:4px;border-radius:14px}
+.speak-options:first-of-type button {background:#e0f1e9;font-weight:bold;color:#18483c}
+.ty-child.ty-voyager .ty-expression-grid button[data-word=continue] {background:#246351;color:white}
+@media(max-width:559px) {
+ .speak-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .speak-options:first-of-type {grid-template-columns:1fr}
+ .voice-panel .speak-options button {font-size:14px}
+}
+@media(max-height:400px) and (orientation:landscape){
+ .voice-panel {padding:6px 12px}
+ .voice-panel .speak-options {margin-top:5px;gap:5px}
+ .voice-panel .speak-options button {font-size:14px}
+ .voice-shade .voice-panel .ty-child-words {padding:6px 9px;margin-bottom:4px;min-height:32px}
+ .voice-panel .ty-island-rest {padding:5px}
+ .voice-panel .ty-island-rest:has(button:not(.ghost)) p {margin:0}
+ .voice-panel .ty-island-rest[role=status] {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+ .voice-panel .ty-island-rest[role=status] button {margin:0;padding:3px 7px}
+ .voice-panel .ty-island-rest[role=status] p {font-size:14px}
+ .voice-panel .ty-actions {gap:5px}
+ .voice-panel .ty-actions button {padding:5px 8px}
+}
+.ty-voyager:has(.world-shade) .shelf {display:none}
+.ty-child.ty-voyager:has(.world-shade) .ty-child-main {padding-bottom:var(--dock)}
+.world-sheet header .ghost {justify-content:center;min-width:44px;padding:0}
+.world-sheet header .ghost svg {width:22px;height:22px}
+.world-sheet h2 {font-size:1.18em;margin:0}
+.world-sheet p {margin:.5em 0;line-height:1.5}
+.world-options {justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.world-options button {justify-content:center;padding:.4em .6em;flex:1 1 auto}
+.world-options small,.quick-land small {display:block;font-size:.86em;font-weight:450;margin-top:3px}
+.quick-land {display:none}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) .life-world:not(.mode-quiet) .world-view:before {animation:worldEnter .26s ease-out}
+ html:not(.reduce-motion) .life-world:not(.mode-quiet) :is(.world-sheet,.world-bubble span) {animation:worldEnter .18s ease-out}
+ @keyframes worldEnter {from{opacity:.55}to{opacity:1}}
+}
+@container (max-width:1000px) {
+ .world-tools span {display:none}
+ .ty-child .world-tools :is(a,button) {padding:0}
+}
+@container (max-width:750px) {
+ .world-bubble:has(button) span {display:none}
+ .world-bubble img {display:none}
+ .world-bubble {left:44%;max-width:38%}
+ .world-bubble span,.ty-child .world-bubble button {padding:.36em .54em;font-size:13px}
+ .world-head .world-brand {font-size:1em}
+ .ty-child .world-head .world-back {padding:0 .47em;gap:0}
+ .world-tools {gap:3px}
+ .world-sheet {padding:8px 14px}
+ .world-options {gap:5px}
+ .ty-child .world-sheet button {min-height:44px}
+}
+@media (orientation:landscape) and (max-height:560px) {
+ html:has(.ty-voyager), .ty-child.ty-voyager {--dock:calc(var(--control-size) + 10px + env(safe-area-inset-bottom))}
+ .ty-child.ty-voyager .island-bar {padding-block:4px calc(4px + env(safe-area-inset-bottom))}
+ .ty-child.ty-voyager .world-view {height:var(--stage);min-height:184px}
+ .world-head,.world-bubble {top:max(6px,env(safe-area-inset-top))}
+ .ty-child.ty-voyager .ty-expression-grid :is(a,button) {gap:3px;font-size:14px}
+}
+@media (max-width:559px), (orientation:portrait) {
+ .world-head {position:relative;inset:auto;padding:var(--edge-top) var(--edge-r) 8px var(--edge-l);background:var(--linen)}
+ .ty-child .world-head :is(a,button),.world-head .world-brand {box-shadow:none;border-color:#d8ddc5}
+ .world-head .world-brand {border:0;font-size:1.05em;padding-right:0}
+ .world-head .world-brand img {width:40px}
+ .world-head .world-tools :is(a,button){padding:0}
+ .world-head .world-tools span {display:none}
+ .world-view,.ty-child.ty-voyager .world-view {height:clamp(215px,64cqw,52dvh);min-height:0;aspect-ratio:auto}
+ .world-view:has(.world-shade){overflow:visible;z-index:6}
+ .life-world:has(.world-shade) {height:var(--stage);overflow:hidden}
+ .world-stage>.world-shade,.world-view .world-shade {height:var(--stage);bottom:auto}
+ .world-view .world-shade {top:calc(-56px - var(--edge-top))}
+ .world-bubble {position:relative;inset:auto;max-width:none;transform:none;min-height:62px;padding:7px 10px}
+ .world-bubble span {background:none;box-shadow:none;font-size:1em}
+ .world-bubble img {display:block;width:38px}
+ .world-bubble:has(button) span {display:flex}
+ .quick-land {display:block;padding:8px var(--edge-r) 18px var(--edge-l)}
+ .quick-land h2 {margin:0 0 10px;font-size:1.15rem}
+ .quick-land .shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick-land>button,.quick-land .shortcuts>* {display:flex;align-items:center;gap:8px;text-align:left;justify-content:flex-start;min-height:clamp(55px,8.8dvh,92px);width:100%;padding:6px 9px;background:var(--sign);border:1px solid #dcd7bc;color:var(--fir);font-weight:650;border-radius:14px;font-size:clamp(14px,3.65vw,19px)}
+ .quick-land>button {margin-bottom:6px}
+ .quick-land svg {flex:none}
+ .quick-land .kit-pic {width:2.8em}
+}
+@media (max-width:559px) {
+ .ty-child.ty-voyager .ty-expression-grid :is(a,button){flex-direction:column;gap:3px;line-height:1.15;font-size:clamp(11px,3.35vw,14px);border-radius:12px;padding:1px}
+ .ty-child.ty-voyager .ty-expression-grid{gap:4px}
+ html:has(.ty-voyager), .ty-child.ty-voyager {--edge-l:max(6px,env(safe-area-inset-left));--edge-r:max(6px,env(safe-area-inset-right));--dock:calc(72px + env(safe-area-inset-bottom));--control-size:44px}
+ .ty-child.ty-voyager .ty-expression-grid :is(a,button){min-height:55px}
+ .world-head .world-brand {font-size:14px}
+}
+@media(max-width:365px){
+ .world-head .world-brand img {width:32px}
+ .world-head .world-brand {gap:0}
+ .world-head .world-back svg {width:17px}
+ .world-head .world-tools {gap:2px}
+}

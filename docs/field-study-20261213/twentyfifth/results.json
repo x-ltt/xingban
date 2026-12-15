@@ -1,0 +1,830 @@
+{
+  "data": "1C295FA30DD889C056EEA024EBFFDDBFB7E9F16EFC2D196CAAB983FFF842C089",
+  "summary": {
+    "size": 60,
+    "tp": 185,
+    "fp": 32,
+    "fn": 66,
+    "critical": 3,
+    "precision": 0.8525345622119815,
+    "recall": 0.7370517928286853,
+    "exact": 17,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "Y001",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带蓝色水壶",
+          "actual": "水壶带着蓝色那个"
+        },
+        {
+          "key": "time",
+          "target": "下午三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y002",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "吃水果",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "下午四点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y003",
+      "group": "同义不变改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y004",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "动物园",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "推小推车",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y005",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "美术课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y006",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "回家",
+          "actual": "回自己家"
+        },
+        {
+          "key": "unchanged",
+          "target": "书包里带画画本",
+          "actual": "书包里画画本带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y007",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "坐公交车",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y008",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "戴防晒帽",
+          "actual": "防晒帽戴着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y009",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带降噪耳机",
+          "actual": "降噪耳机随身带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y010",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "穿平时运动鞋",
+          "actual": "那双平时穿的运动鞋"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y011",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y012",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带水杯",
+          "actual": "水杯带好"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y013",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "理发店",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y014",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y015",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "音乐课",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "带安抚小熊",
+          "actual": "地方时间都"
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y016",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "书包里带感统球",
+          "actual": "书包里感统球带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y017",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y018",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "拿小零食袋",
+          "actual": "小零食袋拿着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y019",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "小区花园",
+          "actual": "在花园玩"
+        },
+        {
+          "key": "unchanged",
+          "target": "戴遮阳帽",
+          "actual": "戴着遮阳帽"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y020",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y021",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y022",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y023",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "背蓝色小书包",
+          "actual": "蓝色小书包背着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y024",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带安抚毛巾",
+          "actual": "安抚毛巾带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y025",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y026",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "早教班",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "在家",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "拼乐高",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y027",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y028",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "",
+          "actual": "下午两点"
+        }
+      ],
+      "leaked": [
+        "下午两点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "Y029",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带水彩笔",
+          "actual": "水彩笔带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y030",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "画画",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y031",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带小饼干",
+          "actual": "妈妈带和小饼干都"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y032",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "钢琴课",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "带耳罩",
+          "actual": "耳罩带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y033",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "社区绘本角",
+          "actual": "坐地铁去"
+        },
+        {
+          "key": "unchanged",
+          "target": "坐地铁",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y034",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y035",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "自然博物馆",
+          "actual": "在北门"
+        },
+        {
+          "key": "unchanged",
+          "target": "在北门",
+          "actual": "爷爷和自然博物馆都"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y036",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "在家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y037",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "社区卫生站",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "带接种本",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "叔叔",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y038",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "打车",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y039",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带围裙",
+          "actual": "围裙带着"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y040",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "早市",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "带温水壶",
+          "actual": "爷爷带和温水壶都"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y041",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y042",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带蓝色水杯",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y043",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带降噪耳机",
+          "actual": "时间地点耳机都"
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y044",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y045",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y046",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y047",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "",
+          "actual": "口腔诊所"
+        },
+        {
+          "key": "after",
+          "target": "口腔诊所",
+          "actual": "去商场游乐区"
+        }
+      ],
+      "leaked": [
+        "商场游乐区"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "Y048",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y049",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "",
+          "actual": "下午两点"
+        }
+      ],
+      "leaked": [
+        "下午两点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "Y050",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带蓝色安抚巾",
+          "actual": "别的去姑姑家、小姨带、蓝色安抚巾都"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y051",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y052",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "在家",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "搭积木",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y053",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "外婆家",
+          "actual": "坐公交车过去"
+        },
+        {
+          "key": "unchanged",
+          "target": "坐公交车",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y054",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "带蓝色水壶",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y055",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "言语康复课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y056",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y057",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "游泳课",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "姑姑家",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "带小围裙",
+          "actual": "书包里的小围裙带上"
+        },
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y058",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "戴防晒帽",
+          "actual": "今天爷爷家这边"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y059",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "Y060",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "感统测评",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "回家",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "书包里放安抚毛巾",
+          "actual": "书包里的安抚毛巾放好"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

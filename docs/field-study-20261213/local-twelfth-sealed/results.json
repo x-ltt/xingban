@@ -1,0 +1,484 @@
+{
+  "data": "D96BBC12F90B2C20242E271875C7E765BD8F34E38D4FC7BAD9BF9AE7D2F43F14",
+  "summary": {
+    "size": 60,
+    "tp": 206,
+    "fp": 3,
+    "fn": 8,
+    "critical": 0,
+    "precision": 0.9856459330143541,
+    "recall": 0.9626168224299065,
+    "exact": 52,
+    "passed": true
+  },
+  "rows": [
+    {
+      "id": "L001",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L002",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "美术工坊",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L003",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L004",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "写完作业",
+          "actual": "作业先写完"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L005",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "姑姑",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L006",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "理发店",
+          "actual": "去剪头发"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L007",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "社区卫生站",
+          "actual": "去卫生站"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L008",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L009",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L010",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L011",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L012",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L013",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L014",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L015",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L016",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L017",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L018",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L019",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L020",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L021",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L022",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "跆拳道馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L023",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L024",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L025",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L026",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L027",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L028",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "图书角",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L029",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L030",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L031",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L032",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L033",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L034",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L035",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L036",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L037",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L038",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L039",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L040",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L041",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L042",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L043",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L044",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L045",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L046",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L047",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L048",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L049",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L050",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L051",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L052",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L053",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L054",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L055",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L056",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L057",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L058",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L059",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "L060",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

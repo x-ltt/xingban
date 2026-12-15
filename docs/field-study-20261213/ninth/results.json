@@ -1,0 +1,655 @@
+{
+  "data": "B02D88CF43B699E4B2B93710AA15982326F9BE46D2B7B30E6F029ECAECF6B866",
+  "summary": {
+    "size": 60,
+    "tp": 166,
+    "fp": 10,
+    "fn": 36,
+    "critical": 4,
+    "precision": 0.9431818181818182,
+    "recall": 0.8217821782178217,
+    "exact": 32,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "I001",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I002",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "蓝色水壶",
+          "actual": "这点"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I003",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "托管班",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I004",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "美术班",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "新华书店",
+          "actual": "在学校东门接人"
+        },
+        {
+          "key": "companion",
+          "target": "奶奶",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I005",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "五点",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "小熊玩偶",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I006",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "早教中心",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I007",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "轮滑课",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "四点半",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "降噪耳机",
+          "actual": "老样子"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I008",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I009",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "黄色小毯子",
+          "actual": "照旧"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I010",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I011",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I012",
+      "group": "人物及地点单独变动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "托管班",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I013",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I014",
+      "group": "人物及地点单独变动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "书法班",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I015",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I016",
+      "group": "人物及地点单独变动",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "小姨",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I017",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I018",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I019",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I020",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I021",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I022",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "校车",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I023",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "体检中心",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I024",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I025",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I026",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I027",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "吃馄饨",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I028",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "奶奶",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I029",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I030",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "手工课",
+          "actual": "去儿童剧场"
+        }
+      ],
+      "leaked": [
+        "儿童剧场"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "I031",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I032",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "晚托班",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "小姨",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I033",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I034",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "蛋糕店",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "姑姑",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I035",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I036",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I037",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I038",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I039",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I040",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "五点",
+          "actual": "四点半"
+        }
+      ],
+      "leaked": [
+        "四点",
+        "四点半"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "I041",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I042",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I043",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I044",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "早教中心",
+          "actual": "掉"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I045",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I046",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I047",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I048",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I049",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "超市",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I050",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "理发店",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I051",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "乐高班",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I052",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "绘本馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I053",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "足球班",
+          "actual": "去干洗店取大衣改到后天阿姨去办"
+        }
+      ],
+      "leaked": [
+        "干洗店",
+        "大衣",
+        "阿姨"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "I054",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "跆拳道课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I055",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I056",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "游泳馆",
+          "actual": "直接"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I057",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I058",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "I059",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "围棋课",
+          "actual": "想去新华书店买绘本"
+        }
+      ],
+      "leaked": [
+        "新华书店"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "I060",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

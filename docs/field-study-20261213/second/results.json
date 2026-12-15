@@ -1,0 +1,617 @@
+{
+  "data": "CE65F115CB08421EFD0ED961B9EE1D9FF04C7F263B71243687AEBBFE662A9206",
+  "summary": {
+    "size": 60,
+    "tp": 65,
+    "fp": 5,
+    "fn": 30,
+    "critical": 4,
+    "precision": 0.9285714285714286,
+    "recall": 0.6842105263157895,
+    "exact": 34,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "B001",
+      "group": "不变信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "理发",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B002",
+      "group": "不变信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "社区图书馆",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B003",
+      "group": "不变信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "散步",
+          "actual": "到家"
+        },
+        {
+          "key": "unchanged",
+          "target": "六点到家",
+          "actual": "回家的时间"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B004",
+      "group": "不变信息",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "小姨",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B005",
+      "group": "不变信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B006",
+      "group": "不变信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B007",
+      "group": "不变信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B008",
+      "group": "不变信息",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B009",
+      "group": "不变信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B010",
+      "group": "不变信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B011",
+      "group": "接送人与地点分别更改",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B012",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "书店门口",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "舅舅",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B013",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "小广场",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B014",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "哥哥",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B015",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "大姨",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B016",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "外公",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B017",
+      "group": "接送人与地点分别更改",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B018",
+      "group": "接送人与地点分别更改",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B019",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "姥姥",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "传达室门口",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B020",
+      "group": "接送人与地点分别更改",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "姑姑",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B021",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B022",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B023",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B024",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B025",
+      "group": "条件和未知",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B026",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B027",
+      "group": "条件和未知",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "书展",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B028",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B029",
+      "group": "条件和未知",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B030",
+      "group": "条件和未知",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "四点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B031",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B032",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B033",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B034",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B035",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "东馆",
+          "actual": "开始"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B036",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "回家",
+          "actual": "去取快递……算"
+        }
+      ],
+      "leaked": [
+        "取快递"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "B037",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B038",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B039",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B040",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B041",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [
+        "超市"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "B042",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "植物园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B043",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B044",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B045",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "小姨",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B046",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B047",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B048",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B049",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [
+        "药店"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "B050",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [
+        "爸爸"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "B051",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B052",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B053",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "三点一刻",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B054",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B055",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "游泳",
+          "actual": "下午两点"
+        },
+        {
+          "key": "time",
+          "target": "两点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B056",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B057",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B058",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B059",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "东门",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "爷爷",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "B060",
+      "group": "跨日（只用今天的安排）",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

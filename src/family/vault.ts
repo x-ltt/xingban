@@ -205,7 +205,24 @@ export function useVault(repository: Repository = createRepository()) {
     });
   }
 
+  // Ephemeral only. The caller keeps ciphertext in memory until the adult returns.
+  async function wrapDraft(payload: unknown) {
+    if (!key || !data.value) throw new Error('家庭资料已锁定。');
+    const epoch=generation.value;
+    const encrypted=await seal(key,'vault',{familyId:data.value.familyId,payload});
+    assertActive(epoch);
+    return encrypted;
+  }
+  async function unwrapDraft<T>(encrypted:Envelope) {
+    if (!key || !data.value) throw new Error('请先解锁家庭资料。');
+    const epoch=generation.value;
+    const draft=await unseal(key,encrypted) as {familyId:string;payload:T};
+    assertActive(epoch);
+    if (draft.familyId!==data.value.familyId) throw new Error('草稿来自另一个家庭。');
+    return draft.payload;
+  }
   return {
+    wrapDraft, unwrapDraft,
     data, status, busy, problem, generation, damaged,
     isOpen: computed(() => status.value === 'open' && data.value !== null),
     refresh, lock, unlock, create, save, backup, previewImport, clear,

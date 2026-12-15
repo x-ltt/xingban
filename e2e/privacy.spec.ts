@@ -189,6 +189,7 @@ test('T30 手工撤销私密字段后，接收者辅助文本、打印和实际�
   await setupAdult(page);
   await home(page);
   await page.getByRole('button', { name: '安排变了' }).click();
+  await page.getByRole('button',{name:'手动填写',exact:true}).click();
   await page.getByLabel('接下来的安排').fill('去东侧活动室');
   await page.getByLabel('原因', { exact: true }).fill(markers[4]);
   await page.getByText('给大人的回应提示', { exact: true }).click();

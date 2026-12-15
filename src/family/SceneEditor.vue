@@ -3,6 +3,7 @@ import { computed, ref, onBeforeUnmount } from 'vue';
 import {images} from './model';
 import type { LocalScene } from './cards';
 const scene=defineModel<LocalScene>();
+defineProps<{collecting?:boolean}>();
 const error=ref('');
 const label=ref('');
 const x=ref(50), y=ref(50);
@@ -66,8 +67,9 @@ function add(){
 </script>
 <template>
   <details class="ty-sheet ty-disclosure">
-    <summary>在物件图上指一指（仅本次）</summary>
-    <p class="ty-muted">选一张不含人脸、姓名和地址的图片。图片和标记只供本次出示，离开后清除，不保存、不打印、不交接。</p>
+    <summary>{{collecting?'加一张物件照片':'在物件图上指一指（仅本次）'}}</summary>
+    <p v-if="collecting" class="ty-muted">只选物件，避开人脸、姓名和地址。确认收藏时，整张照片随预演加密保存。打印照片需要单独选择。</p>
+    <p v-else class="ty-muted">选一张不含人脸、姓名和地址的图片。图片和标记只供本次出示，离开后清除，不保存、不打印、不交接。</p>
     <div class="ty-actions">
       <button @click="reset(images.bag.url)">用书包图试试</button>
       <button v-if="scene" @click="reset()">移除图片</button>

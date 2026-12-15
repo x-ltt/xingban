@@ -98,3 +98,87 @@ export function findMethods(history: readonly Method[], search: string) {
   return [...history].filter(m=>rank(m)>0).sort((a,b)=>rank(b)-rank(a) || Number(b.favorite)-Number(a.favorite) ||
     b.confirmedAt.localeCompare(a.confirmedAt));
 }
+
+const sceneClusters: readonly (readonly string[])[] = [
+  ['理发', '剪头', '剪头发', '剃头', '理发店'],
+  ['医院', '看病', '看医生', '体检', '打针', '抽血', '看牙', '牙医', '口腔', '诊所'],
+  ['放学', '接送', '校门口', '接孩子', '接人', '学校', '幼儿园', '托管', '托班'],
+  ['出门', '外出', '散步', '公园', '广场', '游乐场', '小区', '楼下'],
+  ['超市', '买菜', '买东西', '商场', '菜场', '商店', '购物', '便利店'],
+  ['洗漱', '刷牙', '洗脸', '洗澡', '洗头'],
+  ['睡觉', '睡前', '午睡', '哄睡', '上床'],
+  ['吃饭', '早饭', '早餐', '午饭', '午餐', '晚饭', '晚餐', '点心', '加餐'],
+  ['上课', '兴趣班', '画画', '游泳', '轮滑', '篮球', '足球', '踢球', '钢琴', '乐高', '康复课', '舞蹈'],
+];
+
+function clusterIndices(text: string): number[] {
+  const clean = normalized(text);
+  if (!clean) return [];
+  const hits: number[] = [];
+  sceneClusters.forEach((words, idx) => {
+    if (words.some((w) => clean.includes(w))) hits.push(idx);
+  });
+  return hits;
+}
+
+function bigramDice(a: string, b: string): number {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (a.includes(b) || b.includes(a)) return 0.75;
+  const grams = (s: string) => new Set(Array.from(s.slice(1), (_, i) => s.slice(i, i + 2)));
+  const ga = grams(a);
+  const gb = grams(b);
+  if (!ga.size || !gb.size) return 0;
+  return (2 * [...ga].filter((g) => gb.has(g)).length) / (ga.size + gb.size);
+}
+
+/**
+ * 相似情境家庭经验参考：仅在精确匹配（suggestForScene）未命中且未暂停时调用。
+ * 绝不把过去的人名/地点/孩子感受套用到今天，只推荐可复用的沟通方式并标明依据。
+ */
+export function suggestSimilarMethods(history: readonly Method[], context: RecommendationContext): Suggestion {
+  if (context.cardsOnly || context.interaction) {
+    return { status: 'stopped', methods: [], reason: '先停在这里。' };
+  }
+  const query = normalized(context.scene);
+  if (!query) {
+    return { status: 'template', methods: [], reason: '填入本次情境后，可对比家里留过的相似情境办法。' };
+  }
+  const exact = suggestForScene(history, context);
+  if (exact.status === 'suggestion' || exact.status === 'conflict') return exact;
+
+  const queryClusters = new Set(clusterIndices(query));
+  const candidates = eligibleMethods(history, context)
+    .map((m) => {
+      const labels = [m.scene, ...(m.aliases ?? []), m.title].map(normalized).filter(Boolean);
+      const sharedCluster = labels.some((l) => clusterIndices(l).some((c) => queryClusters.has(c)));
+      const textSim = Math.max(0, ...labels.map((l) => bigramDice(query, l)));
+      const score = (sharedCluster ? 0.65 : 0) + textSim * 0.35;
+      return { method: m, sharedCluster, textSim, score };
+    })
+    .filter((entry) => entry.sharedCluster || entry.textSim >= 0.34)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        Number(b.method.favorite) - Number(a.method.favorite) ||
+        b.method.confirmedAt.localeCompare(a.method.confirmedAt),
+    );
+
+  if (!candidates.length) {
+    return { status: 'template', methods: [], reason: '暂时没有相似情境的家庭办法，可以先用基础卡，这次做完再决定要不要留下来。' };
+  }
+  const best = candidates[0];
+  const topConflicts = best.method.conflictKey
+    ? candidates.filter((c) => c.method.conflictKey === best.method.conflictKey).map((c) => c.method)
+    : [];
+  if (topConflicts.length > 1) {
+    return { status: 'conflict', methods: topConflicts, reason: '相似情境下家里留过互斥的做法，请由大人选一种。' };
+  }
+  const originLabel = best.method.scene || best.method.title;
+  const basis = best.sharedCluster ? `与以前「${originLabel}」属于相近生活情境` : `与以前「${originLabel}」用词相近`;
+  return {
+    status: 'suggestion',
+    methods: [best.method],
+    reason: `相似情境参考：${basis}。仅复用沟通顺序与形式，今天的人、地点和孩子感受请重新确认。`,
+  };
+}

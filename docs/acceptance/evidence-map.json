@@ -1,8 +1,13 @@
 {
   "T01": {
-    "note": "空白家庭直接显示制卡、“我想说”和临时使用提示。首次出示未要求建档、登录或口令。",
+    "note": "空白家庭首页直接点「给孩子选」，也可改问题和两个选项，或使用原有制卡、表达、日常和快记。首用无需账号、口令或档案。",
     "evidence": [
-      "e2e/chromium/T01-empty-home.png"
+      "e2e/chromium/T01-empty-home.png",
+      "e2e/chromium/change-home.png",
+      "e2e/chromium/express-home.png",
+      "e2e/chromium/first-choice-home.png",
+      "e2e/webkit/first-choice-child.png",
+      "e2e/chromium/first-choice-edit.png"
     ]
   },
   "T02": {
@@ -15,7 +20,8 @@
     "note": "空白变化卡、次日情境复用、书包的主链已运行。换用植物园、社区活动室、外婆和菜市场物品仍能按输入生成。",
     "evidence": [
       "e2e/chromium/T34-cold-offline-handoff.png",
-      "e2e/chromium/T31-a4-long-child.pdf"
+      "e2e/chromium/T31-a4-long-child.pdf",
+      "e2e/chromium/daily-now-next.png"
     ]
   },
   "T04": {
@@ -30,7 +36,8 @@
       "e2e/chromium/T31-a4-short-duplex.pdf",
       "e2e/chromium/U02-retracted.png",
       "e2e/webkit/U02-retracted.png",
-      "../../upgrade/changes.result.json"
+      "../../upgrade/changes.result.json",
+      "launch/scene-changes.json"
     ]
   },
   "T06": {
@@ -66,7 +73,8 @@
       "e2e/chromium/T10-voice-events.json",
       "e2e/webkit/T10-voice-events.json",
       "e2e/chromium/U01-clarify.png",
-      "e2e/webkit/U01-clarify.png"
+      "e2e/webkit/U01-clarify.png",
+      "e2e/chromium/express-compose.png"
     ]
   },
   "T11": {
@@ -126,10 +134,10 @@
       "e2e/chromium/T18-quick-confirm.png",
       "algorithm/quick-dev.result.json",
       "../../quicknote-blind/runs/release-GHI/results.json",
-        "../../quicknote-blind/chromium.json",
-        "../../quicknote-blind/webkit.json",
-        "../../quicknote-blind/runs/release-GHI/checksums.json",
-        "../../upgrade/first-final-blind.result.json",
+      "../../quicknote-blind/chromium.json",
+      "../../quicknote-blind/webkit.json",
+      "../../quicknote-blind/runs/release-GHI/checksums.json",
+      "../../upgrade/first-final-blind.result.json",
       "../../upgrade/final-blind.result.json"
     ]
   },
@@ -150,8 +158,8 @@
     "note": "三个入口共用确认表。取消后不写入，编辑或清除候选、跳过单一追问后可提交。",
     "evidence": [
       "e2e/chromium/T18-quick-confirm.png",
-        "e2e/chromium/quicknote-reviewed-mobile.png",
-        "e2e/webkit/quicknote-reviewed-mobile.png"
+      "e2e/chromium/quicknote-reviewed-mobile.png",
+      "e2e/webkit/quicknote-reviewed-mobile.png"
     ]
   },
   "T22": {
@@ -282,7 +290,8 @@
     "evidence": [
       "e2e/chromium/T37-locked-other-tab.png",
       "e2e/webkit/T37-locked-other-tab.png",
-      "launch/browser-details.json"
+      "launch/browser-details.json",
+      "e2e/chromium/locked-expression.png"
     ]
   },
   "T38": {
@@ -352,7 +361,8 @@
       "e2e/chromium/T44-keyboard-height-emulation.png",
       "e2e/chromium/fusion-courses-390.png",
       "e2e/webkit/fusion-knowledge-390.png",
-      "e2e/chromium/fusion-home-390.png"
+      "e2e/chromium/fusion-home-390.png",
+      "e2e/chromium/compact-editor.png"
     ]
   },
   "T45": {
@@ -379,12 +389,16 @@
     ]
   },
   "T48": {
-    "note": "最终构建用新测试资料复跑三故事、冻结实验、损坏修复和断网。链接、截图、打印结果、原始日志和答辩稿核对。",
+    "note": "本地构建复验三段故事、冻结实验、损坏修复和断网。新增变化卡六轮首测均有关键错误，修复后用原题复验，仍不满足独立新题发布条件。",
     "evidence": [
       "final-verify.log",
       "manual-review.json",
       "algorithm/quick-holdout.result.json",
-      "algorithm/recommend.result.json"
+      "algorithm/recommend.result.json",
+      "../../field-study-20261213/README.md",
+      "../../field-study-20261213/diagnostics.json",
+      "../../field-study-20261213/sixth/results.json",
+      "../../field-study-20261213/local-sixth-sealed/results.json"
     ]
   }
 }

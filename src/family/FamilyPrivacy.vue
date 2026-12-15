@@ -3,6 +3,7 @@ import { ref, watch } from 'vue';
 import { persistenceMessage, type useVault } from './vault';
 import type { ImportPreview } from './data';
 import { localDay } from './dates';
+import { archive } from './play/works';
 import { downloadJson } from './download';
 import type { Profile } from './model';
 import FamilyDialog from './FamilyDialog.vue';
@@ -115,6 +116,8 @@ async function clear() {
           <p>新增 {{ preview.added }} 项，重复 {{ preview.duplicates }} 项。预览还没有写入。</p>
           <p>恢复后共有 {{ preview.data.cards.length }} 张卡片版本、{{ preview.data.events.length }} 条生活记录、{{ preview.data.methods.length }} 条做法、{{ preview.data.reports.length }} 份报告。</p>
           <p v-if="preview.data.journal.length">另有 {{ preview.data.journal.length }} 条私密资料，包括问卷、家长记录或阅读笔记。</p>
+          <p v-if="archive(preview.data).some(w=>!w.prompt)">包括 {{ archive(preview.data).filter(w=>!w.prompt).length }} 件家庭作品，可能含照片、画作或语音。</p>
+          <p v-if="archive(preview.data).some(w=>w.prompt)">包含 {{ archive(preview.data).filter(w=>w.prompt).length }} 段家庭常用句录音。恢复后可以在“更多”里试听和删除。</p>
           <p v-if="vault.damaged.value">当前库结构已损坏。确认后会以备份重新建立本机资料库。</p>
           <button type="button" class="primary" :disabled="vault.busy.value" @click="emit('restored', preview); preview = undefined">{{ vault.damaged.value ? '确认用备份修复本机' : '确认恢复到本机' }}</button>
         </template>
@@ -132,7 +135,7 @@ async function clear() {
     <p v-if="note" role="status">{{ note }}</p>
     <p v-if="error" role="alert" class="ty-error">{{ error }}</p>
     <FamilyDialog v-if="clearing" title="清空本机家庭资料" :busy="vault.busy.value" @close="clearing = false; clearPass = ''; error = ''">
-      <p>本机档案、问卷、家长记录、阅读笔记、卡片、计划、观察、家庭办法和报告都会删除。请确认已经备份需要保留的内容。</p>
+      <p>本机档案、问卷、家长记录、阅读笔记、卡片、计划、观察、家庭办法、报告和家庭作品（含照片与录音）都会删除。请确认已经备份需要保留的内容。</p>
       <form @submit.prevent="clear">
         <label>成人口令<input v-model="clearPass" type="password" autocomplete="current-password" required></label>
         <p v-if="error" role="alert" class="ty-error">{{ error }}</p>

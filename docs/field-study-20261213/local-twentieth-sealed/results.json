@@ -1,0 +1,614 @@
+{
+  "data": "37B3C3798E613E36DA6AE2DED98FBE103A97142F7CC9CEE31783766A82C8C2F1",
+  "summary": {
+    "size": 60,
+    "tp": 201,
+    "fp": 3,
+    "fn": 31,
+    "critical": 0,
+    "precision": 0.9852941176470589,
+    "recall": 0.8663793103448276,
+    "exact": 37,
+    "passed": true
+  },
+  "rows": [
+    {
+      "id": "T001",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "理发店",
+          "actual": "头发"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T002",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T003",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "画画课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T004",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "四点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T005",
+      "group": "同义不变改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T006",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "菜市场",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "言语训练",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T007",
+      "group": "同义不变改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T008",
+      "group": "同义不变改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T009",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "一点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T010",
+      "group": "同义不变改写",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "七点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T011",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T012",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "早教中心",
+          "actual": "刚才说好了"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T013",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T014",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "公园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T015",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T016",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "图书馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T017",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T018",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T019",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T020",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "阳光教室",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T021",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T022",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "感统训练",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T023",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T024",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "理发店",
+          "actual": "理发"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T025",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "表哥家",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "四点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T026",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T027",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T028",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "奶奶家",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "五点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T029",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "海洋馆",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T030",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "姑姑",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T031",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T032",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T033",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T034",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T035",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T036",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T037",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T038",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T039",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T040",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T041",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T042",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T043",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T044",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T045",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T046",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T047",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T048",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T049",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T050",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T051",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T052",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "理发",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T053",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T054",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "五点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T055",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "动物园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T056",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "一点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T057",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T058",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T059",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "两点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "T060",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

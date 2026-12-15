@@ -38,7 +38,22 @@ export function useOffline() {
         ?? await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
       const active = navigator.serviceWorker.controller ?? registration.active;
       updateWaiting.value = Boolean(registration.waiting);
-      if (!active) { status.value = 'unavailable'; return; }
+      if (!active) {
+        // A first install may still be fetching the illustration library.
+        // Only the active worker can confirm that every resource is present.
+        const installing = registration.installing ?? registration.waiting;
+        if (!installing) { status.value = 'unavailable'; return; }
+        const settled = () => {
+          if (installing.state !== 'activated' && installing.state !== 'redundant') return;
+          installing.removeEventListener('statechange', settled);
+          if (disposed) return;
+          if (installing.state === 'activated') void check();
+          else if (!registration?.active) status.value = 'unavailable';
+        };
+        installing.addEventListener('statechange', settled);
+        settled();
+        return;
+      }
       const result = await resourceStatus(active);
       if (disposed) return;
       updateWaiting.value = Boolean(registration.waiting);

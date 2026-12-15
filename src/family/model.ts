@@ -25,7 +25,7 @@ export const expressionOptions = {
   help: '可以帮帮我吗？',
   pause: '我想停一下。',
   change: '我想换一个。',
-  quiet: '我想去安静的地方。',
+  quiet: '请安静一点。',
   no: '我不想这样做。',
   continue: '我想继续。',
 } as const;

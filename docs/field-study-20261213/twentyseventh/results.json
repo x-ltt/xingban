@@ -1,0 +1,757 @@
+{
+  "data": "6ADBF8FEF8A2AFF8EEB2FBB617DA9BE1039D6E4E7C53DBAFA5435AA7932B344C",
+  "summary": {
+    "size": 60,
+    "tp": 169,
+    "fp": 8,
+    "fn": 51,
+    "critical": 10,
+    "precision": 0.9548022598870056,
+    "recall": 0.7681818181818182,
+    "exact": 19,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "AA01",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA02",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "新区儿童门诊部",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA03",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "学校西边小铁门",
+          "actual": "老校区西边那个小铁门"
+        }
+      ],
+      "leaked": [
+        "阿姨",
+        "三点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA04",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "视觉日程卡包",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "舅舅",
+        "上午十点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA05",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [
+        "教练"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA06",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "乐高积木屋",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA07",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "老街面馆",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "硅胶磨牙棒",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA08",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "美术涂鸦班",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA09",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [
+        "八点半"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA10",
+      "group": "不变信息同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA11",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "春芽康复中心",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA12",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA13",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [
+        "王阿姨"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA14",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "南湖海洋馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA15",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA16",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA17",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "儿童理发店",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "叔叔",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA18",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA19",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA20",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "爱乐琴行",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "姐姐",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA21",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA22",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "儿童口腔诊所",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA23",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "滨河生态园",
+          "actual": "去那儿透透气"
+        },
+        {
+          "key": "time",
+          "target": "五点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA24",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爷爷",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA25",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "新华书店",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA26",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "",
+          "actual": "三点"
+        }
+      ],
+      "leaked": [
+        "三点",
+        "陈老师"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA27",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA28",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA29",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "海豚感统馆",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "下午四点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA30",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "今晚六点半",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA31",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA32",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA33",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "眼科医院",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA34",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [
+        "陈老师",
+        "四点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA35",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA36",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "口袋公园",
+          "actual": "表姐带去海洋公园"
+        },
+        {
+          "key": "companion",
+          "target": "姑姑",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "表姐",
+        "海洋公园"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA37",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA38",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA39",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "泥塑班",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA40",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA41",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "启航儿童医院",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "下午三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA42",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "天鹅湖湿地公园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA43",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "感统教室",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA44",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA45",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "小区画室",
+          "actual": "画室"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA46",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [
+        "东门报亭"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA47",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "社区图书馆少儿馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA48",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "体育馆羽毛球场",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA49",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "仁爱康复中心",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA50",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA51",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "家里写作业",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA52",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "新华书店",
+          "actual": "雨太大"
+        },
+        {
+          "key": "after",
+          "target": "家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA53",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "上午十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA54",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA55",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA56",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "回家",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "四点半",
+          "actual": "上午九点"
+        },
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "上午九点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "AA57",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "南湖公园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA58",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "晨光康复室",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "防噪耳机",
+          "actual": "照旧去晨光康复室"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA59",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "感统馆",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "外公",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "水果切块",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "AA60",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

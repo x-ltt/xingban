@@ -21,7 +21,9 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
     monitor();
     await fresh(page);
     await expect(page.getByRole('link', { name: '查看离线和版本状态' })).toHaveText(/正在离线使用/);
-    await expect.poll(() => page.locator('.ty-welcome img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    const images = page.locator('.ty-welcome img');
+    await expect(images.first()).toBeVisible();
+    await expect.poll(() => images.evaluateAll(nodes => Math.min(...nodes.map(img => (img as HTMLImageElement).naturalWidth)))).toBeGreaterThan(0);
   }
   monitor();
   await fresh(page);

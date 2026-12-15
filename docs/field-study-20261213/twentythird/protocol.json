@@ -1,0 +1,11 @@
+{
+  "frozen": "2026-12-13T16:11:17.523Z",
+  "set": "twentythird-sealed",
+  "thresholds": {
+    "precision": 0.95,
+    "recall": 0.8,
+    "critical": 0
+  },
+  "extractor": "C23495939401AFC4AECA69F8ED043ABD14D948927D6674C06AE7CCA749ED850D",
+  "scorer": "C1A2939602252619A5FAD1C6DD48FDF682B2616802BDF12D4416648CBAE0042A"
+}

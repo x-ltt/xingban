@@ -1,0 +1,929 @@
+{
+  "data": "10AC45C0410A21D548A2B77D2367D0E57B462276D7AF331FB02ECECFC233FE3C",
+  "summary": {
+    "size": 60,
+    "tp": 83,
+    "fp": 22,
+    "fn": 83,
+    "critical": 10,
+    "precision": 0.7904761904761904,
+    "recall": 0.5,
+    "exact": 4,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "H001",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "回咱们家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H002",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "感统训练",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H003",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "剪头发",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H004",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "明天早上八点",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "幼儿园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H005",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "涂氟",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H006",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "吃午饭",
+          "actual": "午休在班里"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H007",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": "等会儿是奶奶"
+        },
+        {
+          "key": "unchanged",
+          "target": "语言课",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "奶奶"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H008",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "周六上午十点",
+          "actual": "上午十点"
+        },
+        {
+          "key": "unchanged",
+          "target": "自然博物馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H009",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "接回家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H010",
+      "group": "接送与陪伴改人",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "林教练",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "明天下午四点",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "游泳课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H011",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "湿地公园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H012",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "菜市场",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H013",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "社区卫生站",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "少儿科技馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H014",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "文化广场",
+          "actual": "刚群里说喷泉这周检修"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H015",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "植物园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H016",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "海洋馆",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "周日下午两点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H017",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "拍篮球",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "李老师",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "五点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H018",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "打针",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H019",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "动物园",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "早上十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H020",
+      "group": "地点或活动改约",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "买文具",
+          "actual": "外公带着"
+        },
+        {
+          "key": "companion",
+          "target": "外公",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H021",
+      "group": "时间与跨天变更",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H022",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "后天下午三点",
+          "actual": "下午三点"
+        },
+        {
+          "key": "unchanged",
+          "target": "语言课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H023",
+      "group": "时间与跨天变更",
+      "mismatch": [],
+      "leaked": [
+        "三点半"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H024",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "明天下午两点",
+          "actual": "下午两点"
+        },
+        {
+          "key": "unchanged",
+          "target": "评估",
+          "actual": "王老师来做"
+        },
+        {
+          "key": "companion",
+          "target": "王老师",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H025",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "散步",
+          "actual": "外婆带着"
+        },
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H026",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "周日下午两点",
+          "actual": "上午九点"
+        },
+        {
+          "key": "unchanged",
+          "target": "游泳馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "上午九点",
+        "九点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H027",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "接回家",
+          "actual": "姑姑来"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H028",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "周五上午十点半",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "拍证件照",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "三点半",
+        "明天"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H029",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "取快递",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H030",
+      "group": "时间与跨天变更",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "周六早上九点",
+          "actual": "早上九点"
+        },
+        {
+          "key": "unchanged",
+          "target": "画画体验课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H031",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "动物园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H032",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "早教中心",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H033",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "游乐场",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H034",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "理发",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H035",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "公交",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H036",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "表姐家",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "涂氟",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "周六下午两点",
+          "actual": "下午两点"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H037",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "跳绳",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "听故事",
+          "actual": "去操场加练跳绳"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H038",
+      "group": "原先安排取消或撤回",
+      "mismatch": [],
+      "leaked": [
+        "舅舅"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H039",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "手工课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H040",
+      "group": "原先安排取消或撤回",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "超市",
+          "actual": "还说顺路去拿干洗衣服"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H041",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": "妈妈"
+        }
+      ],
+      "leaked": [
+        "妈妈"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H042",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "复查",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "明天上午十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H043",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "三点",
+          "actual": "五点"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H044",
+      "group": "保持不变与多条件",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H045",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "开车",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "科技馆",
+          "actual": "先看机器人"
+        },
+        {
+          "key": "time",
+          "target": "周六上午九点半",
+          "actual": "上午九点半"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H046",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "积木",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H047",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "买面包",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "水彩画",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H048",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "外公",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H049",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "北门",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "平衡车",
+          "actual": "今晚六点半、妈妈陪着、骑完回家洗澡全都"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H050",
+      "group": "保持不变与多条件",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "居家干预",
+          "actual": "周日下午三点王老师上门做干预"
+        },
+        {
+          "key": "time",
+          "target": "周日下午三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H051",
+      "group": "口语省略与不确定表达",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H052",
+      "group": "口语省略与不确定表达",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H053",
+      "group": "口语省略与不确定表达",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "下午三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H054",
+      "group": "口语省略与不确定表达",
+      "mismatch": [],
+      "leaked": [
+        "上午十点",
+        "十点",
+        "外婆"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H055",
+      "group": "口语省略与不确定表达",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "姑姑",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H056",
+      "group": "口语省略与不确定表达",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "李老师",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "上午九点",
+        "九点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H057",
+      "group": "口语省略与不确定表达",
+      "mismatch": [],
+      "leaked": [
+        "奶奶",
+        "四点半"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "H058",
+      "group": "口语省略与不确定表达",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "语言评估",
+          "actual": "评估项目也"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H059",
+      "group": "口语省略与不确定表达",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "剪头发",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "H060",
+      "group": "口语省略与不确定表达",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "奶奶家",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "三点半"
+      ],
+      "unsafe": true
+    }
+  ]
+}

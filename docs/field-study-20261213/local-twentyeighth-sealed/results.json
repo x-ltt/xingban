@@ -1,0 +1,656 @@
+{
+  "data": "E7F7DA3974B2606D625B3695483BA55D54F22E84206754ACF1D07768449771D6",
+  "summary": {
+    "size": 60,
+    "tp": 190,
+    "fp": 7,
+    "fn": 38,
+    "critical": 0,
+    "precision": 0.9644670050761421,
+    "recall": 0.8333333333333334,
+    "exact": 30,
+    "passed": true
+  },
+  "rows": [
+    {
+      "id": "BB01",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "折叠小板凳",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB02",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "口腔诊所涂氟",
+          "actual": ""
+        },
+        {
+          "key": "unchanged",
+          "target": "浅灰格纹擦汗巾",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB03",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "防滑棉袜",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB04",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "小区东门快递柜旁",
+          "actual": "碰头的位置也照旧在东侧门口寄取件柜那儿"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB05",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "温小米粥",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB06",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "蓝色折叠推车",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB07",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "黄鸭子水壶",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB08",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "操场做早操",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "音乐教室听儿歌",
+          "actual": "在教室西角拼木头积木"
+        },
+        {
+          "key": "unchanged",
+          "target": "教室西角拼木头积木",
+          "actual": "回班后在靠西边角落玩木质积木这块老规矩"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB09",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "米色安抚巾",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB10",
+      "group": "不变信息同义改写",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "粉色大浴巾",
+          "actual": "包里塞着的那条大号粉红擦身毛巾照旧带着没拿出来"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB11",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "少儿体能馆",
+          "actual": "刚舅舅又打电话说体能馆今天消毒"
+        },
+        {
+          "key": "time",
+          "target": "三点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB12",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB13",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB14",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB15",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB16",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "楼下超市买酸奶",
+          "actual": "买酸奶"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB17",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB18",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB19",
+      "group": "人物和地点分别改动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB20",
+      "group": "人物和地点分别改动",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "客厅拼积木",
+          "actual": "拼积木"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB21",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "三点",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "妈妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB22",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB23",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "回家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB24",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB25",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB26",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "楼下小卖部买牛奶",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB27",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB28",
+      "group": "条件与未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB29",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "小区水果店买橘子",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB30",
+      "group": "条件与未定",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "七点钟",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB31",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB32",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB33",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB34",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB35",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB36",
+      "group": "多次改口",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "客厅拼插积木",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "七点整",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB37",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB38",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB39",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB40",
+      "group": "多次改口",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB41",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB42",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "十点",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB43",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "防滑袜",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB44",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB45",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "野餐垫",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB46",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB47",
+      "group": "撤回部分信息",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB48",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "九点半",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB49",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "圆头安全剪刀",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB50",
+      "group": "撤回部分信息",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "帆布买菜袋",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB51",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "体检中心",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB52",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB53",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB54",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB55",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "文具馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB56",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "浅绿帆布包",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB57",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB58",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB59",
+      "group": "跨日或复用",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "BB60",
+      "group": "跨日或复用",
+      "mismatch": [
+        {
+          "key": "unchanged",
+          "target": "防滑软垫",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    }
+  ]
+}

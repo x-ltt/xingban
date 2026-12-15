@@ -13,10 +13,12 @@
     "test:e2e": "playwright test",
     "test:notes": "node evaluation/train-note.mjs --check && node evaluation/note-blind.mjs replay A && node evaluation/note-release.mjs check GHI && node evaluation/check-note.mjs",
     "test:eval": "vitest run --config evaluation/vitest.config.ts",
-    "verify": "npm test && npm run typecheck && npm run build && npm run test:eval && npm run test:notes && npm run test:e2e"
+    "test:scene": "node evaluation/scene-study.mjs check local-sealed sealed --live && node evaluation/scene-study.mjs check local-second-sealed second-sealed --live && node evaluation/scene-study.mjs check local-third-sealed third-sealed --live && node evaluation/scene-study.mjs check local-fourth-sealed fourth-sealed --live && node evaluation/scene-study.mjs check local-fifth-sealed fifth-sealed --live && node evaluation/scene-study.mjs check local-sixth-sealed sixth-sealed --live && node evaluation/scene-study.mjs check local-seventh-sealed seventh-sealed --live && node evaluation/scene-study.mjs check local-ninth-sealed ninth-sealed --live && node evaluation/scene-study.mjs check local-tenth-sealed tenth-sealed --live && node evaluation/scene-study.mjs check local-eleventh-sealed eleventh-sealed --live && node evaluation/scene-study.mjs check local-twelfth-sealed twelfth-sealed --live && node evaluation/scene-study.mjs check local-fourteenth-sealed fourteenth-sealed --live && node evaluation/scene-study.mjs check local-fifteenth-sealed fifteenth-sealed --live && node evaluation/scene-study.mjs check local-sixteenth-sealed sixteenth-sealed --live && node evaluation/scene-study.mjs check local-seventeenth-sealed seventeenth-sealed --live && node evaluation/scene-study.mjs check local-eighteenth-sealed eighteenth-sealed --live && node evaluation/scene-study.mjs check local-nineteenth-sealed nineteenth-sealed --live && node evaluation/scene-study.mjs check local-twentieth-sealed twentieth-sealed --live && node evaluation/scene-study.mjs check local-twentyfirst-sealed twentyfirst-sealed --live && node evaluation/scene-study.mjs check local-twentysecond-sealed twentysecond-sealed --live && node evaluation/scene-study.mjs check local-twentythird-sealed twentythird-sealed --live && node evaluation/scene-study.mjs check local-twentyeighth-sealed twentyeighth-sealed --live && node evaluation/scene-study.mjs check local-twentyninth-sealed twentyninth-sealed --live && node evaluation/scene-study.mjs check local-thirtieth-sealed thirtieth-sealed --live && node evaluation/scene-study.mjs check local-thirtyfirst-sealed thirtyfirst-sealed --live && node evaluation/scene-study.mjs check local-thirtysecond-sealed thirtysecond-sealed --live && node evaluation/scene-study.mjs check local-thirtythird-sealed thirtythird-sealed --live && node evaluation/scene-study.mjs check local-thirtyfourth-sealed thirtyfourth-sealed --live",
+    "verify": "npm test && npm run typecheck && npm run build && npm run test:eval && npm run test:notes && npm run test:scene && npm run test:e2e"
   },
   "dependencies": {
     "pinia": "^3.0.3",
+    "qrcode": "^1.5.4",
     "vue": "^3.5.22",
     "vue-router": "^4.6.3",
     "zod": "4.6.7"
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@types/node": "24.19.5",
+    "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.0.1",
     "fake-indexeddb": "6.2.9",
     "typescript": "^5.9.3",

@@ -2,8 +2,9 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import Icon from '../ui/Icon.vue';
+import type { QuickChoice } from './choicePrompt';
 import FamilyDialog from './FamilyDialog.vue';
-import CardWorkspace from './CardWorkspace.vue';
+import CardWorkspace, {type EditingCard} from './CardWorkspace.vue';
 import ChildPresent, { type ChildResult } from './ChildPresent.vue';
 import FamilyPlans from './FamilyPlans.vue';
 import FamilyReview from './FamilyReview.vue';
@@ -12,7 +13,7 @@ import FamilyPaper from './FamilyPaper.vue';
 import MethodsWorkspace from './MethodsWorkspace.vue';
 import QuickNoteForm from './QuickNoteForm.vue';
 import { cloneData, putCard, putEvent, removeEvent, sameData, type ImportPreview } from './data';
-import { copyForNewOccasion, editCard, isCurrentCard, newCard, projectChild, type CardDisplay } from './cards';
+import { copyForNewOccasion, editCard, isCurrentCard, newCard, projectChild, changesFromText, type CardDisplay } from './cards';
 import { localDay } from './dates';
 import { kindLabels, lastVersions, type Card, type FamilyData, type FormalObservation, type LifeEvent, type Method, type Plan, type Profile, type Report, type SceneKind } from './model';
 import { buildVersion, useOffline } from './offline';
@@ -21,6 +22,11 @@ import { persistenceMessage, useVault } from './vault';
 import './family.css';
 import FamilyCompanion from './FamilyCompanion.vue';
 import FamilyHome from './FamilyHome.vue';
+import FamilyStudio from './play/FamilyStudio.vue';
+import WorkReceipt from './play/WorkReceipt.vue';
+import {provideClips} from './familyVoice';
+import VoiceSettings from './VoiceSettings.vue';
+import { keep, forget, archive, type Work } from './play/works';
 import FamilyProfile from './FamilyProfile.vue';
 import FamilyCourses from './FamilyCourses.vue';
 import FamilyResources from './FamilyResources.vue';
@@ -30,6 +36,8 @@ import { workbench, sections, phoneTabs, currentNav } from './navigation';
 import type { FullCard } from '../data/courses';
 import type { JournalItem } from './model';
 import { cardItem } from './cards';
+import DepartureCard from './DepartureCard.vue';
+import { nameOf } from './world';
 const settings = useFamilySettings();
 
 const route = useRoute();
@@ -38,7 +46,7 @@ const vault = useVault();
 const offline = useOffline();
 const section = computed(() => sections.includes(String(route.params.section)) ? String(route.params.section) : 'today');
 const childSpace = computed(() => ['child', 'island'].includes(section.value));
-const gateSections = ['records', 'methods', 'plans', 'review', 'quick', 'profile', 'handoff'];
+const gateSections = ['records', 'methods', 'plans', 'review', 'quick', 'profile', 'handoff','studio'];
 const privateBlocked = computed(() => gateSections.includes(section.value) && !['open', 'empty'].includes(vault.status.value));
 const mobile = ref(window.matchMedia('(max-width: 1000px)').matches);
 const nav = computed(() => mobile.value || cardsOnly.value
@@ -52,16 +60,64 @@ const cardsOnly = ref(false);
 const stopped = ref(false);
 const chosenMethod = shallowRef<Method>();
 const workspace = ref<Card | null>(null);
+const resumed=shallowRef<EditingCard>();
+let returnAfterUnlock=false;
+type TemporaryDraft = {expires:number} & ({plain:EditingCard}|{sealed:Awaited<ReturnType<typeof vault.wrapDraft>>});
+const pausedDraft=shallowRef<TemporaryDraft>();
+const changingMode=ref(false);
+async function expressWhileEditing(draft:EditingCard) {
+  if(vault.busy.value||changingMode.value)return;
+  changingMode.value=true;
+  const expires=Date.now()+15*60_000;
+  try {
+    const snapshot:TemporaryDraft = vault.isOpen.value
+      ? {expires,sealed:await vault.wrapDraft(draft)}
+      : {expires,plain:draft};
+    if(section.value!=='card'||workspace.value?.id!==draft.card.id)return;
+    pausedDraft.value=snapshot;
+    present();
+  } catch(failure) { error.value=persistenceMessage(failure); }
+  finally {changingMode.value=false;}
+}
+async function resumeDraft() {
+  const snapshot=pausedDraft.value;
+  if(!snapshot || Date.now()>=snapshot.expires){pausedDraft.value=undefined;return;}
+  if('sealed' in snapshot && !vault.isOpen.value){returnAfterUnlock=true;askAuthorization('unlock');return;}
+  try {
+    const draft='sealed' in snapshot ? await vault.unwrapDraft<EditingCard>(snapshot.sealed) : snapshot.plain;
+    if(pausedDraft.value!==snapshot || section.value!=='today')return;
+    workspace.value=draft.card;
+    resumed.value=draft;
+    pausedDraft.value=undefined;
+    void go('card');
+  } catch {error.value='暂时不能打开这份草稿，请核对家庭资料。';}
+}
 const printCard = shallowRef<Card>();
 const printReport = shallowRef<Report>();
 const printMethod = shallowRef<{ title: string; cue: string; date: string }>();
-const display = shallowRef<CardDisplay | null>(null);
+const familyWords=shallowRef<CardDisplay['choices']>([]);
+const display = shallowRef<(CardDisplay & { quickChoice?: true }) | null>(null);
 const eventDraft = ref<LifeEvent | null>(null);
 const pickedEvent = ref('');
 const methodEvent = ref('');
 const methodKind = ref<SceneKind>('change');
 const methodScene = ref('');
 const afterChild = shallowRef<ChildResult>();
+const selectedWork=shallowRef<Work>();
+function openWork(item:Work) {
+  selectedWork.value=cloneData(item);
+  void go('island');
+}
+function saveWork(item:Work) {
+  const copy=cloneData(item);
+  void write(family=>keep(family,copy),()=>{
+    afterChild.value=undefined;
+    message.value='已加密收藏。可以在「生活预演与作品夹」里查看或回信。';
+  });
+}
+function removeWork(item:Work) {
+  removeChoice.value={title:item.prompt?'删除这段家庭录音？':'删除这件作品？',detail:'将删除「'+item.title+'」及其所附的媒体。其他独立收藏的副本将保留。',change:family=>{if(item.prompt){for(const other of archive(family))if(other.prompt===item.prompt)forget(family,other.id)}else forget(family,item.id)}};
+}
 const petShown = ref(false);
 const message = ref('');
 const error = ref('');
@@ -78,9 +134,32 @@ let restoredData: FamilyData | undefined;
 let childExit = false;
 
 const data = vault.data;
+const loadClips=provideClips();
+function savePrompt(item:Work){
+  if(!item.prompt)return;
+  void write(family=>{
+    for(const old of archive(family))if(old.prompt===item.prompt)forget(family,old.id);
+    keep(family,item);
+  },()=>{message.value='已加密保存。下次从解锁的家庭进入，就能用这段声音。'});
+}
 const cards = computed(() => lastVersions(data.value?.cards ?? [], card => card.seriesId, card => card.version)
   .sort((a, b) => b.savedAt.localeCompare(a.savedAt)));
-const recent = computed(() => cards.value.find(card => card.day === date.value));
+const recent = computed(() => cards.value.find(card => card.kind!=='express' && card.day === date.value));
+const vocabulary = computed(()=>cards.value.find(card=>card.kind==='express' && card.day<=date.value));
+function editWords() {
+  const prior=vocabulary.value;
+  startCard('express');
+  if(prior) {
+    workspace.value=editCard(prior);
+    workspace.value.day=date.value;
+  } else {
+    workspace.value!.options=[cardItem()];
+  }
+}
+function repeatRoutine(card:Card) {
+  startCard('daily');
+  workspace.value=copyForNewOccasion(card);
+}
 const priorityCard = computed(() => {
   const card = recent.value;
   if (!vault.isOpen.value || stopped.value || cardsOnly.value || card?.kind !== 'change') return;
@@ -146,6 +225,16 @@ function go(name: string, replace = false) {
 function silenceNotices() { message.value = error.value = ''; }
 function clearPrint() { printCard.value = printReport.value = printMethod.value = undefined; }
 
+function editTrip() {
+  const items=afterChild.value?.bag;
+  if(!items?.length) return;
+  startCard('daily');
+  if(workspace.value) {
+    workspace.value.title='出门前收书包';
+    workspace.value.steps=[...items.map(id=>cardItem('放入'+nameOf(id))), cardItem('拉上书包拉链')];
+  }
+}
+
 function startCard(kind: SceneKind, method?: Method) {
   silenceNotices();
   stopped.value = false;
@@ -163,19 +252,29 @@ function startMethods(scene = '', kind: SceneKind = 'change', eventId = '') {
   return go('methods');
 }
 
-function present(card?: Card, scene?: CardDisplay['scene']) {
+function present(card?: Card, scene?: CardDisplay['scene'], prompt?: QuickChoice) {
   if (card) card = correctedVersion(card);
   if (vault.busy.value) return;
   if (card && !isCurrentCard(card)) { error.value = '这张卡不适用今天。可以看历史或重新确认。'; return; }
   silenceNotices();
+  loadClips(data.value);
+  familyWords.value=card||prompt||!vocabulary.value ? [] : projectChild(vocabulary.value).choices;
   vault.lock(true);
   carriedCard = card ? cloneData(card) : null;
-  display.value = card ? { ...projectChild(card), scene } : null;
+  // Temporary questions are only shown on this device. They never become a
+  // saved card or a prefilled adult observation.
+  display.value = prompt ? {
+    quickChoice: true, title: prompt.question, day: localDay(), lines: [],
+    choices: prompt.answers.map(text => ({text, image:'none'})),
+    steps: [], image: 'none', showPictures: true,
+    speech: [prompt.question, prompt.answers.join('，还是')+'？', '也可以都不选。'].join(' '),
+  } : card ? { ...projectChild(card), scene } : null;
   afterChild.value = undefined;
   void go('child');
 }
 
 function endChild(result: ChildResult) {
+  familyWords.value=[];
   childExit = true;
   vault.lock(true);
   display.value = null;
@@ -218,6 +317,22 @@ function noteFromPet(text:string) {
   eventDraft.value!.note = text;
 }
 
+function changeFromPet(text: string) {
+  petShown.value = false;
+  startCard('change');
+  const trimmed = text.trim();
+  if (trimmed && workspace.value) {
+    changesFromText(workspace.value, trimmed, 'rewrite');
+    resumed.value = { card: workspace.value, sentence: trimmed, operation: 'rewrite' };
+  }
+}
+
+function handoffFromPet() {
+  petShown.value = false;
+  if (recent.value) openPaper(recent.value, undefined, undefined, true);
+  else void go('handoff');
+}
+
 function openPaper(card?: Card, report?: Report, method?: Method, handoff = false) {
   handoffFirst.value = handoff;
   if (card) card = correctedVersion(card);
@@ -234,6 +349,7 @@ function askAuthorization(kind: 'unlock' | 'create') {
 }
 
 function closeAuthorization() {
+  returnAfterUnlock=false;
   authorization.value = null;
   pass.value = repeat.value = authError.value = '';
   planned = null;
@@ -252,7 +368,9 @@ async function openAuthorization() {
       if (operation) await vault.save(operation.change);
     }
     operation?.done();
+    const resume=returnAfterUnlock;
     closeAuthorization();
+    if(resume) await resumeDraft();
   } catch (failure) {
     authError.value = persistenceMessage(failure);
   }
@@ -387,6 +505,7 @@ function selectEvent(id: string) { pickedEvent.value = id; return go('records');
 
 watch(vault.generation, () => {
   workspace.value = null;
+  resumed.value=undefined;
   chosenMethod.value = undefined;
   petShown.value = false;
   closeAuthorization();
@@ -399,6 +518,9 @@ watch(vault.generation, () => {
 }, { flush: 'sync' });
 
 watch(section, (value, previous) => {
+  if(value!=='island')selectedWork.value=undefined;
+  if(value==='island')loadClips(data.value);
+  if(!childSpace.value)loadClips();
   petShown.value = false;
   if (previous && (value === 'island' || (value === 'child' && !display.value && vault.isOpen.value))) {
     vault.lock(true);
@@ -407,7 +529,8 @@ watch(section, (value, previous) => {
   if (previous==='today' && value!=='today') { afterChild.value=undefined; carriedCard=null; }
   if (value !== 'records') silenceNotices();
   if (value !== 'plans') coursePlan.value = undefined;
-  if (value !== 'card') chosenMethod.value=undefined;
+  if (value !== 'card') {chosenMethod.value=undefined;resumed.value=undefined;}
+  if(value!=='today' && value!=='child')pausedDraft.value=undefined;
   if (childSpace.value) {
     silenceNotices();
     closeAuthorization();
@@ -417,7 +540,7 @@ watch(section, (value, previous) => {
   if (value === 'quick' && !eventDraft.value) eventDraft.value = newEvent();
   if (previous === 'plans' && value !== 'records') pickedEvent.value = '';
   if (previous === 'child' && value !== 'child' && !childExit) { display.value = null; carriedCard = null; }
-  if (value !== 'child') childExit = false;
+  if (value !== 'child') {childExit = false;familyWords.value=[];}
   if (value !== 'paper') clearPrint();
   document.title = childSpace.value ? '童屿小岛 · 童屿同行' : '童屿同行 · 家庭沟通与生活支持';
   void nextTick(() => document.querySelector<HTMLElement>('#tongyu-main h1')?.focus({ preventScroll: true }));
@@ -440,14 +563,18 @@ function recordUse() {
   lastUse = Date.now();
 }
 function checkSession() {
+  if(pausedDraft.value && Date.now()>=pausedDraft.value.expires)pausedDraft.value=undefined;
   date.value = localDay();
   if (Date.now() - lastUse < 15 * 60_000 && (!display.value || display.value.day === date.value)) return;
-  if (display.value || afterChild.value || childSpace.value) {
+  if (display.value || afterChild.value || childSpace.value || section.value==='studio') {
     display.value = null;
     afterChild.value = undefined;
     carriedCard = null;
     lastUse = Date.now();
+    familyWords.value=[];
+    loadClips();
     sessionReset.value++;
+    selectedWork.value=undefined;
   }
 }
 const sessionReset = ref(0);
@@ -461,14 +588,14 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="ty-app" :class="{ 'ty-family-layout': !childSpace, 'ty-printing': section === 'paper' }">
-    <ChildPresent v-if="childSpace" :reset="sessionReset" :key="section" :island="section === 'island'" :display="display" :minimal="cardsOnly" @close="endChild" @share="endChild" />
+    <ChildPresent v-if="childSpace" :work="selectedWork" :family-words="familyWords" :reset="sessionReset" :key="section" :island="section === 'island'" :pet="showPet" :display="display" :minimal="cardsOnly" @close="endChild" @share="endChild" />
     <template v-else>
       <a class="ty-skip no-print" href="#tongyu-main" @click.prevent="($event.currentTarget as HTMLElement).closest('.ty-app')?.querySelector<HTMLElement>('main')?.focus()">跳到主要内容</a>
       <header class="ty-top no-print">
-        <RouterLink to="/family" class="ty-brand"><img src="/brand/xingban-milky-yellow.png" alt="" width="40" height="40"><strong>童屿同行</strong></RouterLink>
+        <RouterLink to="/family" class="ty-brand"><img src="/media/diandian-star.webp" alt="" width="44" height="44"><strong>童屿同行</strong></RouterLink>
         <nav class="ty-nav" aria-label="家庭主导航">
           <template v-for="item in nav" :key="item.name">
-            <strong v-if="!mobile && !cardsOnly && ['today','island'].includes(item.name)" class="ty-nav-title">{{ item.name === 'today' ? '家庭工作台' : '孩子与设置' }}</strong>
+            <strong v-if="!mobile && !cardsOnly && ['today','island'].includes(item.name)" class="ty-nav-title">{{ item.name === 'today' ? '家庭日常' : '小岛与设置' }}</strong>
             <RouterLink :to="href(item.name)" :aria-label="item.short || item.label" :title="item.label"
               :aria-current="currentNav(section, mobile || cardsOnly) === item.name ? 'page' : undefined"
               @click="item.name === 'plans' && (pickedEvent = '')">
@@ -501,22 +628,32 @@ onBeforeUnmount(() => {
           </template>
         </section>
         <FamilyHome v-else-if="section === 'today'" :date="date" :data="data" :empty="vault.status.value === 'empty'" :latest="events[0]" :priority="priorityCard" @present="present" @edit="resumeCard"
+          :busy="vault.busy.value" :interrupted="!!(pausedDraft || afterChild || stopped)" @choose="present(undefined, undefined, $event)"
           :pet="showPet" v-model:minimal="cardsOnly" @change="startCard('change')" @daily="startCard('daily')" @express="present()"
-          @quick="openQuick()" @assist="petShown = true" @record="selectEvent" @plans="pickedEvent = ''">
-          <section v-if="afterChild && !cardsOnly" class="ty-sheet">
+          @words="editWords" @routine="repeatRoutine" @quick="openQuick()" @assist="petShown = true" @record="selectEvent" @plans="pickedEvent = ''">
+          <section v-if="pausedDraft" class="ty-sheet">
+            <strong>还有一张卡没写完</strong>
+            <p class="ty-muted">原文和已填内容暂存 15 分钟。临时照片需重新选择。</p>
+            <div class="ty-actions"><button @click="resumeDraft">{{ 'sealed' in pausedDraft && !vault.isOpen.value ? '解锁后继续编辑' : '继续编辑草稿' }}</button>
+              <button class="ghost" @click="pausedDraft=undefined">放弃草稿</button></div>
+          </section>
+          <WorkReceipt v-if="afterChild?.work" :item="afterChild.work" @confirm="saveWork" @dismiss="afterChild=undefined"/>
+          <DepartureCard v-else-if="afterChild?.bag" :items="afterChild.bag" @dismiss="afterChild=undefined" @edit="editTrip"/>
+          <section v-else-if="afterChild && !cardsOnly" class="ty-sheet ty-return">
             <h2>{{ afterChild.shared ? '给家人看的选择' : '这次先到这里' }}</h2>
-            <p v-if="afterChild.shared">{{ afterChild.words }}</p>
+            <p v-if="afterChild.shared" class="ty-return-words">{{ afterChild.words }}</p>
             <p v-if="stopped" class="ty-muted">先收起这次提议，等孩子自己决定是否继续。</p>
             <p v-else-if="afterChild.shared" class="ty-muted">可以先复述孩子的选择，给孩子时间确认或纠正。</p>
             <div class="ty-actions"><button type="button" @click="openQuick(carriedCard ?? undefined, afterChild)">记一次成人回应</button>
               <button type="button" @click="startMethods('', carriedCard?.kind)">留一个下次还想用的办法</button>
               <button type="button" class="ghost" @click="afterChild = undefined; carriedCard = null">不用记录</button></div>
           </section>
-          <section v-if="recent && vault.isOpen.value && !priorityCard" class="ty-sheet ty-recent">
+          <section v-if="recent && vault.isOpen.value && !priorityCard && !stopped" class="ty-sheet ty-recent">
             <div class="ty-heading-row"><div><h2>今天还可以用</h2><p>{{ recent.title }}</p></div><button type="button" @click="present(recent)">再次出示</button></div>
             <button type="button" class="ghost" @click="workspace = editCard(recent); go('card')">修改这次安排</button>
           </section>
         </FamilyHome>
+        <FamilyStudio v-else-if="section==='studio'" :key="sessionReset" :data="data" :day="date" @open="openWork" @save="saveWork" @remove="removeWork"/>
         <FamilyCourses v-else-if="section === 'courses'" :favorite="data?.favoriteCourse" @card="openCourseCard" @plan="planFromCourse"
           @note="recordActivity" @pin="code => write(value => { value.favoriteCourse = code; }, () => { message = '已更新首页活动。'; })"/>
         <FamilyProfile v-else-if="section === 'profile'" :data="data" :busy="vault.busy.value" @save="saveEntry" @remove="deleteEntry" @profile="saveProfile"/>
@@ -536,7 +673,7 @@ onBeforeUnmount(() => {
             </li></ul>
           </section>
         </section>
-        <CardWorkspace v-else-if="section === 'card' && workspace" :key="workspace.id" :card="workspace" :stopped="stopped" :initial-method="chosenMethod" :data="data" :today="date" :busy="vault.busy.value" :minimal="cardsOnly"
+        <CardWorkspace v-else-if="section === 'card' && workspace" :key="workspace.id" :resume="resumed" @express="expressWhileEditing" :card="workspace" :stopped="stopped" :initial-method="chosenMethod" :data="data" :today="date" :busy="vault.busy.value || changingMode" :minimal="cardsOnly"
           @present="present" @save="saveCard" @print="card => { if (data?.cards.some(item => item.id === card.id) && !vault.isOpen.value) return; openPaper(card); }" @note="card => openQuick(card)" />
         <section v-else-if="section === 'card'" class="ty-sheet"><h1>情境沟通与变化支持</h1><p>做一张变化卡，或让孩子直接表达。需要再次使用的卡片，可以保存到生活记录。</p>
           <div class="ty-actions"><button type="button" class="primary" @click="startCard('change')">安排变了</button><button @click="present()">我想说</button><button type="button" @click="startCard('daily')">做件日常小事</button></div>
@@ -594,7 +731,7 @@ onBeforeUnmount(() => {
         </div>
         <FamilyPaper v-else-if="section === 'paper' && (printCard || printReport || printMethod)" :handoff-first="handoffFirst" :card="printCard" :report="printReport" :method="printMethod" />
         <section v-else-if="section === 'paper'" class="ty-sheet"><h1>纸卡与交接</h1><p>从卡片或回顾打开打印预览。</p><RouterLink to="/family/records">回生活记录</RouterLink></section>
-        <FamilyPrivacy v-else-if="section === 'privacy'" :vault="vault" @profile="saveProfile" @restored="restore" @cleared="message = '本机家庭资料已清空。'"
+        <FamilyPrivacy v-else-if="section === 'privacy'" :vault="vault" @profile="saveProfile" @restored="restore" @cleared="pausedDraft=undefined;message = '本机家庭资料已清空。'"
           @authorize="askAuthorization('unlock')" />
         <section v-else-if="section === 'legacy'" class="ty-sheet"><h1>旧版功能入口</h1><p>这个链接属于旧版演示。可以查看独立的合成演示，家庭资料留在家庭模式。</p>
           <div class="ty-actions"><RouterLink to="/demo" class="btn primary">查看这项演示</RouterLink><RouterLink to="/family" class="btn">回我的家庭</RouterLink></div>
@@ -609,6 +746,7 @@ onBeforeUnmount(() => {
             <RouterLink to="/demo"><Icon name="star" /> 合成演示与原有功能 <Icon name="arrow" /></RouterLink>
           </section>
           <FamilySettings v-model="settings" />
+          <VoiceSettings :key="vault.generation.value" :data="data" :locked="vault.status.value==='locked'" :busy="vault.busy.value" @unlock="askAuthorization('unlock')" @save="savePrompt" @remove="removeWork"/>
           <section class="ty-sheet"><h2>离线与版本</h2><p role="status">{{ offlineLabel }}</p>
             <p class="ty-muted">构建 {{ buildVersion }}。正式构建准备完成后，可离线使用卡片、表达、记录、家庭办法和打印预览。</p>
             <p class="ty-muted">家庭模式使用本机文字和支持离线的中文朗读。在线听写和模型只在合成演示中可选，浏览器听写可能使用在线服务。</p>
@@ -620,7 +758,8 @@ onBeforeUnmount(() => {
         </div>
       </main>
     </template>
-    <FamilyCompanion v-if="petShown" :section="section" :stopped="stopped" @close="petShown=false" @note="noteFromPet"
+    <FamilyCompanion v-if="petShown" :section="section" :stopped="stopped" :methods="data?.methods" :has-today-card="!!recent"
+      @close="petShown=false" @note="noteFromPet" @change="changeFromPet" @handoff="handoffFromPet"
       @find="text => { petShown=false; startMethods(text); }" @review="petShown=false; go('review')"/>
     <FamilyDialog v-if="removeChoice" :title="removeChoice.title" :busy="vault.busy.value" @close="removeChoice = undefined">
       <p>{{ removeChoice.detail }}</p><p v-if="error" class="ty-error" role="alert">{{ error }}</p>

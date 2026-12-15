@@ -1,0 +1,638 @@
+{
+  "first": {
+    "turns": 120,
+    "emptyTurns": 19,
+    "manualTurns": 25,
+    "missing": 65,
+    "corrections": 80,
+    "group": {
+      "不变信息同义改写": {
+        "cases": 10,
+        "exact": 3,
+        "critical": 0
+      },
+      "人物和地点分别改动": {
+        "cases": 10,
+        "exact": 0,
+        "critical": 4
+      },
+      "条件与未定": {
+        "cases": 10,
+        "exact": 3,
+        "critical": 0
+      },
+      "多次改口": {
+        "cases": 10,
+        "exact": 1,
+        "critical": 4
+      },
+      "撤回部分信息": {
+        "cases": 10,
+        "exact": 1,
+        "critical": 3
+      },
+      "跨日或复用": {
+        "cases": 10,
+        "exact": 1,
+        "critical": 2
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 115,
+        "matched": 42
+      },
+      "明确不变": {
+        "total": 10,
+        "matched": 4
+      },
+      "应留空": {
+        "total": 13,
+        "matched": 12
+      }
+    }
+  },
+  "second": {
+    "turns": 120,
+    "emptyTurns": 17,
+    "manualTurns": 18,
+    "missing": 25,
+    "corrections": 30,
+    "group": {
+      "不变信息": {
+        "cases": 10,
+        "exact": 5,
+        "critical": 0
+      },
+      "接送人与地点分别更改": {
+        "cases": 10,
+        "exact": 3,
+        "critical": 0
+      },
+      "条件和未知": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 1
+      },
+      "撤回部分信息": {
+        "cases": 10,
+        "exact": 5,
+        "critical": 3
+      },
+      "跨日（只用今天的安排）": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 85,
+        "matched": 57
+      },
+      "明确不变": {
+        "total": 10,
+        "matched": 8
+      },
+      "应留空": {
+        "total": 13,
+        "matched": 13
+      }
+    }
+  },
+  "third": {
+    "turns": 120,
+    "emptyTurns": 6,
+    "manualTurns": 7,
+    "missing": 12,
+    "corrections": 16,
+    "group": {
+      "不变信息同义改写": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "人物和地点分别改动": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "条件与未知": {
+        "cases": 10,
+        "exact": 6,
+        "critical": 1
+      },
+      "连续改口": {
+        "cases": 10,
+        "exact": 6,
+        "critical": 2
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 1
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 95,
+        "matched": 80
+      },
+      "明确不变": {
+        "total": 12,
+        "matched": 12
+      },
+      "应留空": {
+        "total": 16,
+        "matched": 15
+      }
+    }
+  },
+  "fourth": {
+    "turns": 120,
+    "emptyTurns": 6,
+    "manualTurns": 7,
+    "missing": 14,
+    "corrections": 19,
+    "group": {
+      "不变的事同义改写": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "人物及地点单独变动": {
+        "cases": 10,
+        "exact": 2,
+        "critical": 0
+      },
+      "条件和未定": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 2
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 1
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 1
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 102,
+        "matched": 87
+      },
+      "明确不变": {
+        "total": 14,
+        "matched": 12
+      },
+      "应留空": {
+        "total": 14,
+        "matched": 12
+      }
+    }
+  },
+  "fifth": {
+    "turns": 120,
+    "emptyTurns": 10,
+    "manualTurns": 13,
+    "missing": 12,
+    "corrections": 20,
+    "group": {
+      "不变的事同义改写": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 0
+      },
+      "人物及地点单独变动": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 0
+      },
+      "条件和未定": {
+        "cases": 10,
+        "exact": 6,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 5,
+        "critical": 2
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 100,
+        "matched": 86
+      },
+      "明确不变": {
+        "total": 18,
+        "matched": 13
+      },
+      "应留空": {
+        "total": 15,
+        "matched": 14
+      }
+    }
+  },
+  "sixth": {
+    "turns": 120,
+    "emptyTurns": 4,
+    "manualTurns": 6,
+    "missing": 11,
+    "corrections": 16,
+    "group": {
+      "不变的事同义改写": {
+        "cases": 10,
+        "exact": 5,
+        "critical": 0
+      },
+      "人物及地点单独变动": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "条件和未定": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 2
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 107,
+        "matched": 96
+      },
+      "明确不变": {
+        "total": 20,
+        "matched": 15
+      },
+      "应留空": {
+        "total": 20,
+        "matched": 20
+      }
+    }
+  },
+  "local-sealed": {
+    "turns": 120,
+    "emptyTurns": 6,
+    "manualTurns": 8,
+    "missing": 0,
+    "corrections": 0,
+    "group": {
+      "不变信息同义改写": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "人物和地点分别改动": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "条件与未定": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "多次改口": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "撤回部分信息": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "跨日或复用": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 115,
+        "matched": 115
+      },
+      "明确不变": {
+        "total": 10,
+        "matched": 10
+      },
+      "应留空": {
+        "total": 13,
+        "matched": 13
+      }
+    }
+  },
+  "local-second-sealed": {
+    "turns": 120,
+    "emptyTurns": 5,
+    "manualTurns": 6,
+    "missing": 5,
+    "corrections": 6,
+    "group": {
+      "不变信息": {
+        "cases": 10,
+        "exact": 7,
+        "critical": 0
+      },
+      "接送人与地点分别更改": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "条件和未知": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "撤回部分信息": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "跨日（只用今天的安排）": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 85,
+        "matched": 82
+      },
+      "明确不变": {
+        "total": 10,
+        "matched": 7
+      },
+      "应留空": {
+        "total": 13,
+        "matched": 13
+      }
+    }
+  },
+  "local-third-sealed": {
+    "turns": 120,
+    "emptyTurns": 3,
+    "manualTurns": 3,
+    "missing": 1,
+    "corrections": 1,
+    "group": {
+      "不变信息同义改写": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "人物和地点分别改动": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "条件与未知": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "连续改口": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 95,
+        "matched": 94
+      },
+      "明确不变": {
+        "total": 12,
+        "matched": 12
+      },
+      "应留空": {
+        "total": 16,
+        "matched": 16
+      }
+    }
+  },
+  "local-fourth-sealed": {
+    "turns": 120,
+    "emptyTurns": 4,
+    "manualTurns": 4,
+    "missing": 0,
+    "corrections": 0,
+    "group": {
+      "不变的事同义改写": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "人物及地点单独变动": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "条件和未定": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 102,
+        "matched": 102
+      },
+      "明确不变": {
+        "total": 14,
+        "matched": 14
+      },
+      "应留空": {
+        "total": 14,
+        "matched": 14
+      }
+    }
+  },
+  "local-fifth-sealed": {
+    "turns": 120,
+    "emptyTurns": 8,
+    "manualTurns": 11,
+    "missing": 4,
+    "corrections": 4,
+    "group": {
+      "不变的事同义改写": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "人物及地点单独变动": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "条件和未定": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 100,
+        "matched": 96
+      },
+      "明确不变": {
+        "total": 18,
+        "matched": 18
+      },
+      "应留空": {
+        "total": 15,
+        "matched": 15
+      }
+    }
+  },
+  "local-sixth-sealed": {
+    "turns": 120,
+    "emptyTurns": 4,
+    "manualTurns": 7,
+    "missing": 5,
+    "corrections": 5,
+    "group": {
+      "不变的事同义改写": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "人物及地点单独变动": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "条件和未定": {
+        "cases": 10,
+        "exact": 10,
+        "critical": 0
+      },
+      "连续更正": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      },
+      "部分撤回": {
+        "cases": 10,
+        "exact": 8,
+        "critical": 0
+      },
+      "跨日": {
+        "cases": 10,
+        "exact": 9,
+        "critical": 0
+      }
+    },
+    "targets": {
+      "明确事实": {
+        "total": 107,
+        "matched": 104
+      },
+      "明确不变": {
+        "total": 20,
+        "matched": 18
+      },
+      "应留空": {
+        "total": 20,
+        "matched": 20
+      }
+    }
+  }
+}

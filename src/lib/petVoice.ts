@@ -36,13 +36,13 @@ const recognitionHelp: Record<string, string> = {
   'language-not-supported': '这个浏览器暂时不能听写中文，可以打字和点点聊。',
 };
 const noSpeech = recognitionHelp['no-speech'];
-const noPlayback = '声音暂时播不出来，回复还在这里。';
+const noPlayback = '这次没能读出来。可以先看图和文字。';
 
 export function usePetVoice(
   onTranscript: (text: string) => void,
   getVolume: () => number,
   browser: VoiceWindow | undefined = typeof window === 'undefined' ? undefined : window as unknown as VoiceWindow,
-  options: { localOnly?: boolean } = {},
+  options: { localOnly?: boolean; preferences?: () => { name: string; rate: number } } = {},
 ) {
   const RecognitionConstructor = options.localOnly ? undefined : browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition;
   const synth = browser?.speechSynthesis;
@@ -54,6 +54,7 @@ export function usePetVoice(
   let utterance: SpeechSynthesisUtterance | undefined;
 
   function stopSpeech() {
+    notice.value = '';
     if (!utterance) return;
     utterance = undefined;
     speaking.value = false;
@@ -67,13 +68,15 @@ export function usePetVoice(
     notice.value = '';
     const next = new Utterance(text);
     next.lang = 'zh-CN';
-    next.rate = 0.9;
+    const preference = options.preferences?.();
+    next.rate = preference?.rate ?? 0.9;
     next.volume = getVolume();
     const voices = synth.getVoices().filter(voice => !options.localOnly || voice.localService);
-    next.voice = voices.find((voice) => /^zh[-_]cn$/i.test(voice.lang))
+    next.voice = voices.find(voice => preference?.name && voice.name === preference.name && /^zh(?:[-_]|$)/i.test(voice.lang))
+      ?? voices.find((voice) => /^zh[-_]cn$/i.test(voice.lang))
       ?? voices.find((voice) => /^zh(?:[-_]|$)/i.test(voice.lang)) ?? null;
     if (options.localOnly && !next.voice) {
-      notice.value = '这台设备没有可用的本地中文朗读音色，可以继续看图和文字。';
+      notice.value = '暂时没有本机中文声音。可以先看图和文字。';
       return;
     }
     function finish() {

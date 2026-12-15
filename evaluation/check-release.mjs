@@ -80,7 +80,27 @@ for (const [file,hash] of Object.entries({...frozen.sources,...frozen.artifacts,
 const blindGoalMet=Object.values(currentBlind).every(x=>x.critical===0 && x.precision>=.95 &&
   x.recall>=.8 && !x.invented && !x.invalidEvidence && x.size>=60);
 assert.ok(blindGoalMet,'Current quick note blind criteria were not met');
-const summary={version,unit:unit.numPassedTests,engines,cold:cold.runs.length,pdf:pdf.pdfCount,
+// Passing the historical T01–T48 suite alone cannot authorize a new release.
+const study='docs/field-study-20261213/';
+const latest=json(study+'thirtyfourth/results.json').summary;
+const sceneRegression=[
+  'sealed',
+  'second-sealed','third-sealed','fourth-sealed','fifth-sealed','sixth-sealed','seventh-sealed',
+  'ninth-sealed','tenth-sealed','eleventh-sealed','twelfth-sealed',
+  'fourteenth-sealed','fifteenth-sealed','sixteenth-sealed','seventeenth-sealed','eighteenth-sealed',
+  'nineteenth-sealed','twentieth-sealed','twentyfirst-sealed','twentysecond-sealed','twentythird-sealed',
+  'twentyeighth-sealed','twentyninth-sealed','thirtieth-sealed','thirtyfirst-sealed','thirtysecond-sealed','thirtythird-sealed','thirtyfourth-sealed'
+].map(set=>json(study+'local-'+set+'/results.json').summary);
+assert.ok(sceneRegression.every(x=>x.passed && !x.critical && x.size===60));
+assert.ok(log.includes('npm run test:scene'));
+const sceneStudy={latest,sceneRegression,independentGoalMet:latest.passed &&
+  digest(study+'thirtyfourth/extractor.mjs')===digest(study+'local-thirtyfourth-sealed/extractor.mjs')};
+const summary={version,sceneStudy,unit:unit.numPassedTests,engines,cold:cold.runs.length,pdf:pdf.pdfCount,
   evidenceFiles:paths.length,first,previousBlindGoalMet,regression,currentBlind,blindGoalMet};
 console.log(summary);
 writeFileSync('docs/upgrade/release-audit.json',JSON.stringify({...summary,evidence},null,2)+'\n');
+
+if(!sceneStudy.independentGoalMet) {
+  console.warn('变化卡尚未通过修复后的独立新题验证，暂停发布。');
+  if(process.argv.includes('--publish'))process.exitCode=1;
+}

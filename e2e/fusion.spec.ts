@@ -68,7 +68,7 @@ test('T30 T33 T37 T42 T43 档案、原问卷、家长放松、科普与笔记分
   await context.setOffline(true);
   const nav=page.getByRole('navigation',{name:'家庭主导航'});
   await page.getByRole('button',{name:'找点点帮忙'}).click();
-  await page.getByLabel('想记下或查找什么').fill('出门前的小准备');
+  await page.getByLabel('想记下、通知孩子或查找什么？').fill('出门前的小准备');
   await expect(page.getByRole('dialog').getByRole('link',{name:'出门前的小准备'})).toBeVisible();
   await page.getByRole('button',{name:'打开记一句'}).click();
   await expect(page.getByLabel('一句话原文')).toHaveValue('出门前的小准备');

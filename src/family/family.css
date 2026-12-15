@@ -1,4 +1,22 @@
+/* Keep the paper palette, high contrast mode and printed sheets independent. */
+html[data-palette="cream"]:not([data-contrast="high"]) .ty-app:not(.ty-printing) {
+  --bg: #fcf9f1;
+  --bg-sunk: #f2efe5;
+  --card: #fffefa;
+  --fg: #263f36;
+  --fg-soft: #53655b;
+  --primary: #2e654f;
+  --primary-strong: #1d4936;
+  --primary-tint: #e5f0e6;
+  --primary-fill: #dcebdc;
+  --primary-hover: #c9e1d2;
+  --primary-line: #73977e;
+  --border: #e4e1d5;
+  --border-strong: #b9c6b8;
+}
 .ty-app {
+  --r-sm: 11px;
+  --r-md: 17px;
   min-height: 100%;
   background: var(--bg);
   color: var(--fg);
@@ -32,8 +50,16 @@
   background: var(--card); border-inline-end: 1px solid var(--border);
 }
 .ty-brand { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; white-space: nowrap; color: var(--fg); font-size: 1.12rem; }
-.ty-top .ty-brand { padding-inline: var(--sp-2); }
+.ty-top .ty-brand { padding-inline: var(--sp-2); font-size:1.22rem; letter-spacing:.035em; }
+.ty-brand:hover { text-decoration:none; }
 .ty-brand img { border-radius: var(--r-sm); flex: none; }
+.ty-app .scenery {
+  aspect-ratio:3/2;
+  background:url('/town/islands.webp') 0 0 / 200% 200% no-repeat;
+}
+.ty-app .play .scenery { background-position:100% 100% }
+.ty-app .rest .scenery { background-position:0 100% }
+.ty-app .change .scenery { background-position:100% 0 }
 .ty-nav { display: grid; gap: 2px; }
 .ty-nav a {
   display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 8px var(--sp-3);
@@ -53,11 +79,14 @@
 .ty-flow { display: grid; gap: var(--sp-4); min-width: 0; }
 .ty-small-gap { gap: .65rem; }
 
-.ty-nav-title { padding: 12px 12px 4px; color:var(--fg-soft); font-size:var(--fs-xs); font-weight:650; }
+.ty-nav-title { padding: 14px 12px 5px; color:var(--fg-soft); font-size:var(--fs-xs); font-weight:550; }
 .ty-nav a { font-size:var(--fs-sm); }
 .ty-nav a[aria-current]::after { content:''; margin-inline-start:auto; width:5px; height:5px; border-radius:50%; background:var(--primary-line) }
 .ty-top { gap:6px; }
 .ty-utility .ty-status { margin-inline-end:auto; }
+.ty-utility .ty-pet { border-color:var(--border); padding-inline:10px 14px; background:var(--bg); font-weight:600 }
+.ty-return .ty-return-words { font-size:1.4rem; line-height:1.45; color:var(--primary-strong); font-weight:650 }
+.ty-return { background:var(--ok-tint); border-color:var(--ok-line) }
 .ty-home > .ty-sheet { margin-bottom:var(--sp-4); }
 .ty-utility .ty-account { max-width:32ch; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-size:var(--fs-sm) }
 .ty-gallery { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr)); }
@@ -133,6 +162,13 @@
 .ty-child-steps li { margin-block: .45rem; }
 .ty-child-steps img { width: 50px; height: 38px; margin-inline-end: .6rem; object-fit: cover; vertical-align: middle; border-radius: 5px; }
 .ty-app .ty-child button { min-height: 48px; }
+html:has(.ty-explore) { scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom)) }
+@media (max-width:760px) {
+  html:has(.ty-explore) { scroll-padding-bottom:calc(138px + env(safe-area-inset-bottom)) }
+}
+@media (orientation:landscape) and (max-height:450px) {
+  html:has(.ty-sailing) { scroll-padding-bottom:calc(59px + env(safe-area-inset-bottom)) }
+}
 .ty-paper-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .ty-paper { max-width: 100%; padding: 1rem; border: 1px dashed #809087; background: #fffefa; border-radius: 4px; color: #182d23; }
 .ty-paper header { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: space-between; font-size: .9rem; border-bottom: 1px solid var(--border); padding-bottom: .45rem; margin-bottom: .65rem; }

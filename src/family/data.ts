@@ -1,4 +1,7 @@
 import { emptyFamily, familySchema, type Card, type FamilyData, type LifeEvent } from './model';
+import { z } from 'zod';
+import { archive, workSchema } from './play/works';
+
 
 const collections = ['cards', 'events', 'methods', 'plans', 'observations', 'reports', 'journal'] as const;
 
@@ -16,13 +19,19 @@ export function sameData(left: unknown, right: unknown) {
 }
 
 export function parseFamily(raw: unknown): FamilyData {
-  const valid = familySchema.safeParse(raw);
+  const familyWithWorks=familySchema.extend({keepsakes:z.array(workSchema).max(100).optional()});
+  const valid = familyWithWorks.safeParse(raw);
   if (!valid.success) throw new Error('家庭资料结构不完整或版本暂不支持。原有资料未改动。');
   const data = valid.data;
   const eventIds = new Set(data.events.map(entry => entry.id));
   const cardIds = new Set(data.cards.map(entry => entry.id));
   const planIds = new Set(data.plans.map(entry => entry.id));
   const removed = new Set(data.deleted);
+  const works=archive(data);
+  if(new Set(works.map(w=>w.id)).size!==works.length || works.some(w=>removed.has(w.id)))
+    throw Error('家庭作品的编号有冲突。');
+  if(works.length && new TextEncoder().encode(JSON.stringify(data)).length>16_000_000)
+    throw Error('作品与资料接近备份上限。请先导出加密备份，整理照片和录音后再试。');
   const dangling = data.events.some(entry => entry.cardId !== null && !cardIds.has(entry.cardId))
     || data.methods.some(entry => entry.familyId !== data.familyId || entry.childId !== data.childId
       || (entry.sourceEventId !== null && !eventIds.has(entry.sourceEventId)))
@@ -80,10 +89,10 @@ export interface ImportPreview {
 }
 
 export function mergeFamily(local: FamilyData | null, backup: FamilyData): ImportPreview {
-  const empty = !local || (collections.every(key => local[key].length === 0)
+  const empty = !local || (!archive(local).length && collections.every(key => local[key].length === 0)
     && !local.favoriteCourse && local.deleted.length === 0 && Object.values(local.profile).every(value => !value));
   if (!local || empty) return {
-    data: cloneData(backup), added: collections.reduce((count, key) => count + backup[key].length, 0),
+    data: cloneData(backup), added: collections.reduce((count, key) => count + backup[key].length, archive(backup).length),
     duplicates: 0, conflicts: 0, ownFamily: true,
   };
   const ownFamily = local.familyId === backup.familyId && local.childId === backup.childId;
@@ -106,6 +115,8 @@ export function mergeFamily(local: FamilyData | null, backup: FamilyData): Impor
     return [...byId.values()].filter(entry => !tombstones.has(entry.id));
   }
   if (ownFamily) {
+    if(archive(local).length||archive(backup).length)
+      Object.assign(target,{keepsakes:merge(archive(local),archive(backup))});
     target.journal = merge(local.journal, backup.journal);
     target.favoriteCourse ||= backup.favoriteCourse;
     target.cards = merge(local.cards, backup.cards);

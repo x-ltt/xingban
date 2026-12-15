@@ -1,5 +1,5 @@
 """Re-render Chromium A4 evidence and validate content, including long card reading order."""
-import json, re, subprocess
+import json, re, shutil, subprocess
 from pathlib import Path
 import pymupdf as pdf
 from PIL import Image,ImageOps,ImageDraw
@@ -9,19 +9,28 @@ out=root/"print-rendered"
 out.mkdir(exist_ok=True)
 files=sorted((root/"e2e/chromium").glob("*.pdf"))+[root/"launch/T31-multipage-child.pdf",root/"launch/T43-legacy-support.pdf"]
 assert len(files)==8
+has_poppler=bool(shutil.which("pdfinfo") and shutil.which("pdftoppm"))
 meta=[]
 texts={}
 indexes=[]
 pages=[]
 for f in files:
-    info=subprocess.run(["pdfinfo",str(f)],check=True,capture_output=True).stdout.decode(errors="replace")
-    assert "A4" in info, f
+    if has_poppler:
+        info=subprocess.run(["pdfinfo",str(f)],check=True,capture_output=True).stdout.decode(errors="replace")
+        assert "A4" in info, f
+        size_str=re.search(r'Page size:\s+([^\r\n]+)',info)[1]
     with pdf.open(f) as doc:
-        meta.append(dict(Name=f.stem,Source=f.relative_to(root).as_posix(),Pages=len(doc),Size=re.search(r'Page size:\s+([^\r\n]+)',info)[1]))
+        if not has_poppler:
+            assert len(doc)>0 and abs(doc[0].rect.width-595)<2 and abs(doc[0].rect.height-842)<2, f
+            size_str=f"{doc[0].rect.width:.2f} x {doc[0].rect.height:.2f} pts (A4)"
+        meta.append(dict(Name=f.stem,Source=f.relative_to(root).as_posix(),Pages=len(doc),Size=size_str))
         texts[f.stem]=''
-        subprocess.run(["pdftoppm","-r","96","-png",str(f),str(out/f.stem)],check=True)
+        if has_poppler:
+            subprocess.run(["pdftoppm","-r","96","-png",str(f),str(out/f.stem)],check=True)
         for i,p in enumerate(doc,1):
             assert abs(p.rect.width-595)<2 and abs(p.rect.height-842)<2
+            if not has_poppler:
+                p.get_pixmap(dpi=96).save(str(out/f"{f.stem}-{i}.png"))
             text=re.sub(r'\s+','',p.get_text())
             assert text and 'PRIVATE_' not in text and 'SYNTHETIC_HISTORY' not in text
             if f.stem=='T31-multipage-child':

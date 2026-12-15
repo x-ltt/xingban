@@ -25,21 +25,29 @@ try {
 
   const mainAction = page.getByRole('button', { name: '安排变了', exact: true });
   await page.getByRole('heading', { level: 1 }).focus();
+  const firstChoice=page.getByRole('button',{name:'给孩子选',exact:true});
   const homeOrder = [
+    firstChoice,
+    page.getByRole('button',{name:'改问题和选项',exact:true}),
+    mainAction,
+    page.getByRole('button',{name:'我想说',exact:true}),
+    page.getByRole('button',{name:'做件日常小事',exact:true}),
+    page.getByRole('button', { name: '记一句', exact: true }),
+    page.getByRole('checkbox', { name: '今天只用卡片' }),
+    page.getByRole('button',{ name:'编辑常用表达' }),
     page.getByRole('link', { name: '开始今天的活动' }),
     page.getByRole('link', { name: '换个活动' }),
-    page.getByRole('button', { name: '记一句', exact: true }),
     page.getByRole('link', { name: '回看记录' }),
-    page.getByRole('checkbox', { name: '今天只用卡片' }),
-    mainAction,
   ];
   for (const target of homeOrder) {
     await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
     await expect(target).toHaveCSS('outline-style', 'solid');
   }
-  await expect(mainAction).toBeFocused();
-  await expect(mainAction).toHaveCSS('outline-style', 'solid');
+  await page.getByRole('heading', { level: 1 }).focus();
+  await page.keyboard.press('Tab');
+  await expect(firstChoice).toBeFocused();
+  await expect(firstChoice).toHaveCSS('outline-style', 'solid');
 
   await page.setViewportSize({ width: 390, height: 844 });
   const emptyPages = [

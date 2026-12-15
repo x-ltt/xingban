@@ -2,9 +2,10 @@
 import { computed, ref, watch, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
 import { CHILD_COURSE_CARDS, CHILD_COURSE_LINES, PLAN_ACTIVITY_ART, type FullCard } from '../data/courses';
-import { usePetVoice } from '../lib/petVoice';
+import {useFamilyVoice} from './familyVoice';
 import { islandLink } from './activity';
 import Icon from '../ui/Icon.vue';
+import VoyageChart from './VoyageChart.vue';
 
 defineProps<{ favorite?: string }>();
 defineEmits<{ card:[FullCard]; plan:[FullCard]; note:[FullCard]; pin:[string] }>();
@@ -17,15 +18,23 @@ const active = computed(() => course.value?.steps[step.value]);
 const visible = computed(() => CHILD_COURSE_CARDS.filter(c =>
   (!category.value || c.lineId === category.value) &&
   [c.title, c.goal, ...Object.values(c.tags)].join(' ').includes(search.value.trim())));
-const voice = usePetVoice(() => {}, () => .5, undefined, { localOnly: true });
+const voice=useFamilyVoice('guide');
 watch(course, () => { step.value = 0; voice.stopSpeech(); });
 watch(step, () => voice.stopSpeech());
 onBeforeUnmount(() => voice.stopSpeech());
 </script>
 
 <template>
-  <div v-if="!course" class="ty-flow">
-    <header class="ty-pagehead"><h1>课程与活动</h1><p>先选一件孩子愿意尝试的小事。准备好后，可以把步骤做成图卡。</p></header>
+  <div v-if="route.query.view === 'connections'" class="ty-flow">
+    <header class="ty-pagehead"><h1>生活关联图</h1>
+      <RouterLink class="ty-link" to="/family/courses" aria-current-value="false"><Icon name="back"/>全部活动</RouterLink>
+    </header>
+    <VoyageChart adult/>
+  </div>
+  <div v-else-if="!course" class="ty-flow">
+    <header class="ty-pagehead"><h1>课程与活动</h1><p>先选一件孩子愿意尝试的小事。准备好后，可以把步骤做成图卡。</p>
+      <RouterLink class="ty-link" to="/family/courses?view=connections" aria-current-value="false"><Icon name="collab"/>生活关联图 · 从孩子想说的话找活动 <Icon name="arrow"/></RouterLink>
+    </header>
     <div class="ty-form-grid">
       <label>找活动<input type="search" v-model="search" placeholder="输入活动、需要或场景"></label>
       <label>课程方向<select v-model="category"><option value="">全部方向</option><option v-for="line in CHILD_COURSE_LINES" :key="line.id" :value="line.id">{{ line.name }}</option></select></label>
@@ -57,7 +66,7 @@ onBeforeUnmount(() => voice.stopSpeech());
         <p>{{ active.child }}</p><p><strong>大人可以这样做　</strong>{{ active.adult }}</p>
       </div>
       <div class="ty-actions">
-        <button @click="voice.speaking.value ? voice.stopSpeech() : voice.play(active.child)"><Icon name="sound"/>{{ voice.speaking.value ? '停止朗读' : '听这一步' }}</button>
+        <button :disabled="voice.unavailable.value" @click="voice.speaking.value ? voice.stopSpeech() : voice.play(active.child)"><Icon name="sound"/>{{ voice.speaking.value ? '停止朗读' : '听这一步' }}</button>
         <button v-if="step+1 < course.steps.length" @click="step++">下一步 <Icon name="arrow"/></button>
         <button @click="$emit('note',course)">记一次生活观察</button>
       </div>

@@ -1,0 +1,23 @@
+.sea.lagoon{height:100%;min-height:0}
+.lagoon button.scenery.ocean{background-image:url(/town/world-map.webp)}
+.lagoon .shore{width:26%;height:28%;transform:translate(-50%,-91%)}
+.lagoon .shore strong{border-radius:40px;font-size:clamp(14px,1.77cqw,24px);padding:.36em 1.14em .5em;border-width:2px}
+.lagoon .vessel{width:clamp(52px,min(14cqw,32cqh),205px)}
+.sea.lagoon button.visitor{width:clamp(44px,min(7.4cqw,16cqh),120px);min-height:44px}
+.sea.lagoon .guide,.sea.lagoon button.cancel-course{top:max(var(--edge-top),var(--pad));bottom:auto;left:46%;max-width:36%;white-space:normal;text-align:center;font-size:clamp(13px,1.52cqw,20px);line-height:1.3;padding:.44em .76em;background:#174e4d;color:#fffbed}
+.lagoon .trail{stroke-width:2px}
+.lagoon .trail.chosen{stroke-width:4px;stroke:#ffdc66}
+@media(max-width:750px){
+  .sea.lagoon .guide,.sea.lagoon button.cancel-course{left:44%;top:8px;max-width:37%;padding:.4em .6em}
+  .lagoon .shore strong{letter-spacing:0;padding-inline:.66em}
+  .lagoon .shore strong::before,.lagoon .shore strong::after {display:none}
+  .lagoon .marked strong::before {display:block}
+}
+@media(max-width:559px),(orientation:portrait){
+  .sea.lagoon{overflow:visible}
+  .sea.lagoon .guide,.sea.lagoon button.cancel-course{top:calc(100% + 7px);left:50%;max-width:94%;min-height:44px;white-space:nowrap;display:flex;align-items:center;font-size:14px}
+  .sea.lagoon .guide{background:var(--linen);color:var(--fir);border:none}
+  .lagoon .shore strong{font-size:clamp(13px,3.5cqw,20px);padding:.29em .56em .4em}
+  .lagoon .shore {width:27%;height:29%}
+  .lagoon .marked strong::before{width:16px;height:16px;top:-14px;left:calc(50% - 8px)}
+}

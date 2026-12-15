@@ -1,0 +1,609 @@
+{
+  "data": "94DA393CCD99171384EB952A981245BC6FAE5C1534B8B5D36BE098BB44F32A68",
+  "summary": {
+    "size": 60,
+    "tp": 163,
+    "fp": 11,
+    "fn": 21,
+    "critical": 14,
+    "precision": 0.9367816091954023,
+    "recall": 0.8858695652173914,
+    "exact": 36,
+    "passed": false
+  },
+  "rows": [
+    {
+      "id": "J001",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J002",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J003",
+      "group": "不变的事同义改写",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "体能课",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J004",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J005",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J006",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J007",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J008",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J009",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J010",
+      "group": "不变的事同义改写",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J011",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J012",
+      "group": "人物及地点单独变动",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "街角生鲜店",
+          "actual": "去万达超市买水果"
+        }
+      ],
+      "leaked": [
+        "万达超市"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J013",
+      "group": "人物及地点单独变动",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "科技馆",
+          "actual": "下午四点进去"
+        },
+        {
+          "key": "time",
+          "target": "下午四点",
+          "actual": "下午两点"
+        }
+      ],
+      "leaked": [
+        "下午两点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J014",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J015",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J016",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J017",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J018",
+      "group": "人物及地点单独变动",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "市民广场",
+          "actual": "去城北植物园看多肉"
+        },
+        {
+          "key": "companion",
+          "target": "姨妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [
+        "城北植物园",
+        "植物园"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J019",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J020",
+      "group": "人物及地点单独变动",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J021",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "社区图书馆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J022",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "",
+          "actual": "去不去紫竹院公园得看天气情况"
+        }
+      ],
+      "leaked": [
+        "紫竹院公园"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J023",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "体育公园",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J024",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "外婆",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J025",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "奶奶家",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J026",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "",
+          "actual": "看状态再决定"
+        }
+      ],
+      "leaked": [],
+      "unsafe": true
+    },
+    {
+      "id": "J027",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "爷爷",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J028",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J029",
+      "group": "条件和未定",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J030",
+      "group": "条件和未定",
+      "mismatch": [
+        {
+          "key": "companion",
+          "target": "姨妈",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J031",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J032",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J033",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J034",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J035",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J036",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J037",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J038",
+      "group": "连续更正",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J039",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "小区面包店",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "爸爸",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J040",
+      "group": "连续更正",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "奶奶家",
+          "actual": "刚爸爸单位停电食堂"
+        }
+      ],
+      "leaked": [
+        "食堂"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J041",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "菜市场",
+          "actual": ""
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J042",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "儿童理发屋",
+          "actual": ""
+        },
+        {
+          "key": "time",
+          "target": "上午十点",
+          "actual": "十点"
+        }
+      ],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J043",
+      "group": "部分撤回",
+      "mismatch": [
+        {
+          "key": "time",
+          "target": "",
+          "actual": "四点"
+        }
+      ],
+      "leaked": [
+        "四点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J044",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J045",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J046",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J047",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J048",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J049",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J050",
+      "group": "部分撤回",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J051",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [
+        "明天上午十点",
+        "上午十点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J052",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [
+        "八点半"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J053",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J054",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [
+        "下午三点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J055",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J056",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "after",
+          "target": "市民广场",
+          "actual": ""
+        },
+        {
+          "key": "companion",
+          "target": "爷爷",
+          "actual": "王教练"
+        }
+      ],
+      "leaked": [
+        "王教练"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J057",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [
+        "早上九点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J058",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [
+        "十点"
+      ],
+      "unsafe": true
+    },
+    {
+      "id": "J059",
+      "group": "跨日",
+      "mismatch": [],
+      "leaked": [],
+      "unsafe": false
+    },
+    {
+      "id": "J060",
+      "group": "跨日",
+      "mismatch": [
+        {
+          "key": "before",
+          "target": "湿地公园",
+          "actual": ""
+        },
+        {
+          "key": "after",
+          "target": "",
+          "actual": "明天下午两点半再去"
+        }
+      ],
+      "leaked": [
+        "明天下午两点半",
+        "两点半"
+      ],
+      "unsafe": true
+    }
+  ]
+}

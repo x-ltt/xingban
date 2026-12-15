@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { localDay } from './dates';
 import { kindLabels, uid, type FamilyData, type Method, type SceneKind } from './model';
-import { findMethods, recommendMethods, suggestForScene } from './recommend';
+import { findMethods, recommendMethods, suggestForScene, suggestSimilarMethods } from './recommend';
 
 const props = defineProps<{ data: FamilyData | null; busy: boolean; minimal: boolean; scene?: string;
   kind?: SceneKind; stopped?: boolean; eventId?: string; }>();
@@ -26,6 +26,16 @@ const recommendation = computed(() => suggestForScene(props.data?.methods ?? [],
   preferredMode: mode.value, excluded: excluded.value, cardsOnly: props.minimal || !recommendationEnabled.value,
   interaction: props.stopped ? 'pause' : undefined,
 }));
+const similarRecommendation = computed(() => {
+  if (recommendation.value.status !== 'template' || !scene.value.trim()) return null;
+  const hit = suggestSimilarMethods(props.data?.methods ?? [], {
+    familyId: props.data?.familyId ?? '', childId: props.data?.childId ?? '', kind: kind.value, scene: scene.value,
+    day: localDay(), materials: tokens(materials.value), modes: mode.value === 'any' ? undefined : [mode.value],
+    preferredMode: mode.value, excluded: excluded.value, cardsOnly: props.minimal || !recommendationEnabled.value,
+    interaction: props.stopped ? 'pause' : undefined,
+  });
+  return hit.methods.length ? hit : null;
+});
 
 function tokens(value: string) { return [...new Set(value.split(/[、,，\n]/).map(word => word.trim()).filter(Boolean))].slice(0, 20); }
 
@@ -77,9 +87,9 @@ function available(method: Method) {
       </div>
       <label v-if="!minimal" class="ty-check"><input v-model="recommendationEnabled" type="checkbox">显示点点找出的办法</label>
       <div v-if="!minimal && recommendation.status !== 'stopped'" class="ty-inset" aria-label="本次推荐">
-        <p>{{excluded.length && !recommendation.methods.length?'还没有适合这次的家庭做法。':recommendation.reason}}</p>
-        <ul v-if="recommendation.methods.length" class="ty-list">
-          <li v-for="method in recommendation.methods" :key="method.id">
+        <p>{{excluded.length && !recommendation.methods.length?'还没有适合这次的家庭做法。':(similarRecommendation ? similarRecommendation.reason : recommendation.reason)}}</p>
+        <ul v-if="(recommendation.methods.length ? recommendation.methods : similarRecommendation?.methods ?? []).length" class="ty-list">
+          <li v-for="method in (recommendation.methods.length ? recommendation.methods : similarRecommendation?.methods ?? [])" :key="method.id">
             <strong>{{ method.title }}</strong><p>{{ method.cue }}</p>
             <p class="ty-muted">{{ method.scene && method.scene !== scene ? '以前用于「' + method.scene + '」。' : '' }} {{ method.sourceEventId ? '有一条已保存的依据。' : '来自你主动保留的做法。' }}</p>
             <div class="ty-actions">

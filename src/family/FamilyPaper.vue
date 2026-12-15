@@ -26,7 +26,7 @@ function print() { window.print(); }
   <div class="ty-flow ty-print-area">
     <header class="ty-pagehead no-print">
       <h1>{{ report ? '家庭摘要打印' : method ? '打印家里的办法' : '纸卡与交接' }}</h1>
-      <p class="ty-muted">纸张和已转发的副本无法远程收回。交给别人之前，请先核对文字、图示和身份信息。</p>
+      <p class="ty-muted">安排有变时请替换旧纸卡。纸张和已转发的副本无法远程收回。交给别人之前，请先核对文字、图示和身份信息。</p>
     </header>
     <section v-if="card" class="ty-sheet no-print">
       <label>选择用途
@@ -49,7 +49,7 @@ function print() { window.print(); }
     <div v-else-if="report || method" class="ty-actions no-print"><button type="button" class="primary" @click="print">打印或存成 PDF</button></div>
     <div v-if="child && adult && layout !== 'handoff'" class="ty-paper-grid" aria-label="纸卡预览">
       <article v-if="layout !== 'adult'" class="ty-paper">
-        <header>童屿同行 · 给孩子看 <time>{{ child.day }}</time></header>
+        <header>童屿同行 · 给孩子看 <time>{{ child.day }} · v{{ card?.version }}</time></header>
         <h2>{{ child.title }}</h2>
         <img v-if="child.image !== 'none' && child.showPictures" class="ty-paper-image" :src="images[child.image].url" :alt="images[child.image].label">
         <p v-for="line in child.lines" :key="line">{{ line }}</p>
@@ -59,7 +59,7 @@ function print() { window.print(); }
         <div class="ty-paper-write">下一步 <span></span></div>
       </article>
       <article v-if="layout !== 'child'" class="ty-paper">
-        <header>童屿同行 · 给大人看 <time>{{ adult.day }}</time></header>
+        <header>童屿同行 · 给大人看 <time>{{ adult.day }} · v{{ card?.version }}</time></header>
         <h2>怎样回应</h2>
         <p>{{ adult.response }}</p>
         <p v-for="line in adult.lines" :key="line">{{ line }}</p>
@@ -69,7 +69,7 @@ function print() { window.print(); }
       </article>
     </div>
     <article v-if="layout === 'handoff' && handoff" class="ty-paper" aria-label="接收者视角">
-      <header>童屿同行 · 交接卡 <time>{{ handoff.day }}</time></header>
+      <header>童屿同行 · 交接卡 <time>{{ handoff.day }} · v{{ card?.version }}</time></header>
       <p v-if="!shareAllowed" class="ty-muted">还没有选择要交接的内容。</p>
       <img v-if="handoff.image !== 'none'" class="ty-paper-image" :src="images[handoff.image].url" :alt="images[handoff.image].label">
       <p v-for="line in handoff.message" :key="line">{{ line }}</p>

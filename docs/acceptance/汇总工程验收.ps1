@@ -1,6 +1,6 @@
-param([string]$EvidenceDirectory = (Join-Path $PSScriptRoot 'evidence'))
+﻿param([string]$EvidenceDirectory = (Join-Path $PSScriptRoot 'evidence'))
 $ErrorActionPreference = 'Stop'
-$matrix = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'evidence-map.json') | ConvertFrom-Json -AsHashtable
+$matrix = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'evidence-map.json') | ConvertFrom-Json
 $release = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '../../dist/version.json') | ConvertFrom-Json
 $manual = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $EvidenceDirectory 'manual-review.json') | ConvertFrom-Json
 if ($manual.build -ne $release.version) { throw '目检记录的构建号与当前正式包不一致。' }
@@ -30,7 +30,7 @@ foreach ($row in $rows) {
         $row.证据相对路径 = '答辩演示与人工验收.md'
         continue
     }
-    $proof = $matrix[$id]
+    $proof = $matrix.$id
     $matchingSpecs = @($specs | Where-Object { $_.title -match "\b$id\b" })
     $missing = @($proof.evidence | Where-Object { -not (Test-Path -LiteralPath (Join-Path $EvidenceDirectory $_) -PathType Leaf) })
     $row.实际结果 = $proof.note
@@ -58,10 +58,10 @@ foreach ($row in $rows) {
     }
 }
 $out = Join-Path $PSScriptRoot '童屿同行-首版验收记录.csv'
-$rows | Export-Csv -Encoding utf8BOM -LiteralPath $out
+$rows | Export-Csv -NoTypeInformation -Encoding UTF8 -LiteralPath $out
 $summary = [ordered]@{ build = $release.version; engineering = [ordered]@{}; unit = $unit.numPassedTests; e2e = $browser.stats.expected }
 foreach ($status in @('通过','失败','阻塞','未测')) {
     $summary.engineering[$status] = @($rows | Where-Object { $_.编号 -like 'T*' -and $_.状态 -eq $status }).Count
 }
-$summary | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8NoBOM -LiteralPath (Join-Path $PSScriptRoot 'acceptance-summary.json')
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot 'acceptance-summary.json'), ($summary | ConvertTo-Json -Depth 4) + "`n", (New-Object System.Text.UTF8Encoding($false)))
 $summary | ConvertTo-Json -Depth 4
