@@ -28,24 +28,30 @@ export function useRemoval() {
 
   function deleteEntry(entry: JournalItem) {
     removeChoice.value = {
-      title: '删除这条私密资料？', detail: entry.title + ' · ' + entry.day,
-      change: value => {
-        value.journal = value.journal.filter(item => item.id !== entry.id);
+      title: '删除这条私密资料？',
+      detail: entry.title + ' · ' + entry.day,
+      change: (value) => {
+        value.journal = value.journal.filter((item) => item.id !== entry.id);
         value.deleted.push(entry.id);
       },
     };
   }
   function deleteEvent(event: LifeEvent) {
     removeChoice.value = {
-      title: '删除这条生活记录？', detail: '关联的正式观察和含这条记录的报告快照也会删除。依赖该记录的做法会解除来源并停止参与建议。',
-      change: value => removeEvent(value, event.id),
+      title: '删除这条生活记录？',
+      detail: '关联的正式观察和含这条记录的报告快照也会删除。依赖该记录的做法会解除来源并停止参与建议。',
+      change: (value) => removeEvent(value, event.id),
     };
   }
 
   function deleteMethod(method: Method) {
     removeChoice.value = {
-      title: '删除这条做法？', detail: '这条做法会从查找和推荐移除，独立保存的生活记录仍可查看。',
-      change: value => { value.methods = value.methods.filter(item => item.id !== method.id); value.deleted.push(method.id); },
+      title: '删除这条做法？',
+      detail: '这条做法会从查找和推荐移除，独立保存的生活记录仍可查看。',
+      change: (value) => {
+        value.methods = value.methods.filter((item) => item.id !== method.id);
+        value.deleted.push(method.id);
+      },
     };
   }
 
@@ -53,16 +59,24 @@ export function useRemoval() {
     removeChoice.value = {
       title: '删除这组卡片及其历史？',
       detail: '这张卡及各版本、关联的生活记录、正式观察和报告快照都将删除。已交付的纸张需自行回收。',
-      change: value => {
-        const ids = new Set(value.cards.filter(item => item.seriesId === card.seriesId).map(item => item.id));
-        for (const event of value.events.filter(item => item.cardId !== null && ids.has(item.cardId))) removeEvent(value, event.id);
-        const reports = value.reports.filter(item => item.cardIds.some(id => ids.has(id)));
-        value.reports = value.reports.filter(item => !reports.includes(item));
-        value.cards = value.cards.filter(item => !ids.has(item.id));
-        value.deleted.push(...ids, ...reports.map(item => item.id));
+      change: (value) => {
+        removeCardSeries(value, card.seriesId);
       },
     };
   }
 
   return { removeChoice, removeWork, deleteEntry, deleteEvent, deleteMethod, deleteCard };
+}
+
+function removeCardSeries(family: FamilyData, seriesId: Card['seriesId']) {
+  const ids = new Set(family.cards.filter((card) => card.seriesId === seriesId).map((card) => card.id));
+  // 事件的关联观察、家庭办法和报告由 removeEvent 统一处理。
+  const relatedEvents = family.events.filter((event) => event.cardId !== null && ids.has(event.cardId));
+  for (const event of relatedEvents) removeEvent(family, event.id);
+
+  // 有些报告只引用卡片，未引用事件。
+  const reports = new Set(family.reports.filter((report) => report.cardIds.some((id) => ids.has(id))));
+  family.reports = family.reports.filter((report) => !reports.has(report));
+  family.cards = family.cards.filter((card) => !ids.has(card.id));
+  family.deleted.push(...ids, ...Array.from(reports, (report) => report.id));
 }

@@ -26,3 +26,13 @@ docs/field-study-20261213/** -text
 
 evaluation/history/ac63ec8/** -text
 src/family/language/*.ts text eol=lf
+
+# Keep the reviewed formatting scope identical on Windows and Unix.
+src/family/familyVoice.ts text eol=lf
+src/family/useRemoval.ts text eol=lf
+src/family/gameLandscape.css text eol=lf
+tests/voice-choice.test.ts text eol=lf
+tests/removal.test.ts text eol=lf
+tests/language-boundaries.test.ts text eol=lf
+e2e/landscape.spec.ts text eol=lf
+evaluation/verify-refactor.mjs text eol=lf

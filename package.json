@@ -14,7 +14,8 @@
     "test:notes": "node evaluation/verify-refactor.mjs notes",
     "test:eval": "vitest run --config evaluation/vitest.config.ts",
     "test:scene": "node evaluation/verify-refactor.mjs scene",
-    "verify": "npm test && npm run typecheck && npm run build && npm run test:eval && npm run test:notes && npm run test:scene && npm run test:e2e"
+    "verify": "npm run format:check && npm test && npm run typecheck && npm run build && npm run test:eval && npm run test:notes && npm run test:scene && npm run test:e2e",
+    "format:check": "prettier --check src/family/familyVoice.ts src/family/useRemoval.ts src/family/gameLandscape.css tests/voice-choice.test.ts tests/removal.test.ts tests/language-boundaries.test.ts e2e/landscape.spec.ts evaluation/verify-refactor.mjs"
   },
   "dependencies": {
     "pinia": "^3.0.3",
@@ -29,6 +30,7 @@
     "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.0.1",
     "fake-indexeddb": "6.2.9",
+    "prettier": "3.6.2",
     "typescript": "^5.9.3",
     "vite": "^7.1.9",
     "vitest": "5.1.2",

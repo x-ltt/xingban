@@ -4,7 +4,12 @@ import { chooseVoice, roleList } from '../src/family/familyVoice';
 function voice(name: string, lang = 'zh-CN', localService = true): SpeechSynthesisVoice {
   return { name, lang, localService, default: false, voiceURI: name };
 }
-const voices = [voice('云端自然', 'zh-CN', false), voice('普通'), voice('本机增强'), voice('English', 'en-US')];
+const voices = [
+  voice('云端自然', 'zh-CN', false),
+  voice('普通'),
+  voice('本机增强'),
+  voice('English', 'en-US'),
+];
 
 test('automatic selection uses the enhanced offline voice for each role', () => {
   for (const role of roleList) expect(chooseVoice(voices, role, '')).toBe('本机增强');

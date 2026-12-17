@@ -1,0 +1,6 @@
+dist/
+coverage/
+logs/
+docs/
+public/
+evaluation/history/

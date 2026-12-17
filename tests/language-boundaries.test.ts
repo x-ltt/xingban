@@ -20,7 +20,7 @@ it('纠正最近一句时保留先前引语，证据包含被纠正的原句', (
   previous.observed('去小店', 'support', 'none');
   facts.correct();
   facts.clause({ start: 11, end: 14 }).add('孩子', 'expression', '去车站', '孩子原话');
-  expect(facts.values().map(f => [f.value, f.evidence])).toEqual([
+  expect(facts.values().map((f) => [f.value, f.evidence])).toEqual([
     ['慢一点', '慢一点'],
     ['去车站', '去小店，不对，去车站'],
   ]);
