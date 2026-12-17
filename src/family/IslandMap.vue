@@ -129,6 +129,10 @@ function land(event: MouseEvent, id: string, name: string) {
   event.preventDefault();
   if (props.inactive) return;
   status.value = '准备上岛 · ' + name;
+  sailToIsland(id);
+}
+
+function sailToIsland(id: string) {
   sail(dockFor(id).pier, () => {
     void router.push({ path: '/family/island', query: { place: id, voyage: props.voyage?.id } });
   });
@@ -167,16 +171,21 @@ function greet(index: number) {
 
 onMounted(() => {
   if (props.mode) return;
-  sizeObserver = new ResizeObserver(([{ contentRect: box }]) => {
-    if (!box.width || !box.height) return;
-    const next = seaLayout(box.width, box.height);
-    if (layout.value !== next) {
-      cancelTrip();
-      layout.value = next;
-      boat.value = departure();
-    }
-  });
-  sizeObserver.observe(surface.value!);
+  const map = surface.value!;
+  function updateLayout() {
+    if (!map.clientWidth || !map.clientHeight) return;
+    const next = seaLayout(map.clientWidth, map.clientHeight);
+    if (layout.value === next) return;
+    // 初次测量和旋转都可能发生在选岛之后。暂停或中止会先清空目的地。
+    const target = moving.value && !props.inactive && !props.interrupted ? destination.value : '';
+    cancelTrip();
+    layout.value = next;
+    boat.value = departure();
+    if (target) sailToIsland(target);
+  }
+  updateLayout();
+  sizeObserver = new ResizeObserver(updateLayout);
+  sizeObserver.observe(map);
 });
 watch(
   [() => props.inactive, () => props.interrupted, () => props.voyage, () => props.mode],

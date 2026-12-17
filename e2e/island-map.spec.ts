@@ -115,3 +115,16 @@ test('横屏小岛一行浏览，减少动效后无入场动画，求助立即�
   await expect(page.locator('.ty-child-words')).toHaveText('可以帮帮我吗？');
   await expect(page.locator('.ty-child-words')).toBeInViewport({ ratio: 1 });
 });
+
+test('经典地图靠岸时旋转屏幕，保留孩子刚选的目的地', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await fresh(page);
+  await link(page, '去小岛玩').click();
+  await button(page, '探索设置').click();
+  await button(page, '经典地图').click();
+  await expect(page.locator('.sea.tall')).toBeVisible();
+  await link(page, '安排变了').press('Enter');
+  await expect(page.locator('.sea.sailing')).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole('heading', { name: '安排变了', exact: true })).toBeVisible();
+});
