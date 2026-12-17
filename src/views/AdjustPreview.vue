@@ -3,7 +3,7 @@ import BackButton from '../ui/BackButton.vue';
 /**
  * 调整预览。
  *
- * R13 要求：
+ * 要求：
  * 1) 依据必须来自实际保存的报告或观察，可以显示记录编号/日期；
  *    没有证据时如实写"待确认的调整示例"，不称事实、不称已个别化推荐。
  * 2) 一份预览固定 id、fromPlanVersion 与依据；成功后禁止重复提交同一份预览；
@@ -45,7 +45,7 @@ interface EvidenceEntry {
 }
 
 /**
- * 复核 06 · 3：进入预览时冻结依据。
+ * 进入预览时冻结依据。
  *
  * 有 R3 时，**只**使用该报告 body 里保存的 evidenceSnapshot ——
  * 不按 refs id 从当前可编辑记录查回（那样后来修改 A 会污染旧报告依据）。
@@ -123,7 +123,7 @@ function goalLabel(id: string) {
 }
 
 /**
- * 拆小这一步对应的目标/活动/版本（复核 06 · 4）。
+ * 拆小这一步对应的目标/活动/版本。
  * 三个条件都要匹配，才把这个动作的证据算作"有资料支持"。
  */
 const RELEVANT_GOAL = 'goal-g01';
@@ -186,7 +186,7 @@ interface Candidate {
 
 const CANDIDATES = computed<Candidate[]>(() => {
   const fact = step2Fact.value;
-  // 复核 06 · 4：标签与依据都由"是否真有匹配证据"决定，两者不矛盾
+  // 标签与依据都由"是否真有匹配证据"决定，两者不矛盾
   const splitEvidence = step2HasEvidence.value
     ? `依据 ${step2HasEvidence.value ? (frozenR3.value ? `冻结报告 ${frozenR3.value.id}` : '冻结观察') : ''}` +
       `中与本项匹配的记录（目标 G01 · 活动 C02-A01 · 计划 V${previewBaseVersion.value}）：` +
@@ -278,7 +278,7 @@ function apply() {
       evidence: c.evidence,
       cardLabel: c.cardLabel,
     })),
-    // 复核 05 · 4：有 R3 时引用该报告的冻结内容；
+    // 有 R3 时引用该报告的冻结内容；
     // 没有 R3 时引用具体观察，但必须走 observation 校验，不能当成 reportId 去查报告。
     basedOnReportId: frozenR3.value?.id || '',
     basedOnObservationId: frozenR3.value

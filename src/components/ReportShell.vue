@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 报告通用外壳（R06）。
+ * 报告通用外壳。
  * 标题、元信息、导出与打印都读取同一个 view model；
  * 正文由父页面渲染，但父页面也只用这个 view。
  */
@@ -37,7 +37,7 @@ const selectedTools = computed(() => {
     : [];
 });
 
-/** R17：打印前展开所有折叠正文，打印后恢复 */
+/** 打印前展开所有折叠正文，打印后恢复 */
 function onPrint() {
   void printWithDetails();
 }

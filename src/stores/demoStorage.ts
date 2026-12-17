@@ -16,8 +16,8 @@ import { DEFAULT_SETTINGS, normalizeSettings, type SettingsPrefs } from '../lib/
 import { emptyTown, type TownState } from '../data/town';
 import { emptyCaregiver, type CaregiverState } from '../data/caregiver';
 
-export const NS = 'xingban.candidate.v1';
-export const NS_CORRUPT = 'xingban.candidate.v1.corrupt';
+const NS = 'xingban.candidate.v1';
+const NS_CORRUPT = 'xingban.candidate.v1.corrupt';
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
@@ -90,7 +90,7 @@ interface LoadResult {
   error: string | null;
 }
 
-export function load(): LoadResult {
+export function loadDemo(): LoadResult {
   let raw: string | null = null;
   try {
     raw = localStorage.getItem(NS);
@@ -134,7 +134,19 @@ export function load(): LoadResult {
 }
 
 /** 从 $state 取出纯数据（不含 saveState） */
-export function pureOf(state: Persisted & { saveState: SaveState }): Persisted {
+export function snapshotDemo(state: Persisted & { saveState: SaveState }): Persisted {
   const { saveState: _ignored, ...rest } = state;
   return JSON.parse(JSON.stringify(rest)) as Persisted;
+}
+
+export function saveDemo(payload: string) {
+  localStorage.setItem(NS, payload);
+}
+
+export function backupCorruptDemo(raw: string) {
+  localStorage.setItem(NS_CORRUPT, raw);
+}
+
+export function clearCorruptBackup() {
+  localStorage.removeItem(NS_CORRUPT);
 }

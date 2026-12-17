@@ -1,11 +1,11 @@
 /**
- * 站内问答（第二批三·C）。
+ * 站内问答。
  *
  * 定位：这是**站内问答**，不是通用 AI 对话。回复来自已审定的活动、使用方法和
  * 需求表达，用本地意图映射 + 内容检索生成简短答复与可点行动。
  * 不调用外部模型或付费接口，不发送儿童资料到外部服务。
  *
- * 上下文（负责人复核 01 · 2）：
+ * 上下文：
  * 回复引擎必须接收明确的页面上下文（route/goalId/planVersion/activity/step），
  * 不能凭空声称"现在在第几步"。读不到实际步骤时就说"打开活动，一起看步骤"。
  */
@@ -101,7 +101,7 @@ const ACT = {
 };
 
 /**
- * 当前步骤描述（负责人复核 01 · 2）。
+ * 当前步骤描述。
  * 只有拿到真实步骤标签与步骤索引时才说"现在在第几步"，
  * 否则退回到"打开活动一起看"。
  */
@@ -134,7 +134,7 @@ interface IntentRule {
   build: (ctx: DialogContext) => Reply;
 }
 
-/** 真实按钮文本也要命中（负责人复核 01 · 2） */
+/** 真实按钮文本也要命中 */
 const RULES: IntentRule[] = [
   {
     key: 'rest',
@@ -561,7 +561,6 @@ export function localReply(input: string, ctx: DialogContext = {}): Reply {
 
 /**
  * "再说一遍"：重复上一条点点回复，保留同样的可点行动
- * （负责人复核 01 · 2：不是一律改说装包第一步）。
  */
 export function repeatReply(lastPet: { text: string; actions?: ReplyAction[] } | null): Reply {
   if (!lastPet) {

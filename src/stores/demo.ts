@@ -30,7 +30,16 @@ import {
   type SupportGoalEdits,
 } from '../lib/supportPlan';
 
-import { NS, NS_CORRUPT, emptyState, load, pureOf, type SaveState, type Persisted } from './demoStorage';
+import {
+  saveDemo,
+  backupCorruptDemo,
+  clearCorruptBackup,
+  emptyState,
+  loadDemo,
+  snapshotDemo,
+  type SaveState,
+  type Persisted,
+} from './demoStorage';
 export type { SaveState, SaveStatus } from './demoStorage';
 
 export interface EnteredToolResult {
@@ -44,11 +53,11 @@ let saveTimer: number | null = null;
 
 export const useDemo = defineStore('demo', {
   state: (): Persisted & { saveState: SaveState } => {
-    const r = load();
+    const r = loadDemo();
     let backupOk = true;
     if (r.corrupt && r.corruptRaw) {
       try {
-        localStorage.setItem(NS_CORRUPT, r.corruptRaw);
+        backupCorruptDemo(r.corruptRaw);
       } catch {
         backupOk = false;
       }
@@ -82,7 +91,7 @@ export const useDemo = defineStore('demo', {
     planById(state) {
       return (version: number) => state.planVersions.find((p) => p.version === version) || null;
     },
-    /** 活动启动时使用的计划快照（R09）：按版本取，不总是当前版本 */
+    /** 活动启动时使用的计划快照：按版本取，不总是当前版本 */
     planForVersion(state) {
       return (version: number | null | undefined) => {
         if (version === null || version === undefined) return null;
@@ -131,19 +140,19 @@ export const useDemo = defineStore('demo', {
 
   actions: {
     saveTown(patch: Partial<TownState>): boolean {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.town = { ...next.town, ...JSON.parse(JSON.stringify(patch)) };
       return this.commit(next);
     },
 
     saveCaregiver(patch: Partial<CaregiverState>): boolean {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.caregiver = { ...next.caregiver, ...JSON.parse(JSON.stringify(patch)) };
       return this.commit(next);
     },
 
     serialize(): string {
-      return JSON.stringify(pureOf(this.$state));
+      return JSON.stringify(snapshotDemo(this.$state));
     },
 
     /**
@@ -153,7 +162,7 @@ export const useDemo = defineStore('demo', {
     commit(next: Persisted): boolean {
       const payload = JSON.stringify(next);
       try {
-        localStorage.setItem(NS, payload);
+        saveDemo(payload);
         // 写入成功：才把新状态落到内存
         this.$patch(next as never);
         this.saveState = {
@@ -185,7 +194,7 @@ export const useDemo = defineStore('demo', {
 
     /** 以当前内存状态作为候选提交（普通编辑路径） */
     writeNow(): boolean {
-      return this.commit(pureOf(this.$state));
+      return this.commit(snapshotDemo(this.$state));
     },
 
     persist() {
@@ -209,7 +218,7 @@ export const useDemo = defineStore('demo', {
       // pending 是失败时内存的合法状态；重写成功即一致
       const payload = this.saveState.pending ?? this.serialize();
       try {
-        localStorage.setItem(NS, payload);
+        saveDemo(payload);
         this.saveState = {
           ...this.saveState,
           status: 'saved',
@@ -244,7 +253,7 @@ export const useDemo = defineStore('demo', {
 
     discardCorrupt() {
       try {
-        localStorage.removeItem(NS_CORRUPT);
+        clearCorruptBackup();
       } catch {
         /* ignore */
       }
@@ -254,7 +263,7 @@ export const useDemo = defineStore('demo', {
     resetAll() {
       const empty = emptyState();
       try {
-        localStorage.setItem(NS, JSON.stringify(empty));
+        saveDemo(JSON.stringify(empty));
       } catch {
         /* 失败时至少内存归位，并保留报错 */
       }
@@ -282,7 +291,7 @@ export const useDemo = defineStore('demo', {
     // ---------- 观察 ----------
     /** 事务式保存观察：写入成功才进入列表 */
     saveObservation(obs: Observation): boolean {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       const idx = next.observations.findIndex((o) => o.id === obs.id);
       if (idx >= 0) next.observations[idx] = JSON.parse(JSON.stringify(obs));
       else next.observations.push(JSON.parse(JSON.stringify(obs)));
@@ -297,12 +306,12 @@ export const useDemo = defineStore('demo', {
 
     // ---------- 会话 ----------
     startSession(s: ActivitySession) {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.sessions.push(JSON.parse(JSON.stringify(s)));
       this.commit(next);
     },
     updateSession(id: string, patch: Partial<ActivitySession>) {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       const s = next.sessions.find((x) => x.id === id);
       if (s) Object.assign(s, patch);
       this.commit(next);
@@ -313,11 +322,11 @@ export const useDemo = defineStore('demo', {
 
     // ---------- 报告 ----------
     /**
-     * 形成报告（R10：事务式）。
+     * 形成报告（事务式）。
      * 写入失败时内存完全不变：新报告不进内存，旧报告的 superseded 也不会被改。
      */
     addReport(r: ReportSnapshot): boolean {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       for (const old of next.reports) {
         if (old.kind === r.kind && old.childId === r.childId && old.status === 'formed') {
           old.status = 'superseded';
@@ -347,7 +356,7 @@ export const useDemo = defineStore('demo', {
       }
 
       const choices = assessmentGoalChoices(this.assessment);
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       const version = Math.max(...next.planVersions.map((plan) => plan.version)) + 1;
       const goals: PlanVersion['goals'] = [];
       const findings: Assessment['findings'] = [];
@@ -440,7 +449,7 @@ export const useDemo = defineStore('demo', {
       if (edited.observable !== goal.observable || edited.activityCodes[0] !== goal.activityCodes[0])
         edited.gas = null;
 
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       const version = Math.max(...next.planVersions.map((plan) => plan.version)) + 1;
       const goals = base.goals.map((item) => (item.id === goal.id ? edited : item));
       const usePackingSteps = goals.some((item) => item.activityCodes.includes('C02-A01'));
@@ -469,9 +478,9 @@ export const useDemo = defineStore('demo', {
         : { ok: false, reason: '这版调整暂未保存，填写的内容还在，可以再试一次。' };
     },
 
-    // ---------- 计划调整（R03 结构化 + R10 事务式） ----------
+    // ---------- 计划调整（结构化 + 事务式） ----------
     applyAdjustment(adj: PlanAdjustment): { ok: boolean; plan?: PlanVersion; reason?: string } {
-      // R13-2：同一份预览（同 id）只允许提交一次。
+      // 同一份预览（同 id）只允许提交一次。
       // 无论内存里是否记录了 applied，只要这个 id 已经进过调整记录就不能再生成新版本。
       const existing = this.adjustments.find((a) => a.id === adj.id);
       if (existing) {
@@ -498,7 +507,7 @@ export const useDemo = defineStore('demo', {
         }
       }
 
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       const base =
         next.planVersions.find((p) => p.version === next.currentPlanVersion) ||
         next.planVersions[next.planVersions.length - 1];
@@ -554,7 +563,7 @@ export const useDemo = defineStore('demo', {
 
     // ---------- 协作 ----------
     addCollabFeedback(f: CollabFeedback) {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.collabFeedback.push(JSON.parse(JSON.stringify(f)));
       this.commit(next);
     },
@@ -562,13 +571,13 @@ export const useDemo = defineStore('demo', {
       return this.collabFeedback.filter((f) => f.goalId === goalId);
     },
 
-    // ---------- 工具选择（第二批四） ----------
+    // ---------- 工具选择 ----------
     /**
      * 加入/移出工具。
      * 只改变"我想了解/想用哪些工具"，不产生测评结果，也不删除既有结果或报告。
      */
     toggleTool(toolId: string): boolean {
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       const has = next.selectedTools.includes(toolId);
       next.selectedTools = has
         ? next.selectedTools.filter((t) => t !== toolId)
@@ -584,7 +593,7 @@ export const useDemo = defineStore('demo', {
       const form = kindlFormForAge(this.child.age);
       const isKindl = form?.id === formId;
       if (!isKindl && !familyObservationById(formId)) return false;
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.assessmentDrafts[formId] = { ...answers };
       if (isKindl && !next.selectedTools.includes(KINDL_TOOL_ID)) {
         next.selectedTools.push(KINDL_TOOL_ID);
@@ -604,7 +613,7 @@ export const useDemo = defineStore('demo', {
 
       const date = new Intl.DateTimeFormat('sv-SE').format(new Date());
       const id = FAMILY_FINDING_PREFIX + form.id;
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.assessment.findings = [
         ...next.assessment.findings.filter((finding) => finding.id !== id),
         {
@@ -643,7 +652,7 @@ export const useDemo = defineStore('demo', {
       )
         return false;
 
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.assessment.toolResults.push({
         id: 'entered-' + crypto.randomUUID(),
         toolId: tool.id,
@@ -695,7 +704,7 @@ export const useDemo = defineStore('demo', {
         values,
         note: '分数越高，表示家长报告的生活体验越好。',
       };
-      const next = pureOf(this.$state);
+      const next = snapshotDemo(this.$state);
       next.assessment.toolResults.push(result);
       next.assessment.version += 1;
       next.assessment.dataCutoff = filledAt;

@@ -3,9 +3,9 @@ import BackButton from '../ui/BackButton.vue';
 /**
  * R3 阶段回顾与支持调整报告。
  *
- * R04：只统计"明确完成"的行；帮助方式不代替完成结果。
- * R05：可比条件纳入成人回应；未填不等于已知一致；本期互相相同 ≠ 与起点相同。
- * R06：正文、图表、打印、JSON 全部读同一个 view。
+ * 只统计"明确完成"的行；帮助方式不代替完成结果。
+ * 可比条件纳入成人回应；未填不等于已知一致；本期互相相同 ≠ 与起点相同。
+ * 正文、图表、打印、JSON 全部读同一个 view。
  */
 import { computed, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
@@ -112,7 +112,7 @@ const goalReviews = computed(() =>
       .sort((a, b) => a.observedAt.localeCompare(b.observedAt));
 
     const happened = obs.flatMap((o) => o.steps.filter((s) => s.opportunity === 'happened'));
-    // R04：完成只数明确完成；帮助方式不参与
+    // 完成只数明确完成；帮助方式不参与
     const completed = obs.flatMap((o) => o.steps.filter((s) => isCompleted(s)));
     const independent = obs.flatMap((o) => o.steps.filter((s) => isIndependentComplete(s)));
     const notCompleted = obs.flatMap((o) =>
@@ -122,7 +122,7 @@ const goalReviews = computed(() =>
       o.steps.filter((s) => s.opportunity === 'happened' && s.outcome === 'paused'),
     );
 
-    // R05：本期记录之间的可比性
+    // 本期记录之间的可比性
     const keys = obs.map((o) => o.conditionsKey);
     const cmp =
       new Set(obs.map(reviewContextKey)).size > 1
@@ -135,7 +135,7 @@ const goalReviews = computed(() =>
         : assessComparability(keys);
 
     /**
-     * 复核 05 · 6：本期条件一致 ≠ 可与起点对照。
+     * 本期条件一致 ≠ 可与起点对照。
      * 起点条件目前没有记录（评估资料里没有支持条件），因此 baselineType 恒为 unknown；
      * 只要起点不可对照，就不能声称"可评分"。
      * 保留三值联合类型，是为了将来真正记录起点条件后无需改判断逻辑。
@@ -177,7 +177,7 @@ const goalReviews = computed(() =>
 );
 
 /**
- * 九维状态（R15）。
+ * 九维状态。
  *
  * 规则：状态只由该领域**实际取得的评估资料**决定，不能因为换了一个报告页面就升级。
  * - 领域内 findings 全为 gap → 仍为 gap
@@ -229,7 +229,7 @@ const domainRows = computed<DomainRow[]>(() =>
   }),
 );
 
-/** 附录（R15）：保留真实工具名、来源书目与"未施测"状态，不用一句状态覆盖来源 */
+/** 附录：保留真实工具名、来源书目与"未施测"状态，不用一句状态覆盖来源 */
 const appendix = computed(() => {
   const targets = assessment.value.toolResults;
   return targets.map((tr) => {
@@ -314,7 +314,7 @@ const view = computed<ReportView>(() => {
       paused: o.steps.filter((s) => s.opportunity === 'happened' && s.outcome === 'paused').length,
     })),
     /**
-     * 证据快照（复核 06 · 3）。
+     * 证据快照。
      * 报告形成时把本报告实际采用的观察证据整份冻结下来：
      * 来源 id、goal/activity/planVersion、场景、备注与逐步内容。
      * 之后修改或新增观察都不会改变这份快照，调整预览只消费它。
@@ -656,7 +656,7 @@ function formVersion() {
           </p>
           <p v-if="gr.reason" class="small muted">{{ gr.reason }}</p>
 
-          <!-- R05：可比性明确展示 -->
+          <!-- 可比性明确展示 -->
           <div class="cmp-block" :class="gr.comparability.comparable ? 'cmp-ok' : 'cmp-warn'">
             <strong class="small">条件可比性</strong>
             <p class="small" style="margin: 2px 0 0">{{ gr.comparability.reason }}</p>

@@ -3,10 +3,10 @@ import BackButton from '../ui/BackButton.vue';
 /**
  * 活动进行页：两项已接通的真实活动。
  *
- * R08：两项活动各自真实玩法（装包 / 轮流，含安静版本），不共用一套装包界面。
- * R09：按 planVersion 取该版计划快照决定步骤；拆分调整真实改变操作；
+ * 两项活动各自真实玩法（装包 / 轮流，含安静版本），不共用一套装包界面。
+ * 按 planVersion 取该版计划快照决定步骤；拆分调整真实改变操作；
  *      自主体验用通用步骤、不默默绑默认目标；route 变化时会话重新初始化。
- * R11：声音播放失败必须可见并可重试；安静选择立即停所有音频；暂停/结束/离开停止。
+ * 声音播放失败必须可见并可重试；安静选择立即停所有音频；暂停/结束/离开停止。
  * 屏幕进度 ≠ 现实完成，页面明确写出。
  */
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
@@ -20,7 +20,7 @@ const route = useRoute();
 const router = useRouter();
 const store = useDemo();
 
-// ---------- 上下文解析（R09） ----------
+// ---------- 上下文解析 ----------
 const code = computed(() => String(route.params.code || 'C02-A01'));
 const card = computed(() => cardByCode(code.value));
 
@@ -59,7 +59,7 @@ const goal = computed(() => {
 });
 const boundVersion = computed(() => (goal.value ? planSnapshot.value!.version : null));
 
-/** 该版本的实际步骤（R09：调整后步骤真的变化） */
+/** 该版本的实际步骤 */
 const packingStepsForPlan = computed<string[]>(() => {
   if (planSnapshot.value) return [...planSnapshot.value.packingSteps];
   // 自主体验：通用步骤，不套某个儿童目标的版本
@@ -95,7 +95,7 @@ const ITEMS = [
 ];
 
 /**
- * 按键化步骤（R09）。
+ * 按键化步骤。
  * 把版本的步骤文字映射成可执行的操作键：
  * - 含「选」→ choose
  * - 含「扶稳」→ steady（拆小后的第 1 小步）
@@ -141,7 +141,7 @@ shareActivityCue('course-run', () =>
 /** 拆分后是否包含"扶稳包口"这一步 */
 const hasSteadyStep = computed(() => packingRunSteps.value.some((s) => s.kind === 'steady'));
 
-// ---------- 音频（R11） ----------
+// ---------- 音频 ----------
 const audioEl = ref<HTMLAudioElement | null>(null);
 const hitEl = ref<HTMLAudioElement | null>(null);
 const soundOn = ref(store.prefs.sound);
@@ -181,7 +181,7 @@ async function playMusic() {
     await a.play();
     audioState.value = 'playing';
   } catch (e) {
-    // R11：不吞异常，界面必须能看到失败
+    // 不吞异常，界面必须能看到失败
     audioState.value = (e as Error)?.name === 'NotAllowedError' ? 'blocked' : 'failed';
     audioError.value = describeAudioError(e);
   }
@@ -260,7 +260,7 @@ watch(soundOn, (on) => {
   if (!on) stopAll();
 });
 
-// ---------- 会话初始化（R09：route 变化时重置） ----------
+// ---------- 会话初始化（route 变化时重置） ----------
 function resetSession() {
   sessionId.value = 'sess-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
   startedAt.value = new Date().toISOString();
@@ -420,7 +420,7 @@ const quietMode = computed(() => soundChoice.value === 'quiet');
       <p v-else>{{ card.presentation?.duration ?? card.minutes }}</p>
     </header>
 
-    <!-- R09：上下文错误明确提示 -->
+    <!-- 上下文错误明确提示 -->
     <div v-if="contextError" class="alert danger">
       <strong>无法确定这次活动的计划版本。</strong>
       <p class="small" style="margin: 4px 0 0">{{ contextError }}</p>
@@ -430,7 +430,7 @@ const quietMode = computed(() => soundChoice.value === 'quiet');
       </div>
     </div>
 
-    <!-- R11：音频状态可见 -->
+    <!-- 音频状态可见 -->
     <div v-if="audioState === 'blocked' || audioState === 'failed'" class="alert warn">
       <strong>声音没有播放成功。</strong>
       <p class="small" style="margin: 4px 0 0">{{ audioError }}</p>
@@ -602,7 +602,7 @@ const quietMode = computed(() => soundChoice.value === 'quiet');
         </div>
       </template>
 
-      <!-- ===== 轮流活动（R08） ===== -->
+      <!-- ===== 轮流活动 ===== -->
       <template v-else-if="isTurn">
         <div class="stage">
           <div class="stage-progress">

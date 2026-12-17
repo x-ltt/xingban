@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 孩子活动空间首页（R08）。
+ * 孩子活动空间首页。
  * 入口保留 goalId 与 planVersion；两项活动都能从儿童空间进入各自真实玩法。
  */
 import { computed } from 'vue';

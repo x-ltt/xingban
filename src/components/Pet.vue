@@ -2,7 +2,6 @@
 /**
  * 全局悬浮点点。
  *
- * 严格按任务书第七节与第5阶段稿第六节：
  * - 在应用根部只挂载一个实例，脱离各页面内容流；
  * - 用 position: fixed 相对视口定位，不受祖先 transform 影响（App 根节点不设 transform）；
  * - 鼠标/触摸拖动与点击展开必须区分（位移阈值 + 时间阈值）；
@@ -34,11 +33,11 @@ const route = useRoute();
 const router = useRouter();
 
 /**
- * 点点尺寸三档（第二批 A）。
+ * 点点尺寸三档。
  *
  * 关键 1：所有位置计算（拖动 clamp、避让、停靠、面板定位）都必须用**实际渲染尺寸**。
  * 关键 2：视口宽度必须是响应式依赖——直接读 window.innerWidth 不会让 computed 重算，
- *         缩窗后仍按桌面尺寸计算，就会跑出边界（负责人复核 01 · 1）。
+ *         缩窗后仍按桌面尺寸计算，就会跑出边界。
  */
 const PET_SIZES = {
   small: { desktop: 86, mobile: 72 },
@@ -74,10 +73,6 @@ const MOBILE_BOTTOM_INSET = 72;
 const DRAG_THRESHOLD = 6; // px，小于此位移视为点击
 const DRAG_TIME = 260; // ms，短按视为点击
 
-/**
- * R07：使用用户已认可的黄色软绒小星星素材（第2阶段_报告页面样稿\素材\星星点点），
- * 不另行重设计。页面压缩版用于悬浮本体，高清版预留给大尺寸场景。
- */
 const STAR_SRC = '/media/diandian-star.webp';
 
 const rootEl = ref<HTMLElement | null>(null);
@@ -287,14 +282,14 @@ function onPointerUp(e: PointerEvent) {
     pos.value = clampPos(pos.value.x, pos.value.y);
     store.prefs.petPos = { ...pos.value };
     store.flush();
-    // R18：显式消费拖动后浏览器补发的 click
+    // 显式消费拖动后浏览器补发的 click
     suppressNextClick = pressedLauncher;
     return;
   }
   if (pressedLauncher && (elapsed <= DRAG_TIME || moved <= DRAG_THRESHOLD)) {
     // 短按：在这里完成一次切换。
     // 浏览器随后还会补发一次 click，必须消费掉，
-    // 否则一次点击会切换两次（复核 06 追加项）。
+    // 否则一次点击会切换两次。
     togglePanel();
     suppressNextClick = true;
   }
@@ -310,7 +305,7 @@ function onPointerCancel(e: PointerEvent) {
 }
 
 /**
- * 一次指针序列只激活一次（复核 06 追加项）。
+ * 一次指针序列只激活一次。
  *
  * 短按路径：pointerup 已经 togglePanel()，随后浏览器补发的 click 必须被消费，
  *           否则一开一关。
@@ -491,7 +486,7 @@ const panelStyle = computed(() => {
 });
 
 /**
- * 对话状态由这里（稳定父级）持有（负责人复核 01 · 3）：
+ * 对话状态由这里（稳定父级）持有：
  * 关闭面板只是 v-if 卸载子组件，消息与未发送草稿仍保留在父级。
  */
 type ModelMessage = { role: 'user' | 'assistant'; content: string };
@@ -961,7 +956,7 @@ watch(sizeKey, () => {
   padding: 7px 13px 4px;
 }
 
-/* R17：打印时彻底隐藏整只点点与面板，不依赖它恰好落在纸张外 */
+/* 打印时彻底隐藏整只点点与面板，不依赖它恰好落在纸张外 */
 @media print {
   .pet,
   .pet-panel {

@@ -183,9 +183,7 @@ async function clear() {
           </p>
           <p v-if="archive(preview.data).some((w) => w.prompt)">
             包含
-            {{
-              archive(preview.data).filter((w) => w.prompt).length
-            }}
+            {{ archive(preview.data).filter((w) => w.prompt).length }}
             段家庭常用句录音。恢复后可以在“更多”里试听和删除。
           </p>
           <p v-if="vault.damaged.value">当前库结构已损坏。确认后会以备份重新建立本机资料库。</p>

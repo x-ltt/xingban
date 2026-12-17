@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import BackButton from '../ui/BackButton.vue';
 /**
- * 儿童活动页（R08）。
+ * 儿童活动页。
  *
  * - 两项已接通活动各自真实玩法：装包活动 = 选物品→放进包→检查；
  *   轮流活动 = 选声音/安静→谁先来→换玩法或结束。

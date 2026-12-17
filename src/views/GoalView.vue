@@ -27,7 +27,7 @@ const activities = computed(() => {
 
 const observations = computed(() => store.observationsForGoal(goalId.value));
 
-/** 与评估起点对照：起点条件未记录，因此不给等级推算（R04/R05） */
+/** 与评估起点对照：起点条件未记录，因此不给等级推算 */
 const gasNow = computed(() => {
   const g = goal.value;
   if (!g || !g.gas) {

@@ -49,7 +49,7 @@ const townLinks = [
   { label: '我的卡片', to: '/child-space/tools', icon: 'plan', views: ['town-tools', 'town-builder'] },
 ];
 
-/** 手机底栏只放 5 项常用；其余通过"更多"菜单进入（R12） */
+/** 手机底栏只放 5 项常用；其余通过"更多"菜单进入 */
 const MOBILE = ['/home', '/child-profile', '/plan', '/courses', '/records'];
 
 /** 手机菜单的「孩子与设置」分组。 */
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
           /></RouterLink>
         </div>
       </header>
-      <!-- 手机顶栏：品牌 + 当前儿童 + "更多"菜单（R12） -->
+      <!-- 手机顶栏：品牌 + 当前儿童 + "更多"菜单 -->
       <div v-if="!isChildSpace" class="mobile-top no-print">
         <img class="brand-mark" src="/brand/xingban-milky-yellow.png" alt="" width="36" height="36" />
         <div class="brand-text"><strong>童屿同行</strong></div>
@@ -566,7 +566,7 @@ onBeforeUnmount(() => {
   }
 }
 
-/* 手机"更多"菜单（R12） */
+/* 手机"更多"菜单 */
 .mobile-menu-btn {
   min-height: 36px;
   padding: 4px 12px;

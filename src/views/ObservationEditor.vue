@@ -3,9 +3,9 @@ import BackButton from '../ui/BackButton.vue';
 /**
  * 生活观察编辑器。
  *
- * R04：机会、结果、帮助方式三件事分开记录；帮助方式不能代替完成结果。
+ * 机会、结果、帮助方式三件事分开记录；帮助方式不能代替完成结果。
  *
- * 关联返修（复核 05）：
+ * 关联返修：
  * 1) 所有响应式字段必须先声明，再统一 hydrate；不得在 ref 声明前就 immediate watch。
  *    重开已保存记录时 activityCode/sessionId/planVersion 以记录自身为最高优先来源。
  * 2) 无 query 的快速记录是正常情况：在表单头部选择目标与活动，不报"没有指定活动"。
@@ -406,7 +406,7 @@ onMounted(() => window.addEventListener('beforeunload', onBeforeUnload));
 onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload));
 
 /**
- * 记录被拦下的那次导航目标（复核 06 · 1）。
+ * 记录被拦下的那次导航目标。
  * 必须记完整路径（含 query/hash），否则"保存后再离开 / 放弃修改并离开"
  * 都会退到 /records，而不是用户原本点的位置。
  */
@@ -452,7 +452,7 @@ function leaveDiscard() {
 }
 
 /**
- * 保存后再离开（复核 05 · 5a + 复核 06 · 1/2）。
+ * 保存后再离开。
  * 只有保存真正成功才离开，且离开到用户原本点击的位置。
  * saveForSubmit 内部会做完整校验，失败时留在本页。
  */
@@ -590,7 +590,7 @@ function buildObservation(): Observation {
 }
 
 /**
- * 统一校验 + 提交（复核 06 · 2）。
+ * 统一校验 + 提交。
  *
  * 普通保存、保存后离开、重试 三个入口都必须走这里：
  * 校验不通过就一律不能写入，重试不能绕过校验（也不能为了绕开存储失败就禁掉重试）。
@@ -623,7 +623,7 @@ function submitObservation(opts: { navigate?: boolean; notice?: string } = {}): 
   }, 3600);
 
   // 只有普通保存路径才就地跳到记录地址；
-  // 保存后离开时不在这里导航，避免与调用方的 push 竞态（复核 06 · 1）。
+  // 保存后离开时不在这里导航，避免与调用方的 push 竞态。
   if (navigate && !existing.value) {
     const destination =
       route.query.returnTo === 'family-plan'
@@ -666,7 +666,7 @@ function save(): boolean {
 }
 
 /**
- * 重试保存（复核 05 · 5c + 复核 06 · 2）。
+ * 重试保存。
  * 重新提交当前这张表单，但必须走与普通保存相同的校验与提交函数。
  */
 function retrySaveCurrentForm() {
@@ -677,7 +677,7 @@ function retrySaveCurrentForm() {
 }
 
 /**
- * 导出当前草稿（复核 05 · 5b）。
+ * 导出当前草稿。
  * 导出的是表单实际内容，包含来源、版本、步骤与全部当前输入，
  * 并明确标注"未保存草稿"，不是 store 的旧快照。
  */

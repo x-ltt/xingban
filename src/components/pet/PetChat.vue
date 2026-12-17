@@ -1,11 +1,11 @@
 <script setup lang="ts">
 /**
- * 点点对话框（第二批三·C）。
+ * 点点对话框。
  *
  * - 可输入任意文字；空输入有提示，不发送；
  * - Enter 发送，Shift+Enter 换行；输入法组合期间回车不误发；
  * - 消息与草稿由**稳定父级**持有（props.messages / v-model:draft），
- *   关闭面板再打开不会丢（负责人复核 01 · 3）；
+ *   关闭面板再打开不会丢；
  * - 由父级发起问答，收起面板时仍能收下正在等的回复。
  */
 import { computed, nextTick, ref, watch } from 'vue';

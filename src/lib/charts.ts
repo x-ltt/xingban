@@ -1,7 +1,7 @@
 /**
  * 报告图表与可比性判断。
  *
- * 硬约束（任务书第六节 + 报告说明第八节 + 负责人复核 02 R05）：
+ * 硬约束：
  * - 只画数据真实支持的内容；没有结果就画缺口，不画 0，不画"正常"；
  * - 不同量纲不拼成一个"综合能力总分"；
  * - 每个图都提供同内容的文字/表格替代；
@@ -43,7 +43,7 @@ export function gasPosition(level: number | null): number | null {
 }
 
 // ---------------------------------------------------------------------------
-// 可比条件（R05）
+// 可比条件
 // ---------------------------------------------------------------------------
 
 /** 参与可比性判断的六个条件字段，顺序与记录、导出和回顾一致。 */
@@ -53,7 +53,7 @@ export interface ConditionInput {
   materials: string;
   scene: string;
   visualSupport: string;
-  /** R05：成人回应必须纳入，它是干预条件的一部分 */
+  /** 成人回应必须纳入，它是干预条件的一部分 */
   adultResponse: string;
   rushed: boolean | null;
   stepsVersion: string;
@@ -182,7 +182,7 @@ export function explainConditionDiff(a: string, b: string): string[] {
 
 /**
  * 与"评估起点"的对照。
- * R05：本期记录互相相同，不代表与评估起点相同；这里明确区分两件事。
+ * 本期记录互相相同，不代表与评估起点相同；这里明确区分两件事。
  */
 export interface BaselineComparison {
   status: 'not-comparable' | 'different-from-baseline' | 'matches-baseline' | 'baseline-unknown';

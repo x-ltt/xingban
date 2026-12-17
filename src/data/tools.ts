@@ -2,7 +2,7 @@
  * 工具登记（T01—T09 + X01）。
  *
  * 依据：第2阶段《星伴筛查与评估工具选型表》。
- * 严格约束：本轮不编造量表条目、常模、阈值、中文验证或授权状态。
+ * 不编造量表条目、常模、阈值、中文验证或授权状态。
  * 每个工具都带 status，页面上必须原样呈现，不能把"未接入"写成"已上线"。
  */
 
@@ -29,7 +29,7 @@ export interface ToolEntry {
   version: string;
   source: string;
   sourceUrl: string;
-  /** 本轮可用状态 */
+  /** 可用状态 */
   status: ToolStatus;
   statusNote: string;
   /** 用途分类 */

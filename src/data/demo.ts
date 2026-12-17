@@ -1,7 +1,7 @@
 /**
  * 演示数据与状态模型。
  *
- * 核心约束（来自任务书与第4阶段 reviewer-fixes）：
+ * 核心约束：
  * 1. 演示数据使用独立命名空间，不读取、不覆盖现用平台数据。
  * 2. 严格区分 childId / assessmentId / planId+planVersion / goalId / activityId /
  *    sessionId / observationId / reportId+reportVersion。
@@ -38,7 +38,7 @@ export const SUPPORT_LABEL: Record<SupportLevel, string> = {
 };
 
 /**
- * 这一步的结果（R04：必须与"机会是否发生"和"帮助方式"分开）。
+ * 这一步的结果（必须与"机会是否发生"和"帮助方式"分开）。
  *
  * 关键语义：
  * - 帮助方式不能代替完成结果。用了多种支持也可能最终没做完。
@@ -116,7 +116,7 @@ export interface Assessment {
   findings: AssessmentFinding[];
   /** 工具结果（导入型，带完整元数据） */
   toolResults: ToolResult[];
-  /** 本轮只做介绍的工具 */
+  /** 仅作介绍的工具 */
   introOnlyTools: string[];
   gaps: string[];
 }
@@ -214,7 +214,7 @@ export interface ObservationStepRecord {
   stepLabel: string;
   /** 这次机会是否发生（与结果、帮助方式各自独立） */
   opportunity: OpportunityState;
-  /** 结果：完成 / 没做完 / 暂停 / 未记录（R04） */
+  /** 结果：完成 / 没做完 / 暂停 / 未记录 */
   outcome: StepOutcome;
   /** 实际帮助方式；不能代替 outcome */
   support: SupportLevel | null;
@@ -268,7 +268,7 @@ export interface ReportSnapshot {
 
 /**
  * 调整项的结构化动作类型。
- * R03：变更必须由这个字段决定，不能用文案里是否出现"拆"之类的字符串匹配。
+ * 变更必须由这个字段决定，不能用文案里是否出现"拆"之类的字符串匹配。
  */
 export type AdjustmentAction =
   | 'split-packing-step' // 把放物步骤拆小（唯一会改 packingSteps 的动作）
@@ -419,8 +419,8 @@ export const DEMO_ASSESSMENT: Assessment = {
       status: 'partial',
     },
   ],
-  // 正式量表结果：本轮一律为"未提供 / 待录入"。
-  // 按任务书第六节"没有实际结果就不画出标准分"，这里不填任何分数、常模或施测机构。
+  // 正式量表结果：初始为"未提供 / 待录入"。
+  // 没有实际施测结果时保留空值。
   // 字段结构保留，用于说明真实使用时应当记录哪些元数据。
   toolResults: [
     {

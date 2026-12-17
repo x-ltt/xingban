@@ -1,5 +1,5 @@
 /**
- * 打印准备（R17 + 复核 05 · 3）。
+ * 打印准备。
  *
  * 问题：printWithDetails 先 openAllDetails，window.print() 又触发 beforeprint
  * 再次 openAllDetails，把"原始折叠状态"覆盖成"已经全部打开"，
