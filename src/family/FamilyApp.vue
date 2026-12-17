@@ -12,7 +12,7 @@ import FamilyPrivacy from './FamilyPrivacy.vue';
 import FamilyPaper from './FamilyPaper.vue';
 import MethodsWorkspace from './MethodsWorkspace.vue';
 import QuickNoteForm from './QuickNoteForm.vue';
-import { cloneData, putCard, putEvent, removeEvent, sameData, type ImportPreview } from './data';
+import { cloneData, putCard, putEvent, sameData, type ImportPreview } from './data';
 import { copyForNewOccasion, editCard, isCurrentCard, newCard, projectChild, changesFromText, type CardDisplay } from './cards';
 import { localDay } from './dates';
 import { kindLabels, lastVersions, type Card, type FamilyData, type FormalObservation, type LifeEvent, type Method, type Plan, type Profile, type Report, type SceneKind } from './model';
@@ -20,6 +20,7 @@ import { buildVersion, useOffline } from './offline';
 import { confirmedEvent, eventSummary, newEvent, saveFormal, upsertPlan } from './review';
 import { persistenceMessage, useVault } from './vault';
 import './family.css';
+import { useRemoval } from './useRemoval';
 import FamilyCompanion from './FamilyCompanion.vue';
 import FamilyHome from './FamilyHome.vue';
 import FamilyStudio from './play/FamilyStudio.vue';
@@ -115,9 +116,6 @@ function saveWork(item:Work) {
     message.value='已加密收藏。可以在「生活预演与作品夹」里查看或回信。';
   });
 }
-function removeWork(item:Work) {
-  removeChoice.value={title:item.prompt?'删除这段家庭录音？':'删除这件作品？',detail:'将删除「'+item.title+'」及其所附的媒体。其他独立收藏的副本将保留。',change:family=>{if(item.prompt){for(const other of archive(family))if(other.prompt===item.prompt)forget(family,other.id)}else forget(family,item.id)}};
-}
 const petShown = ref(false);
 const message = ref('');
 const error = ref('');
@@ -125,7 +123,7 @@ const authorization = ref<'unlock' | 'create' | null>(null);
 const pass = ref('');
 const repeat = ref('');
 const authError = ref('');
-const removeChoice = shallowRef<{ title: string; detail: string; change: (data: FamilyData) => void }>();
+const { removeChoice, removeWork, deleteEntry, deleteEvent, deleteMethod, deleteCard } = useRemoval();
 let carriedCard: Card | null = null;
 // In a blank family there may be no saved cards to invalidate eventLabels.
 const noteCard = shallowRef<Card | null>(null);
@@ -207,15 +205,6 @@ function saveEntry(entry: JournalItem) {
   void write(value => {
     if (!value.journal.some(item => item.id === copy.id)) value.journal.push(copy);
   }, () => { message.value = '已保存在本机私密资料中。'; });
-}
-function deleteEntry(entry: JournalItem) {
-  removeChoice.value = {
-    title: '删除这条私密资料？', detail: entry.title + ' · ' + entry.day,
-    change: value => {
-      value.journal = value.journal.filter(item => item.id !== entry.id);
-      value.deleted.push(entry.id);
-    },
-  };
 }
 function href(name: string) { return name === 'today' ? '/family' : `/family/${name}`; }
 function go(name: string, replace = false) {
@@ -465,35 +454,6 @@ function restore(preview: ImportPreview) {
   } else {
     void write(value => Object.assign(value, cloneData(preview.data)), () => { message.value = '已核对并恢复备份。'; });
   }
-}
-
-function deleteEvent(event: LifeEvent) {
-  removeChoice.value = {
-    title: '删除这条生活记录？', detail: '关联的正式观察和含这条记录的报告快照也会删除。依赖该记录的做法会解除来源并停止参与建议。',
-    change: value => removeEvent(value, event.id),
-  };
-}
-
-function deleteMethod(method: Method) {
-  removeChoice.value = {
-    title: '删除这条做法？', detail: '这条做法会从查找和推荐移除，独立保存的生活记录仍可查看。',
-    change: value => { value.methods = value.methods.filter(item => item.id !== method.id); value.deleted.push(method.id); },
-  };
-}
-
-function deleteCard(card: Card) {
-  removeChoice.value = {
-    title: '删除这组卡片及其历史？',
-    detail: '这张卡及各版本、关联的生活记录、正式观察和报告快照都将删除。已交付的纸张需自行回收。',
-    change: value => {
-      const ids = new Set(value.cards.filter(item => item.seriesId === card.seriesId).map(item => item.id));
-      for (const event of value.events.filter(item => item.cardId !== null && ids.has(item.cardId))) removeEvent(value, event.id);
-      const reports = value.reports.filter(item => item.cardIds.some(id => ids.has(id)));
-      value.reports = value.reports.filter(item => !reports.includes(item));
-      value.cards = value.cards.filter(item => !ids.has(item.id));
-      value.deleted.push(...ids, ...reports.map(item => item.id));
-    },
-  };
 }
 
 function confirmDelete() {

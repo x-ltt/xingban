@@ -34,6 +34,11 @@ async function prepareAssets() {
   // Use bounded batches to avoid holding the complete media library in RAM.
   for (let i = 0; i < files.length; i += 16) {
     const group = await Promise.all(files.slice(i,i+16).map(async path => {
+      // Some hosts redirect /index.html to /. Use this worker's own build
+      // instead of fetching a redirected or newer copy of the entry page.
+      if (path === '/index.html') {
+        return {path, body: new TextEncoder().encode(shell).buffer, type: 'text/html; charset=utf-8'};
+      }
       const response = await fetch(path, {cache:'reload', credentials:'omit', redirect:'error'});
       if (!response.ok) throw Error('Cannot prepare ' + path);
       const body = await response.arrayBuffer();

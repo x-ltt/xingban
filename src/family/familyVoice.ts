@@ -25,6 +25,19 @@ export function storeVoice(prefs:ReturnType<typeof readPreferences>){
 export function localVoices(){
   return (window.speechSynthesis?.getVoices()??[]).filter(v=>v.localService&&/^zh(?:[-_]|$)/i.test(v.lang));
 }
+// Keep a family's explicit choice. Different roles may share the same voice
+// when the device supplies only one enhanced offline Mandarin voice.
+export function chooseVoice(voices: readonly SpeechSynthesisVoice[], role: VoiceRole, preferred: string) {
+  const local = voices.filter(v => v.localService && /^zh(?:[-_]|$)/i.test(v.lang));
+  const chosen = local.find(v => v.name === preferred);
+  if (chosen) return chosen.name;
+  const mandarin = local.filter(v => /^zh(?:[-_]Hans)?[-_]CN$/i.test(v.lang));
+  const candidates = mandarin.length ? mandarin : local;
+  const enhanced = candidates.filter(v => /Enhanced|Premium|Neural|Natural|优质|增强|自然/i.test(v.name));
+  const pool = enhanced.length ? enhanced : candidates;
+  return pool.length ? pool[roleList.indexOf(role) % pool.length].name : '';
+}
+
 const clipKey:InjectionKey<Ref<Map<string,string>>>=Symbol('available voice clips');
 export function provideClips(){
   const clips=shallowRef(new Map<string,string>());
@@ -45,12 +58,7 @@ export function useFamilyVoice(defaultRole:VoiceRole,preview?:ReturnType<typeof 
   const unavailable=ref(false);
   const synth=usePetVoice(()=>{},()=>.55,undefined,{localOnly:true,preferences:()=>{
     const choice=(preview??readPreferences())[role.value];
-    // Prefer a different local narrator when the device offers more than one.
-    if(choice.name)return choice;
-    const available=localVoices().filter(v=>/^zh[-_]cn$/i.test(v.lang));
-    const quality=(v:SpeechSynthesisVoice)=>/Enhanced|Premium|Neural|Natural|优质|增强/i.test(v.name)?1:0;
-    available.sort((a,b)=>quality(b)-quality(a));
-    return {...choice,name:available[roleList.indexOf(role.value)%available.length]?.name??''};
+    return { ...choice, name: chooseVoice(localVoices(), role.value, choice.name) };
   }});
   let audio:HTMLAudioElement|undefined;
   function stopSpeech(){

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
-import Icon from '../ui/Icon.vue';
+
 
 import { initialChoice, type QuickChoice } from './choicePrompt';
 const props = defineProps<{ busy: boolean }>();
@@ -44,7 +44,7 @@ function show() {
   <div class="starter" :class="{ editing }">
     <div class="starter-copy">
       <slot v-if="!editing" />
-      <h1 tabindex="-1">让孩子自己选一选</h1>
+      <h1 tabindex="-1">让孩子选一选</h1>
       <p v-if="!editing">{{ initial.answers[0] }}，还是{{ initial.answers[1] }}？</p>
       <div v-else class="edit-prompt">
         <label
@@ -56,13 +56,13 @@ function show() {
       </div>
       <div class="start-actions">
         <button class="primary" :disabled="busy || !!error" @click="show">
-          给孩子选 <Icon name="arrow" :size="17" />
+          给孩子选
         </button>
         <button ref="changeButton" class="ghost" :aria-expanded="editing" @click="toggleEditor">
           {{ editing ? '取消修改' : '改问题和选项' }}
         </button>
       </div>
-      <p class="hint">把手机递给孩子，点选或指一指都可以。</p>
+      <p class="hint">递给孩子，点选或指给你看都可以。</p>
     </div>
   </div>
 </template>
@@ -105,7 +105,7 @@ function show() {
   .start-actions .primary { min-width:116px; font-size:1rem }
   .starter-copy > p { font-size:var(--fs-body); margin-top:5px }
   .starter-copy > p:not(.hint) { max-width:58%; text-wrap:balance }
-  .starter .hint { margin-top:5px; font-size:max(.82rem,var(--fs-xs)) }
+  .starter .hint { margin-top:5px; font-size:max(.875rem,var(--fs-xs)) }
 }
 @media (max-width:360px) {
   .starter h1 { font-size:1.15rem }

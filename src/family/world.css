@@ -1,5 +1,5 @@
 /* The whole game, including expression controls, stays inside the fullscreen element. */
-html:has(.ty-voyager), .ty-child.ty-voyager {
+html:has(:is(.ty-voyager,.ty-explore)), .ty-child:is(.ty-voyager,.ty-explore) {
   --control-size:clamp(44px,4.3vw,62px);
   --dock:calc(var(--control-size) + 18px + env(safe-area-inset-bottom));
   --edge-l:max(12px,env(safe-area-inset-left));
@@ -14,19 +14,19 @@ html:has(.ty-voyager), .ty-child.ty-voyager {
 .ty-child.ty-voyager .ty-child-main {width:100%;max-width:none;padding:0 0 calc(var(--dock) + 14px)}
 .ty-voyager .island {gap:0}
 .ty-voyager .shelf {padding:22px var(--edge-r) 0 var(--edge-l);width:min(100%,1100px);margin:auto}
-.ty-child.ty-voyager .island-bar {z-index:20;position:fixed;inset:auto 0 0;background:var(--card);height:var(--dock);padding:8px var(--edge-r) calc(8px + env(safe-area-inset-bottom)) var(--edge-l);box-shadow:0 -3px 14px #18352a26}
-html:has(.ty-voyager), .ty-voyager {scroll-padding-bottom:var(--dock)}
-.ty-child.ty-voyager .ty-expression-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1cqw,16px);max-width:1200px;margin:auto}
-.ty-child.ty-voyager .ty-expression-grid :is(a,button) {
+.ty-child:is(.ty-voyager,.ty-explore) .island-bar {z-index:20;position:fixed;inset:auto 0 0;background:var(--card);height:var(--dock);padding:8px var(--edge-r) calc(8px + env(safe-area-inset-bottom)) var(--edge-l);box-shadow:0 -3px 14px #18352a26}
+html:has(:is(.ty-voyager,.ty-explore)), :is(.ty-voyager,.ty-explore) {scroll-padding-bottom:var(--dock)}
+.ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1cqw,16px);max-width:1200px;margin:auto}
+.ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid :is(a,button) {
   display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:var(--control-size);padding:3px;
   font-size:clamp(14px,1.48vw,21px);border:1px solid var(--border);border-radius:15px;font-weight:650;line-height:1.35;
   text-decoration:none;box-shadow:inset 0 -3px #45391910;flex-direction:row;
 }
-.ty-child.ty-voyager .ty-expression-grid .speak {color:white;background:#205f51}
-.ty-child.ty-voyager .ty-expression-grid [data-word=help] {background:#e1f0e9;color:var(--primary-strong)}
-.ty-child.ty-voyager .ty-expression-grid [data-word=no] {color:var(--warn)}
-.ty-voyager .ty-expression-grid :is(a,button):active {translate:0 2px}
-.ty-voyager .ty-expression-grid svg {width:1.3em;height:1.3em}
+.ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid .speak {color:white;background:#205f51}
+.ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid [data-word=help] {background:#e1f0e9;color:var(--primary-strong)}
+.ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid [data-word=no] {color:var(--warn)}
+:is(.ty-voyager,.ty-explore) .ty-expression-grid :is(a,button):active {translate:0 2px}
+:is(.ty-voyager,.ty-explore) .ty-expression-grid svg {width:1.3em;height:1.3em}
 .life-world {
   --linen:#fffbed;--fir:#1d554c;--sign:#fffef7;
   container-type:inline-size;isolation:isolate;color:var(--fir);background:var(--linen);user-select:none;-webkit-user-select:none;
@@ -98,7 +98,7 @@ html:has(.ty-voyager), .ty-voyager {scroll-padding-bottom:var(--dock)}
 .speak-options:first-of-type {grid-template-columns:repeat(3,minmax(0,1fr))}
 .voice-panel .speak-options button {padding:5px 3px;justify-content:center;gap:4px;border-radius:14px}
 .speak-options:first-of-type button {background:#e0f1e9;font-weight:bold;color:#18483c}
-.ty-child.ty-voyager .ty-expression-grid button[data-word=continue] {background:#246351;color:white}
+.ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid button[data-word=continue] {background:#246351;color:white}
 @media(max-width:559px) {
  .speak-options {grid-template-columns:repeat(3,minmax(0,1fr))}
  .speak-options:first-of-type {grid-template-columns:1fr}
@@ -149,11 +149,11 @@ html:has(.ty-voyager), .ty-voyager {scroll-padding-bottom:var(--dock)}
  .ty-child .world-sheet button {min-height:44px}
 }
 @media (orientation:landscape) and (max-height:560px) {
- html:has(.ty-voyager), .ty-child.ty-voyager {--dock:calc(var(--control-size) + 10px + env(safe-area-inset-bottom))}
- .ty-child.ty-voyager .island-bar {padding-block:4px calc(4px + env(safe-area-inset-bottom))}
+ html:has(:is(.ty-voyager,.ty-explore)), .ty-child:is(.ty-voyager,.ty-explore) {--dock:calc(var(--control-size) + 10px + env(safe-area-inset-bottom))}
+ .ty-child:is(.ty-voyager,.ty-explore) .island-bar {padding-block:4px calc(4px + env(safe-area-inset-bottom))}
  .ty-child.ty-voyager .world-view {height:var(--stage);min-height:184px}
  .world-head,.world-bubble {top:max(6px,env(safe-area-inset-top))}
- .ty-child.ty-voyager .ty-expression-grid :is(a,button) {gap:3px;font-size:14px}
+ .ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid :is(a,button) {gap:3px;font-size:14px}
 }
 @media (max-width:559px), (orientation:portrait) {
  .world-head {position:relative;inset:auto;padding:var(--edge-top) var(--edge-r) 8px var(--edge-l);background:var(--linen)}
@@ -180,10 +180,10 @@ html:has(.ty-voyager), .ty-voyager {scroll-padding-bottom:var(--dock)}
  .quick-land .kit-pic {width:2.8em}
 }
 @media (max-width:559px) {
- .ty-child.ty-voyager .ty-expression-grid :is(a,button){flex-direction:column;gap:3px;line-height:1.15;font-size:clamp(11px,3.35vw,14px);border-radius:12px;padding:1px}
- .ty-child.ty-voyager .ty-expression-grid{gap:4px}
- html:has(.ty-voyager), .ty-child.ty-voyager {--edge-l:max(6px,env(safe-area-inset-left));--edge-r:max(6px,env(safe-area-inset-right));--dock:calc(72px + env(safe-area-inset-bottom));--control-size:44px}
- .ty-child.ty-voyager .ty-expression-grid :is(a,button){min-height:55px}
+ .ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid :is(a,button){flex-direction:column;gap:3px;line-height:1.15;font-size:clamp(11px,3.35vw,14px);border-radius:12px;padding:1px}
+ .ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid{gap:4px}
+ html:has(:is(.ty-voyager,.ty-explore)), .ty-child:is(.ty-voyager,.ty-explore) {--edge-l:max(6px,env(safe-area-inset-left));--edge-r:max(6px,env(safe-area-inset-right));--dock:calc(72px + env(safe-area-inset-bottom));--control-size:44px}
+ .ty-child:is(.ty-voyager,.ty-explore) .ty-expression-grid :is(a,button){min-height:55px}
  .world-head .world-brand {font-size:14px}
 }
 @media(max-width:365px){

@@ -23,3 +23,6 @@ evaluation/scene-study.mjs text eol=lf
 src/family/cards.ts text eol=lf
 src/family/changeLanguage.ts text eol=lf
 docs/field-study-20261213/** -text
+
+evaluation/history/ac63ec8/** -text
+src/family/language/*.ts text eol=lf

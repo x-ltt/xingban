@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { usePlayScreen } from './usePlayScreen';
 import {sceneFor, type PlayMode, type Supply } from './world';
@@ -246,7 +246,12 @@ function express(key: Expression) {
     pickedIntensity.value = resume.intensity;
     return;
   }
-  if(world.value && key==='continue') { paused.value=false;return; }
+  // A game resumes in place. Do not insert a new spoken choice above its canvas.
+  if (props.island && key === 'continue') {
+    paused.value = false;
+    void nextTick(windowTop);
+    return;
+  }
   selectedKey.value = key;
   selected.value = expressionOptions[key];
   if (key === 'pause' || key === 'no' || key === 'quiet') {
@@ -307,10 +312,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="root" class="ty-child" :class="{ 'ty-explore':island && !world, 'ty-sailing':onMap, 'ty-voyager':world }" aria-labelledby="island-heading">
+  <section ref="root" class="ty-child" :class="{ 'ty-explore':island && !world, 'ty-sailing':onMap, 'ty-voyager':world, 'ty-playing': island && route.query.game && !paused && !speaking && !selected }" aria-labelledby="island-heading">
     <header v-if="!world" class="ty-child-head no-print">
       <div class="ty-brand"><img src="/media/diandian-star.webp" alt="" width="42" height="42"><strong>童屿小岛</strong></div>
-      <button v-if="expanded" class="ghost" aria-label="退出全屏" @click="toggle"><Icon name="shrink"/></button>
+      <button v-if="island" class="ghost" :aria-label="expanded ? '退出全屏' : '全屏探索'" @click="toggle">
+        <Icon :name="expanded ? 'shrink' : 'expand'"/>
+      </button>
+      <span v-if="notice" role="status" class="screen-tip">{{notice}}</span>
       <button type="button" class="ghost" @click="finish"><Icon name="back" /> 结束，回家庭</button>
     </header>
     <main id="tongyu-main" class="ty-child-main">
@@ -323,22 +331,17 @@ onBeforeUnmount(() => {
         </button>
         <button class="decline" @click="declineBoth">都不选</button>
       </div>
-      <div v-if="world" class="island-bar">
+      <div class="island-bar" ref="controls">
         <div class="ty-expression-grid" role="group" aria-label="我想说的话">
-          <button class="speak" @click="openWords"><Icon name="knowledge"/>我想说</button>
-          <button v-for="key in instantKeys" :key="key" :data-word="key" @click="express(key)">
-            <Icon :name="labels[key].icon"/>{{ labels[key].name }}
+          <button v-if="island" class="speak" @click="openWords"><Icon name="knowledge"/>我想说</button>
+          <button v-for="key in island ? instantKeys : expressionKeys" :key="key" :data-word="key"
+            type="button" :aria-pressed="selectedKey === key" @click="express(key)">
+            <Icon :name="labels[key].icon" :size="island ? 20 : 25"/> {{ labels[key].name }}
           </button>
           <RouterLink v-if="inWorld" to="/family/island?view=list" aria-current-value="false"><Icon name="list"/>清单</RouterLink>
-          <button v-else aria-label="结束，回家庭" @click="finish"><Icon name="home"/>回家庭</button>
+          <button v-else-if="world" aria-label="结束，回家庭" @click="finish"><Icon name="home"/>回家庭</button>
+          <button v-else-if="island" @click="express('change')"><Icon name="copy"/>换一个</button>
         </div>
-      </div>
-      <div v-else class="island-bar" ref="controls"><div class="ty-expression-grid" role="group" aria-label="我想说的话">
-        <button v-for="key in expressionKeys" :key="key" :data-word="key" type="button" :aria-pressed="selectedKey === key"
-          @click="express(key)">
-          <Icon :name="labels[key].icon" :size="25" /> {{ labels[key].name }}
-        </button>
-      </div>
       </div>
       <div :class="world && !inWorld ? ['voice-shade',{resting:paused}] : 'voice-flow'">
       <div ref="wordsPanel" :class="world && !inWorld ? 'voice-panel' : 'voice-flow'"
@@ -365,7 +368,7 @@ onBeforeUnmount(() => {
           <button v-for="words in sceneWords" :key="words" @click="choose(words)">{{words}}</button>
         </div>
         <div class="speak-options">
-          <button @click="express('change')"><Icon name="copy"/>换一个</button>
+          <button v-if="world" @click="express('change')"><Icon name="copy"/>换一个</button>
           <button v-for="item in vocabulary.slice(3)" :key="item.word" @click="choose(item.word)">
             <KitPicture v-if="item.image" :item="item.word==='喝水'?2:5"/><Icon v-else :name="item.icon || 'support'"/>{{ item.word }}
           </button>
@@ -528,7 +531,10 @@ onBeforeUnmount(() => {
     </main>
   </section>
 </template>
+<style src="./world.css"></style>
+<style src="./gameLandscape.css"></style>
 <style scoped>
+.screen-tip {position:fixed;inset:12px 10% auto;z-index:45;text-align:center;pointer-events:none;background:var(--card);padding:10px;border-radius:16px}
 .ty-child-head { border-bottom:1px solid var(--border) }
 .ty-child-main { padding-block-start:clamp(12px, 2.5vh, 26px) }
 .ty-child-main:has(.direct-choice) h1 { text-align:center; margin-block:6px 20px }
@@ -571,17 +577,10 @@ onBeforeUnmount(() => {
 .island-bar { position:sticky; top:0; padding-block:6px; background:var(--bg); z-index:8 }
 .ty-expression-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
 .ty-expression-grid button { justify-content:center; border-radius:14px; font-weight:550 }
-.ty-expression-grid [data-word="help"][aria-pressed="false"] { background:var(--primary); color:#fff; border-color:var(--primary) }
+.ty-child:not(.ty-explore,.ty-voyager) .ty-expression-grid [data-word="help"][aria-pressed="false"] { background:var(--primary); color:#fff; border-color:var(--primary) }
 .ty-expression-grid [data-word="pause"]:not([aria-pressed="true"]) { background:var(--warn-tint); border-color:var(--warn-line); color:var(--warn) }
 .ty-explore .ty-child-main { padding-block:14px calc(96px + env(safe-area-inset-bottom)) }
 .ty-explore .ty-child-main h1 { font-size:clamp(1.3rem, 4.5vw, 1.6rem); margin-bottom:6px }
-.ty-explore .island-bar {
-  position:fixed; inset:auto 0 0;
-  background:var(--card); padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--border);
-}
-.ty-explore .ty-expression-grid { max-width:850px; margin:auto; grid-template-columns:repeat(6, minmax(0,1fr)) }
-.ty-explore .ty-expression-grid button { min-height:48px; justify-content:center; padding:4px; gap:4px }
 .ty-child.ty-sailing .ty-child-main { width:100%; max-width:none; padding:0 0 calc(150px + env(safe-area-inset-bottom)) }
 .ty-sailing .ty-child-head {
   background:var(--card); max-width:none; padding:0 clamp(10px,3vw,44px);
@@ -602,12 +601,8 @@ onBeforeUnmount(() => {
 .ty-soft-rule { border:0; border-top:1px solid var(--border); margin:4px 0 }
 @media (max-width:760px) {
   .ty-explore .ty-child-main { padding:10px 12px calc(146px + env(safe-area-inset-bottom)) }
-  .ty-explore .ty-expression-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
-  .ty-explore .ty-expression-grid button { flex-direction:row; font-size:14px; }
-  .ty-explore .ty-expression-grid svg { width:16px }
 }
 @media (max-width:360px) {
-  .ty-explore .ty-expression-grid button { padding-inline:1px; gap:3px }
   .ty-child-head .ty-brand { gap:3px }
   .ty-child-head .ty-brand img { width:34px; height:34px }
   .ty-child-head button { font-size:14px }
@@ -616,42 +611,39 @@ onBeforeUnmount(() => {
   .ty-explore .ty-child-head { padding-block:0 }
   .ty-explore .ty-child-main { padding-top:4px }
   .ty-explore .ty-child-main h1 { margin-bottom:0; font-size:1.1rem }
-  .ty-explore .island-bar { padding-block:5px calc(5px + env(safe-area-inset-bottom)) }
-  .ty-explore .ty-expression-grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
-  .ty-explore .ty-expression-grid button { flex-direction:column; gap:0; font-size:13px }
 }
 .say-line {display:flex;align-items:center;gap:8px;min-width:0}
 .say-line p {flex:1;min-width:0}
 .ty-child .say-it {flex:none;padding:8px 12px;justify-content:center;font-size:1rem;background:var(--primary);color:white;border-radius:15px;min-height:48px}
 .show-choice {text-align:center;padding:10px}
 .ty-child .show-choice p {font-size:clamp(24px,5vw,46px)}
-.ty-child:not(.ty-voyager) .ty-expression-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-.ty-child:not(.ty-voyager) .ty-expression-grid button{padding-inline:3px;gap:4px;white-space:nowrap}
+.ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button{padding-inline:3px;gap:4px;white-space:nowrap}
 @media(max-width:600px){
-  .ty-child:not(.ty-voyager) .ty-expression-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  .ty-child:not(.ty-voyager) .ty-expression-grid button{font-size:14px}
-  .ty-child:not(.ty-voyager) .ty-expression-grid button svg{width:16px}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button{font-size:14px}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button svg{width:16px}
   .ty-child .say-it{font-size:14px;padding-inline:8px}
 }
 @media (max-height:480px) and (orientation:landscape) {
-  .ty-child:not(.ty-voyager) .ty-expression-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .ty-child:not(.ty-voyager) .ty-expression-grid button{font-size:14px;min-height:44px}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button{font-size:14px;min-height:44px}
   .ty-child:not(.ty-voyager) .ty-child-head{padding-block:2px}
   .ty-child-main:has(.word-strip) h1{font-size:1.1rem;margin:0}
   .word-strip p{margin:3px 0;padding:6px;min-height:40px;line-height:1.3;font-size:1.3rem}
 }
-@media(max-width:350px){.ty-child:not(.ty-voyager) .ty-expression-grid button[data-word=quiet] svg{display:none}}
+@media(max-width:350px){.ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button[data-word=quiet] svg{display:none}}
 .word-strip{position:sticky;z-index:7;background:var(--bg);padding-block:6px}
 .word-strip>p{margin:0;max-height:17dvh;overflow-y:auto}
-.ty-child:not(.ty-voyager) .ty-expression-grid button{flex-direction:row}
+.ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button{flex-direction:row}
 @media(max-width:600px) and (orientation:portrait){
-  .ty-child:not(.ty-voyager) .ty-expression-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .ty-child:not(.ty-voyager) .ty-expression-grid button{grid-column:span 2}
-  .ty-child:not(.ty-voyager) .ty-expression-grid button:nth-last-child(-n+2){grid-column:span 3}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button{grid-column:span 2}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button:nth-last-child(-n+2){grid-column:span 3}
 }
 @media(max-width:350px){
-  .ty-child:not(.ty-voyager) .ty-expression-grid button[data-word=quiet] svg{display:block}
-  .ty-child:not(.ty-voyager) .ty-expression-grid button{min-height:46px}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button[data-word=quiet] svg{display:block}
+  .ty-child:not(.ty-voyager,.ty-explore) .ty-expression-grid button{min-height:46px}
 }
 @media(max-height:490px) and (orientation:landscape){
   .word-strip>p{max-height:16dvh}

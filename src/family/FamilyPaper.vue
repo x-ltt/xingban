@@ -84,7 +84,7 @@ function print() { window.print(); }
     </article>
     <article v-if="method" class="ty-paper">
       <header>童屿同行 · 家里的办法 <time>{{ method.date }}</time></header>
-      <h2>{{ method.title }}</h2><p>{{ method.cue }}</p>
+      <h2>{{ method.title }}</h2><p v-if="method.cue !== method.title">{{ method.cue }}</p>
       <p>用之前核对今天的安排，给孩子留出选择和停下的机会。</p>
       <div class="ty-paper-write">今天要记住的事 <span></span></div>
     </article>

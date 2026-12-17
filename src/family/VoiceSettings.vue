@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,ref,watch} from 'vue';
-import {localVoices,readPreferences,roleList,roles,storeVoice,useFamilyVoice,type VoiceRole} from './familyVoice';
+import {chooseVoice,localVoices,readPreferences,roleList,roles,storeVoice,useFamilyVoice,type VoiceRole} from './familyVoice';
 import {archive,makeWork,type Work} from './play/works';
 import {getPromptLines} from './voiceLines';
 import type {FamilyData} from './model';
@@ -46,7 +46,7 @@ function apply(){
     <div class="ty-form-grid">
       <label>本机中文音色
         <select v-model="prefs[active].name" @focus="refresh">
-          <option value="">自动选择</option>
+          <option value="">自动选择{{ voices.length ? ' · ' + chooseVoice(voices, active, '') : '' }}</option>
           <option v-for="v in voices" :key="v.voiceURI" :value="v.name">{{v.name}}</option>
         </select>
       </label>

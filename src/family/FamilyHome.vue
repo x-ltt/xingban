@@ -51,17 +51,17 @@ const dateLabel = computed(() => {
       </ChoiceStarter>
       <div v-else class="welcome-copy">
         <time :datetime="date"><Icon name="clock" :size="16"/>{{ dateLabel }}</time>
-        <h1 tabindex="-1">今天，也一起慢慢来。</h1>
+        <h1 tabindex="-1">今天想做什么？</h1>
       </div>
     </header>
     <slot />
     <div class="front" :class="{'course-first':courseFirst}">
       <section class="tools" aria-label="情境沟通">
         <div class="tool-heading">
-          <h2 v-if="showStarter">家里常用的沟通工具</h2>
+          <h2 v-if="showStarter">常用工具</h2>
           <h2 v-else>{{ first==='express'?'想说什么，指给我看':'把今天的变化讲给孩子听' }}</h2>
           <RouterLink v-if="!minimal" to="/family/island" class="visit change">
-            <span class="scenery" aria-hidden="true"></span>去小岛玩 <Icon name="arrow" :size="16"/>
+            <span class="scenery" aria-hidden="true"></span>去小岛玩
           </RouterLink>
         </div>
         <p v-if="!showStarter" class="home-duration">{{ first==='express'?'用图和短句表达需要，也可以说不。':'写一句新安排，做成孩子能看、能回应的提示卡。' }}</p>
@@ -72,14 +72,7 @@ const dateLabel = computed(() => {
           <button class="routine" @click="$emit('daily')"><Icon name="home"/>做件日常小事</button>
           <button v-if="!minimal" class="note" @click="$emit('quick')"><Icon name="edit"/>记一句</button>
         </div>
-        <div class="quick-links">
-          <label class="ty-check"><input v-model="minimal" type="checkbox">今天只用卡片</label>
-          <button v-if="!minimal && !interrupted && !starterByDefault" class="ghost" :aria-expanded="opened" @click="opened=!opened">{{opened?'收起选择题':'让孩子选一选'}}</button>
-          <button v-if="!minimal" class="ghost" @click="$emit('words')">编辑常用表达</button>
-          <RouterLink v-if="!minimal" to="/family/island?view=list" class="home-secondary">生活清单</RouterLink>
-          <RouterLink v-if="!minimal" to="/family/studio" class="home-secondary">生活预演与作品夹</RouterLink>
-          <button v-if="!minimal && routine" class="ghost" @click="$emit('routine',routine)">再用清单 · {{routine.title}}</button>
-        </div>
+
         <!-- Keep the same space while the local family store is opening. -->
         <p v-if="!data && !minimal" class="home-duration intro-hint">{{ empty
           ? '先用一张临时卡。需要留下资料时，再设置成人口令。'
@@ -104,13 +97,13 @@ const dateLabel = computed(() => {
         <template v-else>
         <div class="home-today-copy">
           <h2>{{ activity.title }}</h2>
-          <p class="home-duration">{{ activity.minutes }}<span class="duration-extra"> · {{data?'可以和孩子一起做':'可以试试'}}</span></p>
+          <p class="home-duration">{{ activity.minutes }}</p>
           <div class="home-activity-peek">
             <h3>先看看前几步</h3>
             <ol class="home-step-list"><li v-for="step in activity.steps.slice(0, 3)" :key="step.n">{{ step.title }}</li></ol>
           </div>
           <div class="home-actions">
-            <RouterLink class="btn" :class="{primary:courseFirst}" :to="{path:'/family/courses',query:{code:activity.code}}">开始今天的活动 <Icon name="arrow" :size="16" /></RouterLink>
+            <RouterLink class="btn" :class="{primary:courseFirst}" :to="{path:'/family/courses',query:{code:activity.code}}">开始今天的活动</RouterLink>
             <RouterLink class="home-secondary" to="/family/courses">换个活动</RouterLink>
             <button v-if="priority" class="home-secondary" @click="showActivity=false">回到变化卡</button>
           </div>
@@ -127,21 +120,26 @@ const dateLabel = computed(() => {
           </template>
           <dl v-else class="home-observation-peek">
             <div><dt>留意</dt><dd>{{ plans.find(p => p.activity === activity.title)?.observable || (activity.code === 'C02-A01' ? '出门前，孩子选了什么？哪一步想自己做，哪一步需要帮忙？' : activity.observeItems[0]?.how || activity.goal) }}</dd></div>
-            <div><dt>怎么记</dt><dd>写下孩子怎么表达、你怎么回应。记得多少就写多少。</dd></div>
+            <div><dt>怎么记</dt><dd>记下孩子说了什么或做了什么，你是怎么回应的。</dd></div>
           </dl>
         </div>
         <div class="home-actions">
           <RouterLink class="home-secondary" to="/family/records">回看记录</RouterLink>
         </div>
       </section>
-      <section v-if="!minimal && pet" class="home-diandian">
-        <h2><Icon name="knowledge"/>认识点点</h2>
-        <ul class="home-diandian-uses">
-          <li><Icon name="record"/><div><strong>帮你记一句</strong><span>整理孩子的表达和大人的回应</span></div></li>
-          <li><Icon name="course"/><div><strong>找家里的办法</strong><span>看看相似情况下用过什么</span></div></li>
-        </ul>
-        <img class="home-diandian-art" src="/media/diandian-star.webp" alt="" width="116" height="116">
-        <button class="home-diandian-action" @click="$emit('assist')">找点点帮忙 <Icon name="arrow"/></button>
+      <section class="extras" aria-label="常用设置和清单">
+        <div class="quick-links">
+          <label class="ty-check"><input v-model="minimal" type="checkbox">今天只用卡片</label>
+          <button v-if="!minimal && !interrupted && !starterByDefault" class="ghost" :aria-expanded="opened" @click="opened=!opened">{{opened?'收起选择题':'让孩子选一选'}}</button>
+          <button v-if="!minimal" class="ghost" @click="$emit('words')">编辑常用表达</button>
+          <RouterLink v-if="!minimal" to="/family/island?view=list" class="home-secondary">生活清单</RouterLink>
+          <RouterLink v-if="!minimal" to="/family/studio" class="home-secondary">生活预演与作品夹</RouterLink>
+          <button v-if="!minimal && routine" class="ghost" @click="$emit('routine',routine)">再用清单 · {{routine.title}}</button>
+        </div>
+        <button v-if="!minimal && pet" class="ghost companion" @click="$emit('assist')">
+          <img src="/media/diandian-star.webp" alt="" width="32" height="32">
+          找点点帮忙
+        </button>
       </section>
     </div>
     <template v-if="!minimal">
@@ -153,14 +151,14 @@ const dateLabel = computed(() => {
         <div class="home-section home-plan">
           <div class="home-section-head">
             <div class="home-module-title"><span class="home-icon"><Icon name="plan"/></span><h2>孩子的支持计划</h2></div>
-            <RouterLink class="btn" aria-label="家庭支持计划" to="/family/plans" @click="$emit('plans')">打开计划 <Icon name="arrow" :size="16"/></RouterLink>
+            <RouterLink class="btn" aria-label="家庭支持计划" to="/family/plans" @click="$emit('plans')">打开计划</RouterLink>
           </div>
           <ul v-if="plans.length" class="home-stack">
             <li v-for="p in plans.slice(0,3)" :key="p.id"><RouterLink class="home-goal-link" to="/family/plans" @click="$emit('plans')">
               <div><strong>{{ p.title }}</strong><p>{{ p.observable }}</p></div><Icon name="arrow"/>
             </RouterLink></li>
           </ul>
-          <p v-else class="home-review-note">从一件常做的小事开始，选出想观察的步骤，再商量大人怎么帮忙。</p>
+          <p v-else class="home-review-note">选一件日常小事，约定在哪一步帮忙。</p>
           <div class="home-actions"><RouterLink class="home-secondary" to="/family/profile"><Icon name="profile"/>孩子档案与评估</RouterLink>
             <RouterLink class="home-secondary" to="/family/privacy"><Icon name="gear"/>家庭资料与备份</RouterLink></div>
         </div>
@@ -170,8 +168,8 @@ const dateLabel = computed(() => {
             <div><dt>生活记录</dt><dd>{{ data.events.length }} 条</dd></div>
             <div><dt>其中正式观察</dt><dd>{{ data.observations.length }} 条</dd></div>
           </dl>
-          <p v-else class="home-review-note">记录后，可以对照不同场景下的帮助，也可以整理一页家庭摘要。</p>
-          <div class="home-actions"><RouterLink class="btn primary" to="/family/review">生活回顾 <Icon name="arrow" :size="16"/></RouterLink>
+          <p v-else class="home-review-note">这里可以对照过去的记录，整理一页家庭摘要。</p>
+          <div class="home-actions"><RouterLink class="btn primary" to="/family/review">生活回顾</RouterLink>
             <RouterLink class="home-secondary" to="/family/handoff">准备交接卡</RouterLink></div>
         </div>
       </section>
@@ -189,7 +187,7 @@ const dateLabel = computed(() => {
       </section>
       <div class="home-more">
         <RouterLink class="home-secondary" to="/family/knowledge"><Icon name="knowledge"/>科普与交流</RouterLink>
-        <RouterLink class="home-secondary" to="/demo">打开合成演示 <Icon name="arrow" :size="16"/></RouterLink>
+        <RouterLink class="home-secondary" to="/demo">打开合成演示</RouterLink>
       </div>
     </template>
   </div>
@@ -235,8 +233,6 @@ const dateLabel = computed(() => {
 .home-dashboard .home-observation-notes { border:0; padding:0; margin:10px 0 6px }
 .home-dashboard .home-observation-peek { gap:9px }
 .home-dashboard .home-observation .home-icon { background:var(--primary-tint) }
-.home-dashboard .home-diandian { background:transparent; border:1px solid var(--border) }
-.home-dashboard .home-diandian-uses { gap:14px }
 .home-dashboard .home-today-art { margin:0; border-radius:0 var(--r-md) var(--r-md) 0 }
 .home-dashboard .home-today h2 { font-size:clamp(1.2rem, 2vw, 1.5rem) }
 .home-dashboard .home-observation h2 { font-size:1.22rem }
@@ -259,7 +255,7 @@ const dateLabel = computed(() => {
 @media (max-width:360px) {
   .ty-welcome { padding:12px }
   .ty-welcome .coast { width:51%; height:112px }
-  .ty-welcome time { font-size:13px }
+  .ty-welcome time { font-size:14px }
   .ty-welcome:not(.start-here) .coast { width:37% }
 }
 .front { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:var(--sp-4); margin-block-end:var(--sp-4); }
@@ -271,38 +267,60 @@ const dateLabel = computed(() => {
 .home-dashboard .change-lines { margin-block:8px 12px }
 .home-dashboard .change-lines p { display:inline; line-height:1.7 }
 .home-dashboard .home-review-note { margin-block:10px; line-height:1.7 }
-.home-dashboard .home-diandian-uses { margin:0 }
 .home-dashboard .home-activity-peek { margin-block:10px }
 .home-dashboard .home-secondary { font-weight:550; }
-@media(max-width:355px) { .duration-extra { display:none } }
 .home-dashboard .home-step-list li { max-width:100% }
 .tools { grid-column:1/-1; min-width:0 }
 .tool-heading { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; justify-content:space-between }
 .tool-heading h2 { font-size:1.24rem; line-height:1.4 }
 .visit { display:inline-flex; align-items:center; gap:5px; min-height:46px; font-weight:650 }
 .visit span { width:58px }
-.quick-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 18px; margin-top:4px }
+.quick-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 18px; margin-top:0 }
 .quick-links button { font-size:var(--fs-sm); padding:3px; overflow-wrap:anywhere }
-.tools .ty-check { margin:0; font-size:var(--fs-sm); min-height:44px }
-.tools .intro-hint { margin:0 0 4px; color:var(--fg-soft); font-size:var(--fs-sm) }
-.shortcuts { display:grid; gap:12px; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:8px }
+.extras .ty-check { margin:0; font-size:var(--fs-sm); min-height:44px }
+.tools .intro-hint { margin:10px 0 4px; color:var(--fg-soft); font-size:var(--fs-sm); text-wrap:pretty }
+.shortcuts {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:8px;
+  gap:1px;
+  padding:1px;
+  border-radius:var(--r-md);
+  background:var(--border);
+}
 .simple .shortcuts { grid-template-columns:repeat(3,minmax(0,1fr)) }
 .shortcuts button {
-  justify-content:center; padding:10px 6px; min-height:70px;
-  font-size:var(--fs-body); font-weight:600;
-  border-radius:16px; border-color:var(--border); background:var(--card);
+  justify-content:center;
+  padding:10px 6px;
+  min-height:62px;
+  font-size:var(--fs-body);
+  font-weight:600;
+  border:0;
+  border-radius:0;
+  background:var(--card);
 }
-.shortcuts button:hover { border-color:var(--primary-line) }
-.shortcuts button.primary {background:#295941;color:#fff;border-color:#295941}
-.shortcuts button.primary:hover {background:#204832}
-.shortcuts .change { --chip:#f9e9d1; --ink:#935429 }
-.shortcuts .speak { --chip:#e0eee0; --ink:#2d6647 }
-.shortcuts .routine { --chip:#e0eff1; --ink:#366475 }
-.shortcuts .note { --chip:#fbe6dd; --ink:#904d37 }
-.shortcuts button svg { color:var(--ink); background:var(--chip); border-radius:12px; width:38px; height:38px; padding:8px }
+.shortcuts button:first-child { border-radius:var(--r-md) 0 0 var(--r-md) }
+.shortcuts button:last-child { border-radius:0 var(--r-md) var(--r-md) 0 }
+.shortcuts button:hover { background:var(--primary-tint) }
+.shortcuts button:focus-visible { position:relative; z-index:1 }
+.shortcuts button.primary { background:var(--primary); color:white }
+.shortcuts button.primary:hover { background:var(--primary-strong) }
+.shortcuts button svg { width:22px; height:22px; color:var(--primary) }
+.shortcuts button.primary svg { color:inherit }
+.extras {
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 24px;
+  justify-content:space-between;
+  align-items:center;
+  padding:4px 0;
+}
+.extras .companion { display:inline-flex; align-items:center; gap:6px; padding:0 4px }
+.extras .quick-links a { min-height:44px; display:inline-flex; align-items:center }
 .course-first .home-today {grid-row:1;grid-column:1}
 .course-first .home-observation {grid-row:1;grid-column:2}
-.front > .home-diandian { grid-column:1/-1 }
+
 .scenes { display:flex; align-items:center; gap:8px 20px; flex-wrap:wrap; margin-block:0 16px; padding:8px }
 .scenes h2 { font-size:1rem }
 .scenes a { max-width:100%; text-decoration:underline; text-underline-offset:4px; }
@@ -314,10 +332,13 @@ const dateLabel = computed(() => {
   .visit { font-size:.9rem; gap:3px }
   .visit span { width:44px }
   .quick-links { gap:0 12px; justify-content:space-between }
-  .shortcuts,.simple .shortcuts { grid-template-columns:1fr 1fr; gap:8px; margin-top:5px }
-  .simple .shortcuts button:last-child { grid-column:1/-1 }
-  .shortcuts button { font-size:max(.94rem,var(--fs-sm)); min-height:58px; padding:8px 4px; border-radius:14px }
-  .shortcuts button svg { width:33px; height:33px; padding:7px }
+  .shortcuts,.simple .shortcuts { grid-template-columns:1fr 1fr; margin-top:5px }
+  .shortcuts button { font-size:max(.94rem,var(--fs-sm)); min-height:56px; padding:8px 4px }
+  .shortcuts button:first-child { border-radius:var(--r-md) 0 0 }
+  .shortcuts button:nth-child(2) { border-radius:0 var(--r-md) 0 0 }
+  .shortcuts button:nth-child(3) { border-radius:0 0 0 var(--r-md) }
+  .shortcuts button:last-child { border-radius:0 0 var(--r-md) }
+  .simple .shortcuts button:last-child { grid-column:1/-1; border-radius:0 0 var(--r-md) var(--r-md) }
   .home-dashboard .home-today { min-height:0 }
 }
 @media (max-width:500px) {
@@ -328,7 +349,7 @@ const dateLabel = computed(() => {
   .home-dashboard .home-duration { font-size:13px }
   .home-dashboard .home-actions { gap:4px 8px }
   .home-dashboard .home-actions .btn { padding-inline:8px; font-size:14px }
-  .home-today .home-secondary { font-size:13px }
+  .home-today .home-secondary { font-size:14px }
   .home-today .btn svg { display:none }
   .home-dashboard .home-today h2 { font-size:20px }
   .home-today .home-duration { line-height:1.4 }

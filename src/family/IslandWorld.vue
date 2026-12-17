@@ -19,6 +19,7 @@ const mode=defineModel<PlayMode>('mode',{required:true});
 const router=useRouter();
 const message=ref('');
 const settings=ref(false);
+const showLabels = ref(true);
 const settingsButton=ref<HTMLButtonElement>();
 const overlay=ref(false);
 const modal=computed(()=>settings.value||overlay.value);
@@ -66,7 +67,7 @@ watch(()=>props.scene,()=>{overlay.value=settings.value=false;message.value='';g
         <IslandMap v-if="scene==='map'" :mode="mode" :pet="visiblePet" :origin="origin" :inactive="inactive||modal" interrupted="" :voyage="voyage"/>
         <PackingDesk v-else-if="scene==='desk'" :mode="mode" :bag="bag" :inactive="inactive||settings" @overlay="overlay=$event"
           @hint="message=$event" @share="emit('share',$event)"/>
-        <IslandScene v-else :key="scene" :scene="scene" :mode="mode" :pet="visiblePet" :inactive="inactive||settings"
+        <IslandScene :show-labels="showLabels" v-else :key="scene" :scene="scene" :mode="mode" :pet="visiblePet" :inactive="inactive||settings"
           @overlay="overlay=$event" @hint="message=$event" @desk="router.push(to('desk'))" @practice="emit('practice',$event)" @pause="emit('pause')"/>
       </div>
       <div class="world-bubble" v-if="scene!=='map'&&!modal" aria-live="polite">
@@ -76,6 +77,7 @@ watch(()=>props.scene,()=>{overlay.value=settings.value=false;message.value='';g
         <button v-if="example" :aria-description="example.option.phrase" @click="emit('practice',example.option.phrase)">{{voyage?.title}} · 试一试</button>
       </div>
       <WorldSheet v-if="settings" title="怎样玩更舒服？" :return-focus="settingsButton" @close="settings=false">
+        <label class="ty-check"><input type="checkbox" v-model="showLabels">在物品旁显示文字</label>
         <div class="world-options">
           <button v-for="m in modes" :key="m.id" :aria-pressed="mode===m.id" @click="chooseMode(m.id)">
             <span>{{m.name}}<small>{{m.description}}</small></span>
@@ -117,4 +119,3 @@ watch(()=>props.scene,()=>{overlay.value=settings.value=false;message.value='';g
     </template>
   </div>
 </template>
-<style src="./world.css"></style>

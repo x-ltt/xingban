@@ -55,6 +55,10 @@ test('T35 真实服务线程更新失败保留旧包与资料，随后切换更�
   const requests: { phase: string; path: string; status: number }[] = [];
   const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
+    if (url.pathname === '/index.html') {
+      response.writeHead(307, { Location: '/' }).end();
+      return;
+    }
     const path = url.pathname === '/' ? '/index.html' : url.pathname;
     const original = path.startsWith('/assets/') ? '/assets/' + (decodeAsset.get(path.slice(8)) ?? path.slice(8)) : path;
     const file = resolve(directory, '.' + original);
@@ -78,6 +82,9 @@ test('T35 真实服务线程更新失败保留旧包与资料，随后切换更�
   const port = (server.address() as { port: number }).port;
   const start = `http://127.0.0.1:${port}/#/family`;
   try {
+    const entry = await page.request.get(new URL('/index.html', start).href, { maxRedirects: 0 });
+    expect(entry.status()).toBe(307);
+    expect(entry.headers().location).toBe('/');
     await page.goto(start);
     await expect(page.getByRole('link', { name: '查看离线和版本状态' })).toHaveText('可断网使用');
     await page.getByRole('button', { name: '记一句', exact: true }).click();

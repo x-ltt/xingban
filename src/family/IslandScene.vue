@@ -4,11 +4,13 @@ import { scenes, talks, conversation, type Action, type Conversation, type Desti
 import { noMotion, type PlayMode } from './world';
 import WorldSheet from './WorldSheet.vue';
 import Icon from '../ui/Icon.vue';
-const props=defineProps<{scene:Destination;mode:PlayMode;inactive:boolean;pet:boolean}>();
+const props=defineProps<{scene:Destination;showLabels:boolean;mode:PlayMode;inactive:boolean;pet:boolean}>();
 const emit=defineEmits<{practice:[string];pause:[];desk:[];overlay:[boolean];hint:[string]}>();
 const current=computed(()=>scenes[props.scene]);
 const dialog=ref<Conversation>();
 const selected=ref('');
+const basket = ref('');
+const goods = { apple:'苹果', orange:'橙子', plain:'原味牛奶' };
 const far=ref(false);
 const ball=ref<HTMLElement>();
 const particle=ref<HTMLElement>();
@@ -100,9 +102,9 @@ function act(action:Action){
     case 'direction':dialog.value={title:'老师指向走廊',line:'沿着走廊向前走，尽头左转。',choices:[['知道了','close'],['一起去好吗？','accompany']]};break;
     case 'accompany':emit('hint','老师说「好，我和你一起走。」');break;
     case 'apple':case 'orange':case 'plain':
-      selected.value={apple:'苹果',orange:'橙子',plain:'原味牛奶'}[action];
+      selected.value = goods[action];
       dialog.value={title:'店员说',line:'你选的是'+selected.value+'，要这个吗？',choices:[['就要这个','buy'],['换一个','clerk'],['不买了','leave']]};break;
-    case 'buy':emit('hint','选好了，今天带走'+selected.value+'。');break;
+    case 'buy':basket.value = selected.value;emit('hint','选好了，今天带走'+selected.value+'。');break;
     case 'later':dialog.value=conversation('sold');break;
     case 'leave':emit('hint','好，想离开也可以。');break;
   }
@@ -111,8 +113,12 @@ function act(action:Action){
 <template>
   <div class="scene-spots" :inert="!!dialog">
     <button v-for="spot in current.spots" :key="spot.action" class="hotspot"
+      :aria-label="spot.label" :data-action="spot.action" :class="{ marker: !showLabels }"
       :style="{left:spot.x+'%',top:spot.y+'%'}" @click="act(spot.action)">
       <span><Icon :name="spot.icon" :size="17"/>{{spot.label}}</span>
+    </button>
+    <button v-if="basket" class="basket" :aria-label="'放回'+basket" @click="basket='';emit('hint','放回去了。')">
+      <Icon name="bag"/> {{basket}} · 放回
     </button>
     <i v-if="scene==='rest'||scene==='home'" ref="particle" :class="scene==='home'?'watering':'pond'" aria-hidden="true"></i>
     <button v-if="scene==='rest'" class="invite" @click="act('ask')">邀请家人</button>
@@ -133,6 +139,12 @@ function act(action:Action){
 .hotspot span::before,.hotspot span::after {content:'';position:absolute;left:50%;translate:-50%;width:.82em;height:.82em}
 .hotspot span::before {top:-.38em;rotate:45deg;background:#fffdf4;border-radius:2px}
 .hotspot span::after {top:-1.75em;background:#fff7a2;border:2px solid #fffdf4;box-shadow:0 0 0 4px #623c1655;border-radius:50%}
+.scene-spots .basket {left:50%;top:89%;flex-direction:row;gap:6px;background:#fff8df;color:#214838;padding:6px 13px;border-radius:12px}
+.scene-spots [data-action="clerk"] {height:62%;margin-top:-23cqh}
+.scene-spots [data-action="fruit"], .scene-spots [data-action="milk"] {width:30%;height:43%;margin-top:-14cqh}
+.hotspot.marker:not(:focus-visible) span {font-size:0;width:22px;height:22px;border-radius:50%;background:#fff5bc;border:4px solid white;box-shadow:0 0 0 4px #51421655}
+.hotspot.marker:not(:focus-visible) :is(svg),.hotspot.marker:not(:focus-visible) span::before,.hotspot.marker:not(:focus-visible) span::after {display:none}
+.hotspot:active span {background:#ffecab}
 .hotspot:hover span,.hotspot:focus-visible span {background:#ffecab}
 .scene-spots .invite {position:absolute;left:52%;top:49%;min-height:44px}
 .scene-spots .beach-ball {left:41%;top:70%;width:max(8%,44px);aspect-ratio:1;filter:drop-shadow(0 5px 2px #64492f44);border-radius:50%;touch-action:none;cursor:grab}
