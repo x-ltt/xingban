@@ -191,7 +191,7 @@ const quietMode = computed(() => soundChoice.value === 'quiet');
   <header class="kid-head">
     <BackButton to="/child-space" aria-label="回小城，返回儿童首页">回小城</BackButton>
     <div class="kid-progress" :aria-label="`第 ${step + 1} 步，共 ${steps.length} 步`">
-      <span v-for="(s, i) in steps" :key="i" class="dot" :class="{ on: i === step, done: i < step }" />
+      <span v-for="(_, i) in steps" :key="i" class="dot" :class="{ on: i === step, done: i < step }" />
     </div>
     <button
       v-if="isTurn"

@@ -26,7 +26,7 @@ import {
   APP_VERSION, CONTRASTS, DENSITIES, FOCUS_RINGS, PALETTES, PET_DOCKS, PET_SIZES,
   REMINDER_OPTIONS, REMINDER_SNOOZE_MINUTES, SETTINGS_SECTIONS, SETTING_LABELS,
   STARTUP_PAGES, TOUCH_TARGETS, buildDiagnostics, describeSetting, diffFromDefaults,
-  formatBytes, measureStorage, minutesText, normalizeSettings, searchSettings,
+  formatBytes, measureStorage, normalizeSettings, searchSettings,
   type PrefKey, type StorageUsage,
 } from '../lib/settings';
 

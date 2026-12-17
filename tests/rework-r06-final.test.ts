@@ -8,7 +8,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
-import type { Observation, ObservationStepRecord, ReportSnapshot } from '../src/data/demo';
+import type { Observation, ObservationStepRecord } from '../src/data/demo';
 
 function makeStorage() {
   const map = new Map<string, string>();

@@ -2,7 +2,7 @@
  * 仓库状态测试（R01 保存失败语义 / R03 结构化调整）。
  * 使用可控的失败存储，不弱化断言。
  */
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import type { PlanAdjustment } from '../src/data/demo';
 

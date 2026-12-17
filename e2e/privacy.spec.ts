@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { adultPassword, backupPassword, evidence, fresh, home, prepareOffline, publicBase, saveEvidence, setupAdult, shot, unlock, wordsToCard } from './helpers';
+import { adultPassword, backupPassword, evidence, fresh, home, prepareOffline, publicBase, saveEvidence, setupAdult, shot, unlock } from './helpers';
 import { readFileSync } from 'node:fs';
 
 test('T30 T36 T37 T40 T41 仓库密文、跨标签锁、回退防泄露、事务失败与删除', async ({ page, context }, info) => {

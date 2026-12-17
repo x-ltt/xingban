@@ -1,22 +1,8 @@
-/**
- * 演示状态仓库。
- *
- * 全部状态保存在独立命名空间 'xingban.candidate.v1' 下，只写 localStorage，
- * 不接触现用平台的任何数据；刷新后可继续。
- *
- * 事务一致性（复核 01 R01 + 复核 03 R10）：
- * 关键写入（形成报告、应用计划调整、保存观察）采用"先算后写、写成功才提交内存"的顺序：
- *   1. 先在内存副本上构建新状态，序列化；
- *   2. 尝试写入存储；
- *   3. 只有写入成功，才把新状态提交为当前状态；
- *   4. 写入失败时内存完全不变（不是"先改再回滚"），pending 保存的是**可重试的当前合法状态**，
- *      而不是包含未生效新版本的快照——因此重试不会把已宣布失败的内容写进磁盘。
- * 这样刷新后不会出现幽灵版本或假成功。
- */
+// 演示数据先写入独立存储，成功后再更新界面。失败时保留待重试的快照。
 import { defineStore } from 'pinia';
 import {
-  DEMO_ASSESSMENT, DEMO_CHILD, DEMO_COLLAB_MEMBERS, DEMO_PLAN_ID, DEMO_PLAN_V1,
-  PACKING_STEPS_V1, PACKING_STEPS_V2, type Assessment, type Child, type CollabFeedback, type CollabMember,
+  DEMO_CHILD, DEMO_PLAN_ID,
+  PACKING_STEPS_V1, PACKING_STEPS_V2, type Assessment, type Child, type CollabFeedback,
   type Observation, type PlanAdjustment, type PlanVersion, type ReportSnapshot,
   type ActivitySession, type ToolResult,
 } from '../data/demo';
@@ -24,127 +10,18 @@ import { KINDL_TOOL_ID, canRecordToolResult, hasAssessmentResult, toolById } fro
 import { kindlFormForAge, scoreKindl } from '../data/kindl';
 import { FAMILY_FINDING_PREFIX, familyObservationById } from '../data/familyObservations';
 import { buildRecentStatus } from '../lib/recentStatus';
-import { DEFAULT_SETTINGS, normalizeSettings, type SettingsPrefs } from '../lib/settings';
-import { emptyTown, type TownState } from '../data/town';
-import { emptyCaregiver, type CaregiverState } from '../data/caregiver';
+import { type TownState } from '../data/town';
+import { type CaregiverState } from '../data/caregiver';
 import { activitiesForGoal, assessmentGoalChoices, goalEdits, updatedSupportGoal, validSupportGoal, type SupportGoalEdits } from '../lib/supportPlan';
 
-const NS = 'xingban.candidate.v1';
-const NS_CORRUPT = 'xingban.candidate.v1.corrupt';
-
-export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
+import { NS, NS_CORRUPT, emptyState, load, pureOf, type SaveState, type Persisted } from './demoStorage';
+export type { SaveState, SaveStatus } from './demoStorage';
 
 export interface EnteredToolResult {
   date: string;
   source: string;
   summary: string;
   values: ToolResult['values'];
-}
-
-export interface SaveState {
-  status: SaveStatus;
-  savedAt: string | null;
-  error: string | null;
-  /** 失败时保留"可重试的当前合法状态"序列化内容 */
-  pending: string | null;
-  corruptFound: boolean;
-  /** 损坏原文的备份是否也写入失败（此时不得覆盖原值） */
-  corruptBackupFailed: boolean;
-}
-
-interface Persisted {
-  version: 1;
-  childId: string;
-  assessment: Assessment;
-  planVersions: PlanVersion[];
-  currentPlanVersion: number;
-  observations: Observation[];
-  reports: ReportSnapshot[];
-  adjustments: PlanAdjustment[];
-  sessions: ActivitySession[];
-  collabMembers: CollabMember[];
-  collabFeedback: CollabFeedback[];
-  /** Selected tools (batch 2, part 4): interest only, NOT a completed assessment. */
-  selectedTools: string[];
-  /** When the selection last changed; used for report selection snapshots. */
-  toolsChosenAt: string | null;
-  assessmentDrafts: Record<string, Record<string, number>>;
-  town: TownState;
-  caregiver: CaregiverState;
-  /**
-   * 本机偏好。形状、默认值与归一化集中在 lib/settings.ts：
-   * 新增设置只需在那里加字段，旧数据缺字段时由 normalizeSettings 补齐，
-   * 不因为缺一个字段就把整份演示数据当成损坏。
-   */
-  prefs: SettingsPrefs;
-  visited: Record<string, boolean>;
-}
-
-function emptyState(): Persisted {
-  return {
-    version: 1,
-    childId: DEMO_CHILD.id,
-    assessment: JSON.parse(JSON.stringify(DEMO_ASSESSMENT)),
-    planVersions: [JSON.parse(JSON.stringify(DEMO_PLAN_V1))],
-    currentPlanVersion: 1,
-    observations: [],
-    reports: [],
-    adjustments: [],
-    sessions: [],
-    collabMembers: JSON.parse(JSON.stringify(DEMO_COLLAB_MEMBERS)),
-    collabFeedback: [],
-    selectedTools: [],
-    toolsChosenAt: null,
-    assessmentDrafts: {},
-    town: emptyTown(),
-    caregiver: emptyCaregiver(),
-    prefs: { ...DEFAULT_SETTINGS },
-    visited: {},
-  };
-}
-
-interface LoadResult {
-  state: Persisted;
-  corrupt: boolean;
-  corruptRaw: string | null;
-  error: string | null;
-}
-
-function load(): LoadResult {
-  let raw: string | null = null;
-  try {
-    raw = localStorage.getItem(NS);
-  } catch (e) {
-    return { state: emptyState(), corrupt: false, corruptRaw: null, error: '浏览器不允许读取本地存储：' + (e as Error).message };
-  }
-  if (!raw) return { state: emptyState(), corrupt: false, corruptRaw: null, error: null };
-
-  try {
-    const parsed = JSON.parse(raw) as Persisted;
-    if (parsed.version !== 1) {
-      return { state: emptyState(), corrupt: true, corruptRaw: raw, error: '本地演示数据版本不匹配。' };
-    }
-    const base = emptyState();
-    return {
-      state: {
-        ...base,
-        ...parsed,
-        prefs: normalizeSettings(parsed.prefs),
-        town: { ...base.town, ...parsed.town, support: { ...base.town.support, ...parsed.town?.support } },
-        caregiver: { ...base.caregiver, ...parsed.caregiver },
-        visited: { ...(parsed.visited || {}) },
-      },
-      corrupt: false, corruptRaw: null, error: null,
-    };
-  } catch (e) {
-    return { state: emptyState(), corrupt: true, corruptRaw: raw, error: '本地演示数据无法解析：' + (e as Error).message };
-  }
-}
-
-/** 从 $state 取出纯数据（不含 saveState） */
-function pureOf(state: Persisted & { saveState: SaveState }): Persisted {
-  const { saveState: _ignored, ...rest } = state;
-  return JSON.parse(JSON.stringify(rest)) as Persisted;
 }
 
 let saveTimer: number | null = null;
@@ -224,19 +101,19 @@ export const useDemo = defineStore('demo', {
 
   actions: {
     saveTown(patch: Partial<TownState>): boolean {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.town = { ...next.town, ...JSON.parse(JSON.stringify(patch)) };
       return this.commit(next);
     },
 
     saveCaregiver(patch: Partial<CaregiverState>): boolean {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.caregiver = { ...next.caregiver, ...JSON.parse(JSON.stringify(patch)) };
       return this.commit(next);
     },
 
     serialize(): string {
-      return JSON.stringify(pureOf(this.$state as Persisted & { saveState: SaveState }));
+      return JSON.stringify(pureOf(this.$state));
     },
 
     /**
@@ -277,7 +154,7 @@ export const useDemo = defineStore('demo', {
 
     /** 以当前内存状态作为候选提交（普通编辑路径） */
     writeNow(): boolean {
-      return this.commit(pureOf(this.$state as Persisted & { saveState: SaveState }));
+      return this.commit(pureOf(this.$state));
     },
 
     persist() {
@@ -357,7 +234,7 @@ export const useDemo = defineStore('demo', {
     // ---------- 观察 ----------
     /** 事务式保存观察：写入成功才进入列表 */
     saveObservation(obs: Observation): boolean {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       const idx = next.observations.findIndex((o) => o.id === obs.id);
       if (idx >= 0) next.observations[idx] = JSON.parse(JSON.stringify(obs));
       else next.observations.push(JSON.parse(JSON.stringify(obs)));
@@ -372,12 +249,12 @@ export const useDemo = defineStore('demo', {
 
     // ---------- 会话 ----------
     startSession(s: ActivitySession) {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.sessions.push(JSON.parse(JSON.stringify(s)));
       this.commit(next);
     },
     updateSession(id: string, patch: Partial<ActivitySession>) {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       const s = next.sessions.find((x) => x.id === id);
       if (s) Object.assign(s, patch);
       this.commit(next);
@@ -392,7 +269,7 @@ export const useDemo = defineStore('demo', {
      * 写入失败时内存完全不变：新报告不进内存，旧报告的 superseded 也不会被改。
      */
     addReport(r: ReportSnapshot): boolean {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       for (const old of next.reports) {
         if (old.kind === r.kind && old.childId === r.childId && old.status === 'formed') {
           old.status = 'superseded';
@@ -535,7 +412,7 @@ export const useDemo = defineStore('demo', {
         };
       }
 
-      // 复核 05 · 4：报告引用与观察引用分别校验，不能把 observation id 当 reportId 查
+      // 报告引用与观察引用分别校验，不能把 observation id 当 reportId 查
       if (adj.basedOnReportId && !adj.basedOnReportId.startsWith('（')) {
         if (!this.reports.some((r) => r.id === adj.basedOnReportId)) {
           return { ok: false, reason: '引用的回顾报告不存在，不能据此调整。请重新形成 R3 或改选依据。' };
@@ -547,7 +424,7 @@ export const useDemo = defineStore('demo', {
         }
       }
 
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       const base = next.planVersions.find((p) => p.version === next.currentPlanVersion)
         || next.planVersions[next.planVersions.length - 1];
       const nextVersion = Math.max(...next.planVersions.map((p) => p.version)) + 1;
@@ -602,7 +479,7 @@ export const useDemo = defineStore('demo', {
 
     // ---------- 协作 ----------
     addCollabFeedback(f: CollabFeedback) {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.collabFeedback.push(JSON.parse(JSON.stringify(f)));
       this.commit(next);
     },
@@ -616,7 +493,7 @@ export const useDemo = defineStore('demo', {
      * 只改变"我想了解/想用哪些工具"，不产生测评结果，也不删除既有结果或报告。
      */
     toggleTool(toolId: string): boolean {
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       const has = next.selectedTools.includes(toolId);
       next.selectedTools = has
         ? next.selectedTools.filter((t) => t !== toolId)
@@ -632,7 +509,7 @@ export const useDemo = defineStore('demo', {
       const form = kindlFormForAge(this.child.age);
       const isKindl = form?.id === formId;
       if (!isKindl && !familyObservationById(formId)) return false;
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.assessmentDrafts[formId] = { ...answers };
       if (isKindl && !next.selectedTools.includes(KINDL_TOOL_ID)) {
         next.selectedTools.push(KINDL_TOOL_ID);
@@ -652,7 +529,7 @@ export const useDemo = defineStore('demo', {
 
       const date = new Intl.DateTimeFormat('sv-SE').format(new Date());
       const id = FAMILY_FINDING_PREFIX + form.id;
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.assessment.findings = [
         ...next.assessment.findings.filter((finding) => finding.id !== id),
         { id, domain: form.domain, statement: notes.join('\n'), status: 'known', sources: ['家长日常观察 · ' + date] },
@@ -675,7 +552,7 @@ export const useDemo = defineStore('demo', {
         || values.some(({ label, value }) => !label || !value)
         || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry.date) return false;
 
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.assessment.toolResults.push({
         id: 'entered-' + crypto.randomUUID(),
         toolId: tool.id,
@@ -727,7 +604,7 @@ export const useDemo = defineStore('demo', {
         values,
         note: '分数越高，表示家长报告的生活体验越好。',
       };
-      const next = pureOf(this.$state as Persisted & { saveState: SaveState });
+      const next = pureOf(this.$state);
       next.assessment.toolResults.push(result);
       next.assessment.version += 1;
       next.assessment.dataCutoff = filledAt;

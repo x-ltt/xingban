@@ -31,7 +31,7 @@ function replayFrozenSources() {
     for (const file of ['package.json', 'tsconfig.json']) copyFileSync(file, join(dir, file));
     if (kind === 'scene') cpSync('node_modules/zod', join(dir, 'node_modules/zod'), { recursive: true });
     cpSync('src/family', join(dir, 'src/family'), { recursive: true });
-    for (const file of ['cards.ts', 'quickNote.ts']) {
+    for (const file of ['cards.ts', 'quickNote.ts', 'QuickNoteForm.vue']) {
       copyFileSync('evaluation/history/ac63ec8/' + file + '.txt', join(dir, 'src/family', file));
     }
     if (kind === 'notes') {

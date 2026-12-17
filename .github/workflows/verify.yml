@@ -26,6 +26,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Check PowerShell and Python syntax
+        shell: pwsh
+        run: |
+          git -c core.quotePath=false ls-files '*.ps1' | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $_).Path, [ref]$null, [ref]$errors)
+            if ($errors) { throw ($errors -join [Environment]::NewLine) }
+          }
+          python -m compileall -q evaluation
       - run: npm ci
       - run: npx playwright install --only-shell chromium
       - run: npx playwright install webkit

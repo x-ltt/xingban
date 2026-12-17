@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
-import type { PlanAdjustment, ReportSnapshot, Observation } from '../src/data/demo';
+import type { PlanAdjustment, Observation } from '../src/data/demo';
 
 function makeStorage() {
   const map = new Map<string, string>();

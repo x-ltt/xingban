@@ -1,12 +1,23 @@
+src/**/*.json text eol=lf
+*.ts text eol=lf
+*.mts text eol=lf
+*.vue text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.yml text eol=lf
+package.json text eol=lf
+tsconfig.json text eol=lf
+.prettierrc.json text eol=lf
+README.md text eol=lf
+CONTRIBUTING.md text eol=lf
+docs/guide.md text eol=lf
+docs/architecture.md text eol=lf
+.github/**/*.md text eol=lf
+.github/*.md text eol=lf
+
 # The independent reports hash original bytes, including line endings.
-src/family/quickNote.ts text eol=lf
-src/family/noteSteps.ts text eol=lf
-src/family/noteLanguage.ts text eol=lf
-src/family/actionWeights.ts text eol=lf
-src/family/QuickNoteForm.vue text eol=lf
-evaluation/train-note.mjs text eol=lf
-evaluation/note-blind.mjs text eol=lf
-tests/quicknote.test.ts text eol=lf
 docs/quicknote-blind/runs/** -text
 docs/quicknote-blind/sealed/** -text
 docs/quicknote-blind/baseline/*.txt -text
@@ -15,24 +26,7 @@ docs/acceptance/fixtures/*.json -text
 docs/upgrade/independent/*.json -text
 docs/upgrade/holdout/*.json -text
 docs/upgrade/final-blind/*.json -text
-evaluation/note-release.mjs text eol=lf
-tests/note-context.test.ts text eol=lf
 docs/quicknote-blind/protocol-*.json text eol=lf
 docs/acceptance/fixtures/frozen-hashes.json whitespace=cr-at-eol
-evaluation/scene-study.mjs text eol=lf
-src/family/cards.ts text eol=lf
-src/family/changeLanguage.ts text eol=lf
 docs/field-study-20261213/** -text
-
 evaluation/history/ac63ec8/** -text
-src/family/language/*.ts text eol=lf
-
-# Keep the reviewed formatting scope identical on Windows and Unix.
-src/family/familyVoice.ts text eol=lf
-src/family/useRemoval.ts text eol=lf
-src/family/gameLandscape.css text eol=lf
-tests/voice-choice.test.ts text eol=lf
-tests/removal.test.ts text eol=lf
-tests/language-boundaries.test.ts text eol=lf
-e2e/landscape.spec.ts text eol=lf
-evaluation/verify-refactor.mjs text eol=lf

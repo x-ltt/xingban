@@ -21,7 +21,7 @@ import ReportShell from '../components/ReportShell.vue';
 import CoverageChart from '../components/CoverageChart.vue';
 import ReviewStepChart from '../components/ReviewStepChart.vue';
 import ReviewReportOverview from '../components/ReviewReportOverview.vue';
-import { assessComparability, explainConditionDiff, compareToBaseline, type DomainRow } from '../lib/charts';
+import { assessComparability, compareToBaseline, type DomainRow } from '../lib/charts';
 import { viewFromSnapshot, viewAsDraft, type ReportView } from '../lib/reportView';
 import { deriveReviewHighlights, reviewContextKey, type ReviewEvidence, type ReviewHighlights } from '../lib/reviewHighlights';
 import { buildReviewChartSeries } from '../lib/reviewChartSeries';

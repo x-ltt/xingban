@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter, RouterLink, RouterView } from 'vue-router';
-import { FAMILY_ROUTES } from './router';
+import { FAMILY_ROUTES } from './routing/navigation';
 import { useDemo } from './stores/demo';
 import { applyDocumentSettings, normalizeSettings } from './lib/settings';
 import { isEntryLocation, readLastPath, writeLastPath } from './lib/lastVisit';

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowReactive } from 'vue';
 import { draftNote, quickNoteQuestion } from './quickNote';
-import { factFields, factLabels, factSources, type Fact, type LifeEvent } from './model';
+import { factLabels, factSources, type Fact, type LifeEvent } from './model';
 import { factValue, opportunityLabels, timePressureLabels } from './review';
 import { OUTCOME_LABEL, SUPPORT_LABEL } from '../data/demo';
 

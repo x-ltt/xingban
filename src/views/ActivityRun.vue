@@ -9,12 +9,11 @@ import BackButton from '../ui/BackButton.vue';
  * R11：声音播放失败必须可见并可重试；安静选择立即停所有音频；暂停/结束/离开停止。
  * 屏幕进度 ≠ 现实完成，页面明确写出。
  */
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { packingStepKind, shareActivityCue } from '../lib/activityCompanion';
 import { useRoute, useRouter, RouterLink } from 'vue-router';
 import { cardByCode } from '../data/courses';
 import { useDemo } from '../stores/demo';
-import { PACKING_STEPS_V2 } from '../data/demo';
 import Icon from '../ui/Icon.vue';
 
 const route = useRoute();
