@@ -53,7 +53,14 @@ import FamilyCourses from './FamilyCourses.vue';
 import FamilyResources from './FamilyResources.vue';
 import FamilySettings from './FamilySettings.vue';
 import { useFamilySettings } from './preferences';
-import { workbench, sections, phoneTabs, currentNav } from './navigation';
+import {
+  workbench,
+  compactMenu,
+  currentNav,
+  familySection,
+  isChildSpace,
+  requiresUnlock,
+} from './navigation';
 import type { FullCard } from '../data/courses';
 import type { JournalItem } from './model';
 import { cardItem } from './cards';
@@ -65,28 +72,24 @@ const route = useRoute();
 const router = useRouter();
 const vault = useVault();
 const offline = useOffline();
-const section = computed(() =>
-  sections.includes(String(route.params.section)) ? String(route.params.section) : 'today',
-);
-const childSpace = computed(() => ['child', 'island'].includes(section.value));
-const gateSections = ['records', 'methods', 'plans', 'review', 'quick', 'profile', 'handoff', 'studio'];
-const privateBlocked = computed(
-  () => gateSections.includes(section.value) && !['open', 'empty'].includes(vault.status.value),
-);
-const mobile = ref(window.matchMedia('(max-width: 1000px)').matches);
-const nav = computed(() =>
-  mobile.value || cardsOnly.value
-    ? phoneTabs.map((name) => workbench.find((item) => item.name === name)!)
-    : workbench,
-);
-function resize() {
-  mobile.value = window.matchMedia('(max-width: 1000px)').matches;
+const section = computed(() => familySection(route.params.section));
+const childSpace = computed(() => isChildSpace(section.value));
+const privateBlocked = computed(() => requiresUnlock(section.value, vault.status.value));
+
+const cardsOnly = ref(false);
+const narrowScreen = window.matchMedia('(max-width: 1000px)');
+const mobile = ref(narrowScreen.matches);
+const compact = computed(() => mobile.value || cardsOnly.value);
+const nav = computed(() => (compact.value ? compactMenu : workbench));
+
+function updateLayout() {
+  mobile.value = narrowScreen.matches;
 }
-onMounted(() => window.addEventListener('resize', resize));
-onBeforeUnmount(() => window.removeEventListener('resize', resize));
+onMounted(() => narrowScreen.addEventListener('change', updateLayout));
+onBeforeUnmount(() => narrowScreen.removeEventListener('change', updateLayout));
+
 const date = ref(localDay());
 let dateTimer = 0;
-const cardsOnly = ref(false);
 const stopped = ref(false);
 const chosenMethod = shallowRef<Method>();
 const workspace = ref<Card | null>(null);
@@ -781,19 +784,17 @@ onBeforeUnmount(() => {
         >
         <nav class="ty-nav" aria-label="家庭主导航">
           <template v-for="item in nav" :key="item.name">
-            <strong
-              v-if="!mobile && !cardsOnly && ['today', 'island'].includes(item.name)"
-              class="ty-nav-title"
-              >{{ item.name === 'today' ? '家庭日常' : '小岛与设置' }}</strong
-            >
+            <strong v-if="!compact && ['today', 'island'].includes(item.name)" class="ty-nav-title">{{
+              item.name === 'today' ? '家庭日常' : '小岛与设置'
+            }}</strong>
             <RouterLink
               :to="href(item.name)"
               :aria-label="item.short || item.label"
               :title="item.label"
-              :aria-current="currentNav(section, mobile || cardsOnly) === item.name ? 'page' : undefined"
+              :aria-current="currentNav(section, compact) === item.name ? 'page' : undefined"
               @click="item.name === 'plans' && (pickedEvent = '')"
             >
-              <Icon :name="item.icon" :size="17" /> {{ mobile || cardsOnly ? item.short : item.label }}
+              <Icon :name="item.icon" :size="17" /> {{ compact ? item.short : item.label }}
             </RouterLink>
           </template>
         </nav>
@@ -807,7 +808,7 @@ onBeforeUnmount(() => {
         >
           <span aria-hidden="true"></span>{{ offlineLabel }}
         </RouterLink>
-        <template v-if="!mobile && !cardsOnly">
+        <template v-if="!compact">
           <RouterLink v-if="data?.profile.alias" class="ty-account" to="/family/profile">{{
             data.profile.alias
           }}</RouterLink>
