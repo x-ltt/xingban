@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useWaiting } from './useWaiting';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { usePlayScreen } from './usePlayScreen';
@@ -190,12 +191,17 @@ const stepIndex = ref(0);
 const stepNow = computed(() => props.display?.steps[stepIndex.value]);
 const pieces = ref<string[]>([]);
 
-// 等待支持（不编造未知倒计时）与情绪/强度表达
-const waitActivities = ['看绘本', '慢慢深呼吸', '看窗外', '听轻音乐'] as const;
-const waitActivity = ref('');
-const waitKnownMinutes = ref<number | null>(null);
-const waitSecondsLeft = ref(0);
-let waitTimer: number | null = null;
+const {
+  waitActivities,
+  waitActivity,
+  waitKnownMinutes,
+  waitSecondsLeft,
+  waitClockText,
+  waitProgressPct,
+  startKnownWait,
+  stopWaitTimer,
+  pickWaitActivity,
+} = useWaiting();
 const feelings = ['开心', '还好', '有点烦', '太吵太累'] as const;
 const intensities = ['一点点', '有点多', '受不了了'] as const;
 const pickedFeeling = ref('');
@@ -205,32 +211,6 @@ let heldChoice:
   | { text: string; pieces: string[]; feeling: string; intensity: string; practice: boolean }
   | undefined;
 
-function stopWaitTimer() {
-  if (waitTimer !== null) {
-    clearInterval(waitTimer);
-    waitTimer = null;
-  }
-}
-function startKnownWait(minutes: number | null) {
-  stopWaitTimer();
-  waitKnownMinutes.value = minutes;
-  if (!minutes) {
-    waitSecondsLeft.value = 0;
-    return;
-  }
-  waitSecondsLeft.value = minutes * 60;
-  waitTimer = window.setInterval(() => {
-    if (paused.value || waitSecondsLeft.value <= 1) {
-      waitSecondsLeft.value = 0;
-      stopWaitTimer();
-      return;
-    }
-    waitSecondsLeft.value -= 1;
-  }, 1000);
-}
-function pickWaitActivity(item: string) {
-  waitActivity.value = waitActivity.value === item ? '' : item;
-}
 function pickFeeling(feeling: string) {
   pickedFeeling.value = feeling;
   const label = pickedIntensity.value ? `${feeling}（${pickedIntensity.value}）` : feeling;
@@ -245,16 +225,6 @@ function pickIntensity(level: string) {
     choose(label, false, true);
   }
 }
-const waitClockText = computed(() => {
-  const m = Math.floor(waitSecondsLeft.value / 60);
-  const s = waitSecondsLeft.value % 60;
-  return `${m} 分 ${String(s).padStart(2, '0')} 秒`;
-});
-const waitProgressPct = computed(() => {
-  if (!waitKnownMinutes.value) return 0;
-  const total = waitKnownMinutes.value * 60;
-  return Math.max(0, Math.min(100, Math.round(((total - waitSecondsLeft.value) / total) * 100)));
-});
 const vocabulary = [
   { word: '我', icon: 'profile' },
   { word: '我想', icon: 'star' },
@@ -289,9 +259,7 @@ function resetSelectionState(preserveFeel: boolean) {
   pieces.value = [];
   voice.stopSpeech();
   if (!preserveFeel) {
-    stopWaitTimer();
-    waitKnownMinutes.value = null;
-    waitSecondsLeft.value = 0;
+    startKnownWait(null);
     pickedFeeling.value = '';
     pickedIntensity.value = '';
   }
@@ -408,7 +376,6 @@ watch(
   },
 );
 onBeforeUnmount(() => {
-  stopWaitTimer();
   voice.stopSpeech();
 });
 </script>
@@ -837,15 +804,12 @@ onBeforeUnmount(() => {
                     取消计时
                   </button>
                 </div>
-                <div v-if="waitKnownMinutes" class="ty-wait-bar" role="status" aria-live="polite">
+                <div v-if="waitKnownMinutes" class="ty-wait-bar">
                   <div class="ty-wait-track">
                     <div class="ty-wait-fill" :style="{ width: waitProgressPct + '%' }"></div>
                   </div>
-                  <p>
-                    {{
-                      waitSecondsLeft > 0 ? '大约还剩 ' + waitClockText : '这段等待时间到了，可以看看下一步。'
-                    }}
-                  </p>
+                  <p v-if="waitSecondsLeft > 0" role="timer">大约还剩 {{ waitClockText }}</p>
+                  <p role="status">{{ waitSecondsLeft === 0 ? '这段等待时间到了，可以看看下一步。' : '' }}</p>
                 </div>
                 <hr class="ty-soft-rule" />
                 <p class="ty-muted">现在感觉怎么样</p>

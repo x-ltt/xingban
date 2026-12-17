@@ -12,7 +12,7 @@ import FamilyPrivacy from './FamilyPrivacy.vue';
 import FamilyPaper from './FamilyPaper.vue';
 import MethodsWorkspace from './MethodsWorkspace.vue';
 import QuickNoteForm from './QuickNoteForm.vue';
-import { cloneData, putCard, putEvent, sameData, type ImportPreview } from './data';
+import { cloneData, putCard, putEvent, sameData } from './data';
 import {
   copyForNewOccasion,
   editCard,
@@ -22,12 +22,12 @@ import {
   changesFromText,
   type CardDisplay,
 } from './cards';
+import { useFamilySession, idleLimit } from './useFamilySession';
 import { localDay } from './dates';
 import {
   kindLabels,
   lastVersions,
   type Card,
-  type FamilyData,
   type FormalObservation,
   type LifeEvent,
   type Method,
@@ -38,6 +38,7 @@ import {
 } from './model';
 import { buildVersion, useOffline } from './offline';
 import { confirmedEvent, eventSummary, newEvent, saveFormal, upsertPlan } from './review';
+import { useFamilyWrites } from './useFamilyWrites';
 import { persistenceMessage, useVault } from './vault';
 import './family.css';
 import { useRemoval } from './useRemoval';
@@ -88,13 +89,10 @@ function updateLayout() {
 onMounted(() => narrowScreen.addEventListener('change', updateLayout));
 onBeforeUnmount(() => narrowScreen.removeEventListener('change', updateLayout));
 
-const date = ref(localDay());
-let dateTimer = 0;
 const stopped = ref(false);
 const chosenMethod = shallowRef<Method>();
 const workspace = ref<Card | null>(null);
 const resumed = shallowRef<EditingCard>();
-let returnAfterUnlock = false;
 type TemporaryDraft = { expires: number } & (
   | { plain: EditingCard }
   | { sealed: Awaited<ReturnType<typeof vault.wrapDraft>> }
@@ -104,7 +102,7 @@ const changingMode = ref(false);
 async function expressWhileEditing(draft: EditingCard) {
   if (vault.busy.value || changingMode.value) return;
   changingMode.value = true;
-  const expires = Date.now() + 15 * 60_000;
+  const expires = Date.now() + idleLimit;
   try {
     const snapshot: TemporaryDraft = vault.isOpen.value
       ? { expires, sealed: await vault.wrapDraft(draft) }
@@ -125,8 +123,7 @@ async function resumeDraft() {
     return;
   }
   if ('sealed' in snapshot && !vault.isOpen.value) {
-    returnAfterUnlock = true;
-    askAuthorization('unlock');
+    askAuthorization(true);
     return;
   }
   try {
@@ -153,6 +150,20 @@ const methodKind = ref<SceneKind>('change');
 const methodScene = ref('');
 const afterChild = shallowRef<ChildResult>();
 const selectedWork = shallowRef<Work>();
+const { date, sessionReset } = useFamilySession({
+  draft: pausedDraft,
+  displayedDay: () => display.value?.day,
+  active: () => Boolean(display.value || afterChild.value || childSpace.value || section.value === 'studio'),
+  clear() {
+    // 临时信息到期时仍然尊重孩子已经按下的暂停。
+    display.value = null;
+    afterChild.value = undefined;
+    carriedCard = null;
+    familyWords.value = [];
+    loadClips();
+    selectedWork.value = undefined;
+  },
+});
 function openWork(item: Work) {
   selectedWork.value = cloneData(item);
   void go('island');
@@ -168,18 +179,24 @@ function saveWork(item: Work) {
   );
 }
 const petShown = ref(false);
-const message = ref('');
-const error = ref('');
-const authorization = ref<'unlock' | 'create' | null>(null);
-const pass = ref('');
-const repeat = ref('');
-const authError = ref('');
+const {
+  message,
+  error,
+  silenceNotices,
+  authorization,
+  pass,
+  repeat,
+  authError,
+  askAuthorization,
+  closeAuthorization,
+  openAuthorization,
+  write,
+  restore,
+} = useFamilyWrites(vault, resumeDraft);
 const { removeChoice, removeWork, deleteEntry, deleteEvent, deleteMethod, deleteCard } = useRemoval();
 let carriedCard: Card | null = null;
 // In a blank family there may be no saved cards to invalidate eventLabels.
 const noteCard = shallowRef<Card | null>(null);
-let planned: { change: (data: FamilyData) => void; done: () => void } | null = null;
-let restoredData: FamilyData | undefined;
 let childExit = false;
 
 const data = vault.data;
@@ -303,9 +320,6 @@ function go(name: string, replace = false) {
   return replace ? router.replace(href(name)) : router.push(href(name));
 }
 
-function silenceNotices() {
-  message.value = error.value = '';
-}
 function clearPrint() {
   printCard.value = printReport.value = printMethod.value = undefined;
 }
@@ -446,55 +460,6 @@ function openPaper(card?: Card, report?: Report, method?: Method, handoff = fals
   void go('paper');
 }
 
-function askAuthorization(kind: 'unlock' | 'create') {
-  pass.value = repeat.value = authError.value = '';
-  authorization.value = kind;
-}
-
-function closeAuthorization() {
-  returnAfterUnlock = false;
-  authorization.value = null;
-  pass.value = repeat.value = authError.value = '';
-  planned = null;
-  restoredData = undefined;
-}
-
-async function openAuthorization() {
-  authError.value = '';
-  const operation = planned;
-  try {
-    if (authorization.value === 'create') {
-      if (pass.value !== repeat.value) throw new Error('两次成人口令不一致。');
-      await vault.create(pass.value, operation?.change, restoredData);
-    } else {
-      await vault.unlock(pass.value);
-      if (operation) await vault.save(operation.change);
-    }
-    operation?.done();
-    const resume = returnAfterUnlock;
-    closeAuthorization();
-    if (resume) await resumeDraft();
-  } catch (failure) {
-    authError.value = persistenceMessage(failure);
-  }
-}
-
-async function write(change: (value: FamilyData) => void, done: () => void) {
-  silenceNotices();
-  if (vault.busy.value) return;
-  if (vault.status.value === 'empty' || vault.status.value === 'locked') {
-    planned = { change, done };
-    askAuthorization(vault.status.value === 'empty' ? 'create' : 'unlock');
-    return;
-  }
-  try {
-    await vault.save(change);
-    done();
-  } catch (failure) {
-    error.value = persistenceMessage(failure);
-  }
-}
-
 function correctedVersion(card: Card) {
   const snapshot = data.value?.cards.find((entry) => entry.id === card.id);
   if (!snapshot) return card;
@@ -524,7 +489,8 @@ function openHistorical(id: string) {
 
 function saveEvent() {
   try {
-    const event = confirmedEvent(eventDraft.value!);
+    if (!eventDraft.value) return;
+    const event = confirmedEvent(eventDraft.value);
     const linked = noteCard.value;
     void write(
       (value) => {
@@ -600,27 +566,6 @@ function saveProfile(profile: Profile) {
       message.value = '已保存家庭资料。';
     },
   );
-}
-
-function restore(preview: ImportPreview) {
-  if (preview.conflicts) return;
-  if (vault.status.value === 'empty' || vault.damaged.value) {
-    restoredData = preview.data;
-    planned = {
-      change: () => {},
-      done: () => {
-        message.value = '已从加密备份恢复。';
-      },
-    };
-    askAuthorization('create');
-  } else {
-    void write(
-      (value) => Object.assign(value, cloneData(preview.data)),
-      () => {
-        message.value = '已核对并恢复备份。';
-      },
-    );
-  }
 }
 
 function confirmDelete() {
@@ -710,42 +655,10 @@ watch(
 );
 
 onMounted(() => {
-  dateTimer = window.setInterval(checkSession, 1000);
-  window.addEventListener('pointerdown', recordUse, true);
-  window.addEventListener('keydown', recordUse, true);
-  window.addEventListener('pageshow', checkSession);
   if (childSpace.value) {
     vault.lock(true);
     void vault.refresh();
   }
-});
-// 只清理本轮出示内容，保留孩子已按下的暂停。跨日不能继续出示旧卡。
-let lastUse = Date.now();
-function recordUse() {
-  checkSession();
-  lastUse = Date.now();
-}
-function checkSession() {
-  if (pausedDraft.value && Date.now() >= pausedDraft.value.expires) pausedDraft.value = undefined;
-  date.value = localDay();
-  if (Date.now() - lastUse < 15 * 60_000 && (!display.value || display.value.day === date.value)) return;
-  if (display.value || afterChild.value || childSpace.value || section.value === 'studio') {
-    display.value = null;
-    afterChild.value = undefined;
-    carriedCard = null;
-    lastUse = Date.now();
-    familyWords.value = [];
-    loadClips();
-    sessionReset.value++;
-    selectedWork.value = undefined;
-  }
-}
-const sessionReset = ref(0);
-onBeforeUnmount(() => {
-  clearInterval(dateTimer);
-  window.removeEventListener('pointerdown', recordUse, true);
-  window.removeEventListener('keydown', recordUse, true);
-  window.removeEventListener('pageshow', checkSession);
 });
 </script>
 
@@ -815,7 +728,7 @@ onBeforeUnmount(() => {
           <button
             v-if="vault.status.value === 'locked' && !privateBlocked && section !== 'privacy'"
             class="ghost"
-            @click="askAuthorization('unlock')"
+            @click="askAuthorization()"
           >
             解锁资料
           </button>
@@ -846,7 +759,7 @@ onBeforeUnmount(() => {
           <template v-else
             ><p>请由成人解锁后继续查看私密内容。</p>
             <div class="ty-actions">
-              <button type="button" class="primary" @click="askAuthorization('unlock')">成人解锁</button
+              <button type="button" class="primary" @click="askAuthorization()">成人解锁</button
               ><button type="button" @click="present()">我想说</button>
             </div>
           </template>
@@ -986,7 +899,7 @@ onBeforeUnmount(() => {
           :data="data"
           :locked="vault.status.value === 'locked'"
           :busy="vault.busy.value"
-          @authorize="askAuthorization('unlock')"
+          @authorize="askAuthorization()"
           @save="saveEntry"
           @remove="deleteEntry"
           @change="startCard('change')"
@@ -1211,7 +1124,7 @@ onBeforeUnmount(() => {
             pausedDraft = undefined;
             message = '本机家庭资料已清空。';
           "
-          @authorize="askAuthorization('unlock')"
+          @authorize="askAuthorization()"
         />
         <section v-else-if="section === 'legacy'" class="ty-sheet">
           <h1>旧版功能入口</h1>
@@ -1248,7 +1161,7 @@ onBeforeUnmount(() => {
             :data="data"
             :locked="vault.status.value === 'locked'"
             :busy="vault.busy.value"
-            @unlock="askAuthorization('unlock')"
+            @unlock="askAuthorization()"
             @save="savePrompt"
             @remove="removeWork"
           />
