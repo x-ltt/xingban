@@ -8,10 +8,24 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  APP_VERSION, DEFAULT_SETTINGS, PREFERENCE_KEYS, REMINDER_MINUTES, SETTINGS_ENTRIES,
-  SETTINGS_SECTIONS, SETTING_LABELS, applyDocumentSettings, buildDiagnostics,
-  describeSetting, diffFromDefaults, formatBytes, measureStorage, minutesText,
-  normalizeSettings, reminderDue, searchSettings, type SettingsPrefs,
+  APP_VERSION,
+  DEFAULT_SETTINGS,
+  PREFERENCE_KEYS,
+  REMINDER_MINUTES,
+  SETTINGS_ENTRIES,
+  SETTINGS_SECTIONS,
+  SETTING_LABELS,
+  applyDocumentSettings,
+  buildDiagnostics,
+  describeSetting,
+  diffFromDefaults,
+  formatBytes,
+  measureStorage,
+  minutesText,
+  normalizeSettings,
+  reminderDue,
+  searchSettings,
+  type SettingsPrefs,
 } from '../src/lib/settings';
 
 describe('设置归一化', () => {
@@ -99,7 +113,12 @@ describe('设置差异与描述', () => {
   });
 
   it('改动会被逐项列出，且带上人能读懂的值', () => {
-    const prefs: SettingsPrefs = { ...DEFAULT_SETTINGS, readingScale: 1.3, palette: 'paper', reminderMinutes: 20 };
+    const prefs: SettingsPrefs = {
+      ...DEFAULT_SETTINGS,
+      readingScale: 1.3,
+      palette: 'paper',
+      reminderMinutes: 20,
+    };
     const changed = diffFromDefaults(prefs);
     expect(changed).toHaveLength(3);
     const labels = changed.map((item) => item.label);
@@ -144,7 +163,7 @@ describe('设置分组与搜索', () => {
     expect(searchSettings('字号').map((item) => item.id)).toContain('set-reading-scale');
     expect(searchSettings('点点').map((item) => item.section)).toContain('pet');
     expect(searchSettings('提醒').map((item) => item.id)).toContain('set-reminder');
-    expect(searchSettings('导出').length).toBe(0);   // 导出不在偏好条目里，属于数据操作
+    expect(searchSettings('导出').length).toBe(0); // 导出不在偏好条目里，属于数据操作
   });
 
   it('也支持英文与大小写混写', () => {
@@ -169,16 +188,23 @@ describe('把设置写到 html 上', () => {
     return {
       attributes,
       variables,
-      setAttribute(name: string, value: string) { attributes[name] = value; },
+      setAttribute(name: string, value: string) {
+        attributes[name] = value;
+      },
       style: {
-        setProperty(name: string, value: string) { variables[name] = value; },
+        setProperty(name: string, value: string) {
+          variables[name] = value;
+        },
       },
     };
   }
 
   it('每个开关都落到一个 data-* 属性上', () => {
     const root = fakeRoot();
-    applyDocumentSettings({ palette: 'paper', contrast: 'high', density: 'compact', focusRing: 'always', touchTarget: 'large' }, root);
+    applyDocumentSettings(
+      { palette: 'paper', contrast: 'high', density: 'compact', focusRing: 'always', touchTarget: 'large' },
+      root,
+    );
     expect(root.attributes['data-palette']).toBe('paper');
     expect(root.attributes['data-contrast']).toBe('high');
     expect(root.attributes['data-density']).toBe('compact');
@@ -204,9 +230,15 @@ describe('本机占用测算', () => {
   function storageWith(values: Record<string, string>) {
     const keys = Object.keys(values);
     return {
-      get length() { return keys.length; },
-      key(index: number) { return keys[index] ?? null; },
-      getItem(key: string) { return values[key] ?? null; },
+      get length() {
+        return keys.length;
+      },
+      key(index: number) {
+        return keys[index] ?? null;
+      },
+      getItem(key: string) {
+        return values[key] ?? null;
+      },
     };
   }
 
@@ -266,7 +298,14 @@ describe('诊断信息', () => {
   it('包含版本、页面和改动摘要，但不含儿童姓名与密码字段', () => {
     const text = buildDiagnostics({
       prefs: { ...DEFAULT_SETTINGS, readingScale: 1.2, reminderMinutes: 30 },
-      usage: { totalBytes: 4096, namespaceBytes: 2048, otherBytes: 2048, entries: 3, namespaceEntries: 1, sorted: [] },
+      usage: {
+        totalBytes: 4096,
+        namespaceBytes: 2048,
+        otherBytes: 2048,
+        entries: 3,
+        namespaceEntries: 1,
+        sorted: [],
+      },
       userAgent: 'UnitTest/1.0',
       href: 'http://127.0.0.1:5178/#/settings',
       now: new Date('2026-11-21T01:00:00Z'),

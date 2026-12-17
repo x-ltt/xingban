@@ -25,14 +25,18 @@ const notice = ref('');
 const tokenKey = 'xingban.knowledge.owner';
 const ownedTokenPrefix = 'xingban.knowledge.comment-owner.';
 const dateFormat = new Intl.DateTimeFormat('zh-CN', {
-  year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
 });
 let ownerToken = '';
 let articleVersion = 0;
 
 const endpoint = computed(() => '/api/knowledge/discussions/' + encodeURIComponent(props.articleId));
-const commentsById = computed(() => new Map(comments.value.map(comment => [comment.id, comment])));
-const replyTarget = computed(() => replyTo.value ? commentsById.value.get(replyTo.value) : undefined);
+const commentsById = computed(() => new Map(comments.value.map((comment) => [comment.id, comment])));
+const replyTarget = computed(() => (replyTo.value ? commentsById.value.get(replyTo.value) : undefined));
 const busy = computed(() => loading.value || writing.value);
 
 function getOwnerToken() {
@@ -47,7 +51,7 @@ function getOwnerToken() {
     // The current visit can still publish and withdraw without local storage.
   }
   const secret = crypto.getRandomValues(new Uint8Array(24));
-  ownerToken = Array.from(secret, byte => byte.toString(16).padStart(2, '0')).join('');
+  ownerToken = Array.from(secret, (byte) => byte.toString(16).padStart(2, '0')).join('');
   try {
     localStorage.setItem(tokenKey, ownerToken);
   } catch {
@@ -78,11 +82,18 @@ function rememberComment(id: string, token: string) {
 }
 
 async function request<T>(url: string, fallback: string, payload?: object): Promise<T> {
-  const response = await fetch(url, payload ? {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  } : { cache: 'no-store' }).catch(() => { throw new Error(fallback); });
+  const response = await fetch(
+    url,
+    payload
+      ? {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }
+      : { cache: 'no-store' },
+  ).catch(() => {
+    throw new Error(fallback);
+  });
   const result = await response.json().catch(() => null);
   if (!response.ok || !result) {
     throw new Error(typeof result?.error === 'string' ? result.error : fallback);
@@ -96,7 +107,10 @@ async function refreshComments() {
   loading.value = true;
   readError.value = '';
   try {
-    const result = await request<{ comments: ForumComment[] }>(endpoint.value, '留言暂时无法读取，请刷新重试。');
+    const result = await request<{ comments: ForumComment[] }>(
+      endpoint.value,
+      '留言暂时无法读取，请刷新重试。',
+    );
     if (version !== articleVersion) return;
     comments.value = result.comments;
     readOwnedTokens(result.comments);
@@ -132,7 +146,8 @@ async function publish() {
   try {
     const token = getOwnerToken();
     const { comment } = await request<{ comment: ForumComment }>(
-      endpoint.value, '留言暂时无法发布，请再试一次。',
+      endpoint.value,
+      '留言暂时无法发布，请再试一次。',
       { nickname: nickname.value, body, replyTo: replyId, ownerToken: token },
     );
     rememberComment(comment.id, token);
@@ -157,11 +172,12 @@ async function withdraw(id: string) {
   notice.value = '';
   try {
     const { comment } = await request<{ comment: ForumComment }>(
-      endpoint.value + '/' + encodeURIComponent(id) + '/withdraw', '留言暂时无法撤回，请再试一次。',
+      endpoint.value + '/' + encodeURIComponent(id) + '/withdraw',
+      '留言暂时无法撤回，请再试一次。',
       { ownerToken: token },
     );
     if (version !== articleVersion) return;
-    comments.value = comments.value.map(item => item.id === id ? comment : item);
+    comments.value = comments.value.map((item) => (item.id === id ? comment : item));
     if (replyTo.value === id) replyTo.value = null;
     notice.value = '留言已撤回。';
   } catch (error) {
@@ -171,18 +187,24 @@ async function withdraw(id: string) {
   }
 }
 
-watch(() => props.articleId, () => {
+watch(
+  () => props.articleId,
+  () => {
+    articleVersion += 1;
+    comments.value = [];
+    draft.value = '';
+    replyTo.value = null;
+    loading.value = false;
+    writing.value = false;
+    writeError.value = '';
+    notice.value = '';
+    void refreshComments();
+  },
+  { immediate: true, flush: 'sync' },
+);
+onBeforeUnmount(() => {
   articleVersion += 1;
-  comments.value = [];
-  draft.value = '';
-  replyTo.value = null;
-  loading.value = false;
-  writing.value = false;
-  writeError.value = '';
-  notice.value = '';
-  void refreshComments();
-}, { immediate: true, flush: 'sync' });
-onBeforeUnmount(() => { articleVersion += 1; });
+});
 </script>
 
 <template>
@@ -192,7 +214,13 @@ onBeforeUnmount(() => { articleVersion += 1; });
         <h2>家长讨论</h2>
         <p v-if="prompt" class="discussion-prompt">{{ prompt }}</p>
       </div>
-      <button type="button" class="ghost discussion-refresh" :disabled="busy" data-pet-avoid @click="refreshComments">
+      <button
+        type="button"
+        class="ghost discussion-refresh"
+        :disabled="busy"
+        data-pet-avoid
+        @click="refreshComments"
+      >
         刷新留言
       </button>
     </div>
@@ -211,8 +239,19 @@ onBeforeUnmount(() => { articleVersion += 1; });
           <p v-if="comment.withdrawn" class="discussion-withdrawn">这条留言已撤回</p>
           <p v-else class="discussion-body">{{ comment.body }}</p>
           <div v-if="!comment.withdrawn" class="discussion-tools">
-            <button type="button" class="ghost" :disabled="busy" data-pet-avoid @click="startReply(comment)">回复</button>
-            <button v-if="ownedTokens.has(comment.id)" type="button" class="ghost" :disabled="busy" data-pet-avoid @click="withdraw(comment.id)">撤回</button>
+            <button type="button" class="ghost" :disabled="busy" data-pet-avoid @click="startReply(comment)">
+              回复
+            </button>
+            <button
+              v-if="ownedTokens.has(comment.id)"
+              type="button"
+              class="ghost"
+              :disabled="busy"
+              data-pet-avoid
+              @click="withdraw(comment.id)"
+            >
+              撤回
+            </button>
           </div>
         </li>
       </ul>
@@ -221,16 +260,34 @@ onBeforeUnmount(() => { articleVersion += 1; });
     <form class="discussion-form" @submit.prevent="publish">
       <div v-if="replyTarget" class="discussion-reply-target">
         <span>{{ replyLabel(replyTarget.id) }}</span>
-        <button type="button" class="ghost" :disabled="writing" data-pet-avoid @click="replyTo = null">取消回复</button>
+        <button type="button" class="ghost" :disabled="writing" data-pet-avoid @click="replyTo = null">
+          取消回复
+        </button>
       </div>
       <label class="discussion-nickname">
         昵称
-        <input v-model.trim="nickname" type="text" maxlength="24" autocomplete="off" required :readonly="writing" data-pet-avoid>
+        <input
+          v-model.trim="nickname"
+          type="text"
+          maxlength="24"
+          autocomplete="off"
+          required
+          :readonly="writing"
+          data-pet-avoid
+        />
       </label>
       <label class="discussion-message">
         留言内容
-        <textarea ref="draftInput" v-model="draft" rows="3" maxlength="1000" required :readonly="writing"
-          placeholder="分享一个做法、留下文章反馈，或写下你的问题。" data-pet-avoid></textarea>
+        <textarea
+          ref="draftInput"
+          v-model="draft"
+          rows="3"
+          maxlength="1000"
+          required
+          :readonly="writing"
+          placeholder="分享一个做法、留下文章反馈，或写下你的问题。"
+          data-pet-avoid
+        ></textarea>
       </label>
       <p v-if="writeError" class="discussion-error" role="alert">{{ writeError }}</p>
       <p v-if="notice" class="discussion-notice" role="status">{{ notice }}</p>
@@ -259,31 +316,98 @@ onBeforeUnmount(() => { articleVersion += 1; });
   column-gap: 16px;
   row-gap: 4px;
 }
-.discussion-heading h2 { font-size: 22px; }
-.discussion-prompt { max-width: 32em; margin: 7px 0 0; color: var(--fg-soft); }
-.discussion-refresh { padding-inline: 10px; }
-.discussion-thread { margin-top: 16px; border-block: 1px solid var(--border); }
-.discussion-error { color: var(--danger); font-size: var(--fs-sm); }
-.discussion-thread > .discussion-error { margin: 12px 0; }
-.discussion-empty { margin: 0; padding: 16px 0; color: var(--muted); font-size: var(--fs-sm); }
-.discussion-list { list-style: none; margin: 0; padding: 0; }
+.discussion-heading h2 {
+  font-size: 22px;
+}
+.discussion-prompt {
+  max-width: 32em;
+  margin: 7px 0 0;
+  color: var(--fg-soft);
+}
+.discussion-refresh {
+  padding-inline: 10px;
+}
+.discussion-thread {
+  margin-top: 16px;
+  border-block: 1px solid var(--border);
+}
+.discussion-error {
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+.discussion-thread > .discussion-error {
+  margin: 12px 0;
+}
+.discussion-empty {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.discussion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .discussion-entry {
   padding: 14px 0;
   overflow-wrap: anywhere;
 }
-.discussion-entry + .discussion-entry { border-top: 1px solid var(--border); }
-.discussion-author { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-.discussion-author time { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
-.discussion-in-reply { margin: 5px 0; color: var(--muted); font-size: var(--fs-sm); }
-.discussion-body, .discussion-withdrawn { margin: 5px 0 0; }
-.discussion-body { white-space: pre-wrap; }
-.discussion-withdrawn { color: var(--muted); font-size: var(--fs-sm); }
-.discussion-tools { display: flex; flex-wrap: wrap; gap: 4px; }
-.discussion-tools button, .discussion-reply-target button { padding: 4px 8px; }
-.discussion-form { display: grid; gap: 12px; padding-top: 16px; }
-.discussion-form label { margin: 0; }
-.discussion-form label > :is(input, textarea) { display: block; margin-top: 4px; }
-.discussion-nickname { max-width: 18em; width: 100%; }
+.discussion-entry + .discussion-entry {
+  border-top: 1px solid var(--border);
+}
+.discussion-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.discussion-author time {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.discussion-in-reply {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.discussion-body,
+.discussion-withdrawn {
+  margin: 5px 0 0;
+}
+.discussion-body {
+  white-space: pre-wrap;
+}
+.discussion-withdrawn {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.discussion-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.discussion-tools button,
+.discussion-reply-target button {
+  padding: 4px 8px;
+}
+.discussion-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+}
+.discussion-form label {
+  margin: 0;
+}
+.discussion-form label > :is(input, textarea) {
+  display: block;
+  margin-top: 4px;
+}
+.discussion-nickname {
+  max-width: 18em;
+  width: 100%;
+}
 .discussion-reply-target {
   display: flex;
   flex-wrap: wrap;
@@ -296,11 +420,23 @@ onBeforeUnmount(() => { articleVersion += 1; });
   overflow-wrap: anywhere;
   font-size: var(--fs-sm);
 }
-.discussion-reply-target span { min-width: 0; }
-.discussion-form :is(input, textarea) { caret-color: var(--primary-strong); }
-.discussion-form textarea::placeholder { color: var(--muted); opacity: 1; }
-.discussion-notice { color: var(--ok); font-size: var(--fs-sm); }
-.discussion-form p { margin: 0; }
+.discussion-reply-target span {
+  min-width: 0;
+}
+.discussion-form :is(input, textarea) {
+  caret-color: var(--primary-strong);
+}
+.discussion-form textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.discussion-notice {
+  color: var(--ok);
+  font-size: var(--fs-sm);
+}
+.discussion-form p {
+  margin: 0;
+}
 .discussion-submit {
   display: flex;
   flex-wrap: wrap;
@@ -308,8 +444,13 @@ onBeforeUnmount(() => { articleVersion += 1; });
   justify-content: space-between;
   gap: 9px 14px;
 }
-.discussion-submit p { color: var(--muted); font-size: var(--fs-xs); }
+.discussion-submit p {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
 @media (max-width: 480px) {
-  .discussion-submit button { width: 100%; }
+  .discussion-submit button {
+    width: 100%;
+  }
 }
 </style>

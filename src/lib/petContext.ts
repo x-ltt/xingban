@@ -16,9 +16,7 @@ export function PET_CONTEXT(ctx: DialogContext): PetGuide {
     return { audience: 'child', lead: '我在这儿，想说就说吧。' };
   }
   const card = ctx.activityCode ? cardByCode(ctx.activityCode) : undefined;
-  const step = ctx.currentActivityPath && ctx.stepIndex != null
-    ? ctx.stepLabels?.[ctx.stepIndex]
-    : undefined;
+  const step = ctx.currentActivityPath && ctx.stepIndex != null ? ctx.stepLabels?.[ctx.stepIndex] : undefined;
   const action = activityLink(ctx);
   let lead = '忙完可以把刚才发生的事告诉我，我帮你整理。';
   if (ctx.reportKind) lead = '可以问我怎么看这份报告，也可以找活动或计划。';

@@ -29,18 +29,18 @@ test('快记离线核对，保留手改和清除决定，拒绝空值，确认�
   await expect(page.getByText('成人 · 大人的回应')).toHaveCount(0);
   await expect(page.getByText('后续结果仍未知。')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await fields.first().evaluate(el=>el.scrollIntoView({block:'center'}));
-  await page.screenshot({path:evidence(info,'quicknote-reviewed-mobile.png'),animations:'disabled'});
+  await fields.first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: evidence(info, 'quicknote-reviewed-mobile.png'), animations: 'disabled' });
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await save.click();
   await setupAdult(page);
   await expect(page.getByText('已保存生活记录。')).toBeVisible();
   await expect(page.getByText(/我想晚一点出发/).first()).toBeVisible();
-  await page.getByRole('button',{name:'核对或编辑记录'}).click();
+  await page.getByRole('button', { name: '核对或编辑记录' }).click();
   await expect(fields.first()).toHaveValue('我想晚一点出发');
   await parse.click();
   await expect(fields.first()).toHaveValue('我想晚一点出发');
-  await page.getByRole('button', {name:'取消这次记录'}).click();
+  await page.getByRole('button', { name: '取消这次记录' }).click();
   await context.setOffline(false);
 });
 

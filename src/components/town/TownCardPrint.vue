@@ -115,8 +115,15 @@ async function printCard() {
     frame.tabIndex = -1;
     frame.dataset.townCardPrint = '';
     Object.assign(frame.style, {
-      position: 'fixed', left: '0', top: '0', width: '210mm', height: '297mm',
-      opacity: '0', pointerEvents: 'none', zIndex: '-1', border: '0',
+      position: 'fixed',
+      left: '0',
+      top: '0',
+      width: '210mm',
+      height: '297mm',
+      opacity: '0',
+      pointerEvents: 'none',
+      zIndex: '-1',
+      border: '0',
     });
     document.body.append(frame);
     const page = frame.contentDocument;
@@ -132,13 +139,15 @@ async function printCard() {
     content.hidden = false;
     page.body.replaceChildren(content);
 
-    await Promise.all([...page.images].map(async (image) => {
-      try {
-        await image.decode();
-      } catch {
-        image.remove();
-      }
-    }));
+    await Promise.all(
+      [...page.images].map(async (image) => {
+        try {
+          await image.decode();
+        } catch {
+          image.remove();
+        }
+      }),
+    );
     if (!frame?.isConnected) return;
     printWindow.focus();
     printWindow.print();
@@ -155,7 +164,12 @@ onBeforeUnmount(() => frame?.remove());
 
 <template>
   <div class="town-card-print no-print" data-pet-avoid>
-    <button type="button" class="town-card-print-button" :disabled="preparing || !card.phrase.trim()" @click="printCard">
+    <button
+      type="button"
+      class="town-card-print-button"
+      :disabled="preparing || !card.phrase.trim()"
+      @click="printCard"
+    >
       <Icon name="print" :size="18" /> {{ label || '打印随身卡' }}
     </button>
     <p v-if="feedback" class="town-card-print-feedback" role="status">{{ feedback }}</p>
@@ -165,16 +179,29 @@ onBeforeUnmount(() => frame?.remove());
       <p class="paper-guide">用 A4 纸按「实际大小」或 100% 打印，也可以在打印窗口另存为 PDF。</p>
       <div class="paper-outline">
         <span v-for="corner in 4" :key="corner" class="paper-cut-mark" aria-hidden="true"></span>
-        <article class="paper-pocket-card" :data-theme="card.theme"
-          :class="{ 'paper-card-medium': medium, 'paper-card-compact': compact, 'paper-card-with-items': card.items?.length }">
+        <article
+          class="paper-pocket-card"
+          :data-theme="card.theme"
+          :class="{
+            'paper-card-medium': medium,
+            'paper-card-compact': compact,
+            'paper-card-with-items': card.items?.length,
+          }"
+        >
           <header class="paper-card-top">
             <span>{{ category }}</span>
             <img :src="mascot" alt="" />
           </header>
           <p class="paper-phrase">{{ card.phrase }}</p>
-          <ol v-if="card.items?.length" class="paper-items" :class="{ 'paper-items-ordered': card.activityId === 'routine' }">
+          <ol
+            v-if="card.items?.length"
+            class="paper-items"
+            :class="{ 'paper-items-ordered': card.activityId === 'routine' }"
+          >
             <li v-for="(item, index) in card.items" :key="index">
-              <strong v-if="card.activityId === 'routine'">{{ ROUTINE_ORDER_LABELS[index] || (index + 1) }}</strong>
+              <strong v-if="card.activityId === 'routine'">{{
+                ROUTINE_ORDER_LABELS[index] || index + 1
+              }}</strong>
               <span>{{ item }}</span>
             </li>
           </ol>
@@ -200,7 +227,15 @@ onBeforeUnmount(() => frame?.remove());
   font-weight: 650;
   line-height: 1.35;
 }
-.town-card-print-button:hover:not(:disabled) { background: var(--primary-tint); }
-.town-card-print-button:focus-visible { outline: 2px solid var(--primary-strong); outline-offset: 2px; }
-.town-card-print-feedback { margin: 4px 0 0; font-size: var(--fs-sm); }
+.town-card-print-button:hover:not(:disabled) {
+  background: var(--primary-tint);
+}
+.town-card-print-button:focus-visible {
+  outline: 2px solid var(--primary-strong);
+  outline-offset: 2px;
+}
+.town-card-print-feedback {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+}
 </style>

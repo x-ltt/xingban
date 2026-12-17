@@ -16,7 +16,12 @@ export const bays: Record<'wide' | 'tall' | 'strip', Bay> = {
       rest: { label: [21, 88], pier: [41, 82] },
       play: { label: [80, 85], pier: [59, 82] },
     },
-    start: [50, 51], animals: [[47, 23], [51, 69]], channel: 50,
+    start: [50, 51],
+    animals: [
+      [47, 23],
+      [51, 69],
+    ],
+    channel: 50,
   },
   tall: {
     islands: {
@@ -25,7 +30,12 @@ export const bays: Record<'wide' | 'tall' | 'strip', Bay> = {
       rest: { label: [22, 79], pier: [43, 85] },
       play: { label: [78, 78], pier: [56, 85] },
     },
-    start: [51, 47], animals: [[17, 41], [84, 46]], channel: 45,
+    start: [51, 47],
+    animals: [
+      [17, 41],
+      [84, 46],
+    ],
+    channel: 45,
   },
   strip: {
     islands: {
@@ -34,7 +44,12 @@ export const bays: Record<'wide' | 'tall' | 'strip', Bay> = {
       rest: { label: [62.5, 55], pier: [62, 81] },
       play: { label: [87.5, 55], pier: [87, 81] },
     },
-    start: [50, 81], animals: [[24, 81], [76, 81]], channel: 81,
+    start: [50, 81],
+    animals: [
+      [24, 81],
+      [76, 81],
+    ],
+    channel: 81,
   },
 };
 export type Layout = keyof typeof bays;
@@ -75,14 +90,15 @@ export function waterRoute(layout: Layout, start: Point, end: Point): Point[] {
 }
 
 export function sailPosition(points: Point[], t: number, aspect: number): Point {
-  const distances = points.slice(1).map(([x, y], i) =>
-    Math.hypot((x - points[i][0]) * aspect, y - points[i][1]));
+  const distances = points
+    .slice(1)
+    .map(([x, y], i) => Math.hypot((x - points[i][0]) * aspect, y - points[i][1]));
   let remaining = distances.reduce((sum, length) => sum + length, 0) * t;
   for (const [index, distance] of distances.entries()) {
     if (distance > 0 && remaining < distance) {
       const [x, y] = points[index];
       const [tx, ty] = points[index + 1];
-      return [x + (tx - x) * remaining / distance, y + (ty - y) * remaining / distance];
+      return [x + ((tx - x) * remaining) / distance, y + ((ty - y) * remaining) / distance];
     }
     remaining -= distance;
   }

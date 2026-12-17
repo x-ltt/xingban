@@ -52,7 +52,11 @@ const sharedFirstFourGroups = [
   '我的孩子感到我在对他（她）发号施令',
 ];
 
-function makeItems(friendItem: string, schoolItems: readonly string[], schoolStem = standardStem): KindlForm['items'] {
+function makeItems(
+  friendItem: string,
+  schoolItems: readonly string[],
+  schoolStem = standardStem,
+): KindlForm['items'] {
   const labels = [
     ...sharedFirstFourGroups,
     friendItem,
@@ -82,7 +86,8 @@ const kiddy: KindlForm = {
     '我的孩子在完成小任务或家庭作业时犯了很多错误',
   ]),
   options,
-  sourceUrl: 'https://web.archive.org/web/20230927020853id_/https://sdf30b698a61edc55.jimcontent.com/download/version/1679561705/module/11955829312/name/KiddyKINDL_parents_3-6y_simplifiedChinese.pdf',
+  sourceUrl:
+    'https://web.archive.org/web/20230927020853id_/https://sdf30b698a61edc55.jimcontent.com/download/version/1679561705/module/11955829312/name/KiddyKINDL_parents_3-6y_simplifiedChinese.pdf',
   scoringUrl,
 };
 
@@ -91,14 +96,19 @@ const kid: KindlForm = {
   version: 'Kid- & Kiddo-KINDL® 简体中文版家长问卷（24题核心版）',
   ageForm: '7—17 岁家长版',
   instructions: instructions + '仔细阅读每一个问题。想想你的孩子在过去的一个星期的感受。',
-  items: makeItems('我的孩子和朋友们一起做事情', [
-    '我的孩子很容易应付学校作业',
-    '我的孩子喜欢学校的课',
-    '我的孩子担心他（她）的未来',
-    '我的孩子害怕不好的分数或名次',
-  ], '在过去的一个星期，我的孩子在学校 ...'),
+  items: makeItems(
+    '我的孩子和朋友们一起做事情',
+    [
+      '我的孩子很容易应付学校作业',
+      '我的孩子喜欢学校的课',
+      '我的孩子担心他（她）的未来',
+      '我的孩子害怕不好的分数或名次',
+    ],
+    '在过去的一个星期，我的孩子在学校 ...',
+  ),
   options,
-  sourceUrl: 'https://sdf30b698a61edc55.jimcontent.com/download/version/1679561705/module/11955830612/name/Kid_KiddoKINDL_parents_7-17y_simplifiedChinese.pdf',
+  sourceUrl:
+    'https://sdf30b698a61edc55.jimcontent.com/download/version/1679561705/module/11955830612/name/Kid_KiddoKINDL_parents_7-17y_simplifiedChinese.pdf',
   scoringUrl,
 };
 

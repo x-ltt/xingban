@@ -13,14 +13,24 @@ function makeStorage(opts: { fail?: boolean } = {}) {
   return {
     getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
     setItem: (k: string, v: string) => {
-      if (fail) { const e = new Error('quota'); e.name = 'QuotaExceededError'; throw e; }
+      if (fail) {
+        const e = new Error('quota');
+        e.name = 'QuotaExceededError';
+        throw e;
+      }
       map.set(k, v);
     },
-    removeItem: (k: string) => { map.delete(k); },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
-    setFail(v: boolean) { fail = v; },
+    get length() {
+      return map.size;
+    },
+    setFail(v: boolean) {
+      fail = v;
+    },
     raw: map,
   };
 }
@@ -28,30 +38,72 @@ function makeStorage(opts: { fail?: boolean } = {}) {
 async function freshStore(storage = makeStorage()) {
   vi.stubGlobal('localStorage', storage);
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
     addEventListener: () => {},
     removeEventListener: () => {},
   });
-  vi.stubGlobal('requestAnimationFrame', (fn: () => void) => { fn(); return 1; });
+  vi.stubGlobal('requestAnimationFrame', (fn: () => void) => {
+    fn();
+    return 1;
+  });
   const { useDemo } = await import('../src/stores/demo');
   setActivePinia(createPinia());
   return { store: useDemo(), storage };
 }
 
 const obsOf = (over: Partial<Observation> = {}): Observation => ({
-  id: 'obs-g01-1', childId: 'child-demo-01', goalId: 'goal-g01',
-  planId: 'plan-demo-01', planVersion: 1, activityCode: 'C02-A01',
-  sessionId: null, observedAt: '2026-11-18', observer: '测试',
-  scene: '家里', materials: 'm', visualSupport: 'v', adultResponse: 'a',
+  id: 'obs-g01-1',
+  childId: 'child-demo-01',
+  goalId: 'goal-g01',
+  planId: 'plan-demo-01',
+  planVersion: 1,
+  activityCode: 'C02-A01',
+  sessionId: null,
+  observedAt: '2026-11-18',
+  observer: '测试',
+  scene: '家里',
+  materials: 'm',
+  visualSupport: 'v',
+  adultResponse: 'a',
   steps: [
-    { stepIndex: 0, stepLabel: '选好要带的物品', opportunity: 'happened', outcome: 'completed', support: 'none', supportNote: '' },
-    { stepIndex: 1, stepLabel: '把物品放进包', opportunity: 'happened', outcome: 'not-completed', support: 'mixed', supportNote: '拿起但没有放进' },
-    { stepIndex: 2, stepLabel: '一起检查是否都在', opportunity: 'unknown', outcome: 'unknown', support: null, supportNote: '' },
+    {
+      stepIndex: 0,
+      stepLabel: '选好要带的物品',
+      opportunity: 'happened',
+      outcome: 'completed',
+      support: 'none',
+      supportNote: '',
+    },
+    {
+      stepIndex: 1,
+      stepLabel: '把物品放进包',
+      opportunity: 'happened',
+      outcome: 'not-completed',
+      support: 'mixed',
+      supportNote: '拿起但没有放进',
+    },
+    {
+      stepIndex: 2,
+      stepLabel: '一起检查是否都在',
+      opportunity: 'unknown',
+      outcome: 'unknown',
+      support: null,
+      supportNote: '',
+    },
   ],
-  childExperience: 'unknown', experienceSource: 'observation',
-  childExpression: '', familyBurden: 'unknown', burdenNote: '', note: '',
-  rushed: false, conditionsKey: 'm|家里|v|a|calm|s', savedAt: new Date().toISOString(),
+  childExperience: 'unknown',
+  experienceSource: 'observation',
+  childExpression: '',
+  familyBurden: 'unknown',
+  burdenNote: '',
+  note: '',
+  rushed: false,
+  conditionsKey: 'm|家里|v|a|calm|s',
+  savedAt: new Date().toISOString(),
   ...over,
 });
 
@@ -72,7 +124,7 @@ describe('复核05-3 打印准备幂等', () => {
     const mod = await import('../src/lib/printPrep');
     mod.resetDetailsTracking();
 
-    const mk = (open: boolean) => ({ open, isConnected: true } as unknown as HTMLDetailsElement);
+    const mk = (open: boolean) => ({ open, isConnected: true }) as unknown as HTMLDetailsElement;
     const d1 = mk(false);
     const d2 = mk(true);
     const root = { querySelectorAll: () => [d1, d2] } as unknown as ParentNode;
@@ -142,32 +194,38 @@ describe('复核05-4 调整依据的引用校验', () => {
   it('引用观察用 basedOnObservationId，存在则通过', async () => {
     const { store } = await freshStore();
     store.saveObservation(obsOf());
-    const r = store.applyAdjustment(adjOf({
-      id: 'adj-obs',
-      basedOnReportId: '',
-      basedOnObservationId: 'obs-g01-1',
-    }));
+    const r = store.applyAdjustment(
+      adjOf({
+        id: 'adj-obs',
+        basedOnReportId: '',
+        basedOnObservationId: 'obs-g01-1',
+      }),
+    );
     expect(r.ok).toBe(true);
   });
 
   it('把 observation id 当成 reportId → 被拒绝（不能蒙混过关）', async () => {
     const { store } = await freshStore();
     store.saveObservation(obsOf());
-    const r = store.applyAdjustment(adjOf({
-      id: 'adj-wrong',
-      basedOnReportId: 'obs-g01-1',
-    }));
+    const r = store.applyAdjustment(
+      adjOf({
+        id: 'adj-wrong',
+        basedOnReportId: 'obs-g01-1',
+      }),
+    );
     expect(r.ok).toBe(false);
     expect(r.reason).toContain('回顾报告不存在');
   });
 
   it('引用不存在的观察 → 拒绝', async () => {
     const { store } = await freshStore();
-    const r = store.applyAdjustment(adjOf({
-      id: 'adj-no-obs',
-      basedOnReportId: '',
-      basedOnObservationId: 'obs-not-exist',
-    }));
+    const r = store.applyAdjustment(
+      adjOf({
+        id: 'adj-no-obs',
+        basedOnReportId: '',
+        basedOnObservationId: 'obs-not-exist',
+      }),
+    );
     expect(r.ok).toBe(false);
     expect(r.reason).toContain('观察记录不存在');
   });
@@ -218,7 +276,7 @@ describe('复核05-6 R3 起点可比性', () => {
     // v2 denotes an explicitly confirmed answer; legacy calm may be an old default.
     const key = 'v2:m|家里|v|a|calm|s';
     const cmp = assessComparability([key, key]);
-    expect(cmp.comparable).toBe(true);          // 本期一致
+    expect(cmp.comparable).toBe(true); // 本期一致
     const base = compareToBaseline(key, null);
     expect(base.status).toBe('baseline-unknown'); // 起点未知
     // 严格判定：本期一致 AND 起点 matched 才允许对照

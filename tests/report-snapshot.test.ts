@@ -11,11 +11,17 @@ function makeStorage() {
   const map = new Map<string, string>();
   return {
     getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
-    setItem: (k: string, v: string) => { map.set(k, v); },
-    removeItem: (k: string) => { map.delete(k); },
+    setItem: (k: string, v: string) => {
+      map.set(k, v);
+    },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
+    get length() {
+      return map.size;
+    },
     raw: map,
   };
 }
@@ -23,7 +29,10 @@ function makeStorage() {
 async function freshStore() {
   vi.stubGlobal('localStorage', makeStorage());
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
   });
   const { useDemo } = await import('../src/stores/demo');
@@ -73,13 +82,29 @@ describe('R06 报告快照冻结', () => {
 
     // 增加一条观察（改变当前状态）
     const obs: Observation = {
-      id: 'obs-new', childId: store.child.id, goalId: 'goal-g01',
-      planId: 'plan-demo-01', planVersion: 1, activityCode: 'C02-A01',
-      sessionId: null, observedAt: '2026-11-17', observer: '测试',
-      scene: '新场景', materials: 'm', visualSupport: 'v', adultResponse: 'a',
-      steps: [], childExperience: 'unknown', experienceSource: 'observation',
-      childExpression: '', familyBurden: 'unknown', burdenNote: '', note: '',
-      rushed: false, conditionsKey: 'k', savedAt: new Date().toISOString(),
+      id: 'obs-new',
+      childId: store.child.id,
+      goalId: 'goal-g01',
+      planId: 'plan-demo-01',
+      planVersion: 1,
+      activityCode: 'C02-A01',
+      sessionId: null,
+      observedAt: '2026-11-17',
+      observer: '测试',
+      scene: '新场景',
+      materials: 'm',
+      visualSupport: 'v',
+      adultResponse: 'a',
+      steps: [],
+      childExperience: 'unknown',
+      experienceSource: 'observation',
+      childExpression: '',
+      familyBurden: 'unknown',
+      burdenNote: '',
+      note: '',
+      rushed: false,
+      conditionsKey: 'k',
+      savedAt: new Date().toISOString(),
     };
     store.saveObservation(obs);
 
@@ -138,7 +163,11 @@ describe('R06 报告快照冻结', () => {
 
   it('切换版本读到的分别是各自冻结内容', () => {
     const r1 = snap({ id: 'R3-v1-a', payload: { totalObservations: 1, domains: [], gaps: ['旧缺口'] } });
-    const r2 = snap({ id: 'R3-v2-b', version: 2, payload: { totalObservations: 5, domains: [], gaps: ['新缺口'] } });
+    const r2 = snap({
+      id: 'R3-v2-b',
+      version: 2,
+      payload: { totalObservations: 5, domains: [], gaps: ['新缺口'] },
+    });
     store.addReport(r1);
     store.addReport(r2);
 

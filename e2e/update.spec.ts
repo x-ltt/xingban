@@ -4,14 +4,21 @@ import { resolve, relative, extname } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { backupPassword, fresh, prepareOffline, saveEvidence, setupAdult, shot, unlock } from './helpers';
 
-const mime: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp' };
+const mime: Record<string, string> = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+};
 
 test('T33 T34 首页预缓存带 Vary 头时仍可关页断网重开', async ({ page, context }, info) => {
   await fresh(page);
   await prepareOffline(page);
   const cached = await page.evaluate(async () => {
-    const name = (await caches.keys()).find(key => key.startsWith('tongyu-shell-'));
+    const name = (await caches.keys()).find((key) => key.startsWith('tongyu-shell-'));
     if (!name) throw new Error('没有已准备的构建缓存。');
     const cache = await caches.open(name);
     const html = await cache.match('/index.html', { ignoreVary: true });
@@ -21,11 +28,17 @@ test('T33 T34 首页预缓存带 Vary 头时仍可关页断网重开', async ({ 
     const originalVary = headers.get('Vary');
     headers.set('Vary', 'X-Tongyu-Test-Variant');
     await cache.delete('/index.html', { ignoreVary: true });
-    await cache.put(new Request('/index.html', { headers: { 'X-Tongyu-Test-Variant': 'precache' } }),
-      new Response(await html.text(), { headers }));
+    await cache.put(
+      new Request('/index.html', { headers: { 'X-Tongyu-Test-Variant': 'precache' } }),
+      new Response(await html.text(), { headers }),
+    );
 
-    return { name, originalVary, defaultMatch: Boolean(await cache.match('/index.html')),
-      pathMatch: Boolean(await cache.match('/index.html', { ignoreVary: true })) };
+    return {
+      name,
+      originalVary,
+      defaultMatch: Boolean(await cache.match('/index.html')),
+      pathMatch: Boolean(await cache.match('/index.html', { ignoreVary: true })),
+    };
   });
   expect(cached).toMatchObject({ defaultMatch: false, pathMatch: true });
 
@@ -47,9 +60,11 @@ test('T35 真实服务线程更新失败保留旧包与资料，随后切换更�
   const directory = resolve('dist');
   const shipped = JSON.parse(await readFile(resolve(directory, 'version.json'), 'utf8')).version as string;
   const update = shipped + '.fixture2';
-  const replacedAssets = new Map((await readdir(resolve(directory, 'assets')))
-    .filter(file => /\.(js|css)$/.test(file))
-    .map(file => [file, file.replace(/\.(js|css)$/, '.fixture2.$1')]));
+  const replacedAssets = new Map(
+    (await readdir(resolve(directory, 'assets')))
+      .filter((file) => /\.(js|css)$/.test(file))
+      .map((file) => [file, file.replace(/\.(js|css)$/, '.fixture2.$1')]),
+  );
   const decodeAsset = new Map([...replacedAssets].map(([old, next]) => [next, old]));
   let phase: 'shipped' | 'broken' | 'updated' = 'shipped';
   const requests: { phase: string; path: string; status: number }[] = [];
@@ -60,25 +75,35 @@ test('T35 真实服务线程更新失败保留旧包与资料，随后切换更�
       return;
     }
     const path = url.pathname === '/' ? '/index.html' : url.pathname;
-    const original = path.startsWith('/assets/') ? '/assets/' + (decodeAsset.get(path.slice(8)) ?? path.slice(8)) : path;
+    const original = path.startsWith('/assets/')
+      ? '/assets/' + (decodeAsset.get(path.slice(8)) ?? path.slice(8))
+      : path;
     const file = resolve(directory, '.' + original);
-    if (relative(directory, file).startsWith('..')) { response.writeHead(404).end(); return; }
+    if (relative(directory, file).startsWith('..')) {
+      response.writeHead(404).end();
+      return;
+    }
     try {
       let body: Buffer | string = await readFile(file);
-      if (phase !== 'shipped' && (/\.(js|html|json)$/.test(path))) {
+      if (phase !== 'shipped' && /\.(js|html|json)$/.test(path)) {
         body = body.toString().replaceAll(shipped, phase === 'broken' ? update + '.broken' : update);
         for (const [oldAsset, replacement] of replacedAssets) body = body.replaceAll(oldAsset, replacement);
-        if (phase === 'broken' && path === '/sw.js') body = body.replace('/brand/tongyu-512.png', '/fixture-missing-icon.png');
+        if (phase === 'broken' && path === '/sw.js')
+          body = body.replace('/brand/tongyu-512.png', '/fixture-missing-icon.png');
       }
       requests.push({ phase, path, status: 200 });
-      response.writeHead(200, { 'Content-Type': mime[extname(path)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', Vary: 'Origin' });
+      response.writeHead(200, {
+        'Content-Type': mime[extname(path)] ?? 'application/octet-stream',
+        'Cache-Control': 'no-cache',
+        Vary: 'Origin',
+      });
       response.end(body);
     } catch {
       requests.push({ phase, path, status: 404 });
       response.writeHead(404).end();
     }
   });
-  await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
   const port = (server.address() as { port: number }).port;
   const start = `http://127.0.0.1:${port}/#/family`;
   try {
@@ -96,8 +121,15 @@ test('T35 真实服务线程更新失败保留旧包与资料，随后切换更�
     await expect(page.getByText('构建 ' + shipped, { exact: false })).toBeVisible();
 
     phase = 'broken';
-    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration('/'))?.update().then(() => true).catch(() => false));
-    await expect.poll(() => requests.some(req => req.path === '/fixture-missing-icon.png' && req.status === 404)).toBe(true);
+    await page.evaluate(async () =>
+      (await navigator.serviceWorker.getRegistration('/'))
+        ?.update()
+        .then(() => true)
+        .catch(() => false),
+    );
+    await expect
+      .poll(() => requests.some((req) => req.path === '/fixture-missing-icon.png' && req.status === 404))
+      .toBe(true);
     await expect(page.getByRole('button', { name: '保存后切换到新版' })).toHaveCount(0);
     await page.reload();
     await expect(page.getByText('构建 ' + shipped, { exact: false })).toBeVisible();
@@ -109,19 +141,28 @@ test('T35 真实服务线程更新失败保留旧包与资料，随后切换更�
 
     phase = 'updated';
     await page.getByRole('link', { name: '更多', exact: true }).click();
-    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration('/'))?.update().then(() => true).catch(() => false));
+    await page.evaluate(async () =>
+      (await navigator.serviceWorker.getRegistration('/'))
+        ?.update()
+        .then(() => true)
+        .catch(() => false),
+    );
     await page.getByRole('button', { name: '保存后切换到新版' }).click();
     await expect(page.getByText('构建 ' + update, { exact: false })).toBeVisible();
     await page.getByRole('link', { name: '记录', exact: true }).click();
     await unlock(page);
     await page.getByRole('button', { name: /随时表达/ }).click();
     await expect(page.getByText('更新前保留的合成记录', { exact: true })).toBeVisible();
-    saveEvidence(info, 'T35-update-fixture.json', { shipped, update, phases:
-      requests.filter(item => item.path === '/sw.js' || item.status !== 200), recordAfterUpdate: 1 });
+    saveEvidence(info, 'T35-update-fixture.json', {
+      shipped,
+      update,
+      phases: requests.filter((item) => item.path === '/sw.js' || item.status !== 200),
+      recordAfterUpdate: 1,
+    });
   } finally {
     await page.close();
     server.closeAllConnections();
-    await new Promise<void>(done => server.close(() => done()));
+    await new Promise<void>((done) => server.close(() => done()));
   }
 });
 
@@ -139,18 +180,26 @@ test('T35 T39 损坏的库拒绝覆盖旧内容，使用验证过的加密备份
   const downloaded = page.waitForEvent('download');
   await page.getByRole('button', { name: '生成加密备份' }).click();
   const archive = (await (await downloaded).path())!;
-  await page.evaluate(() => new Promise<void>((resolve, reject) => {
-    const request = indexedDB.open('tongyu.family.private', 1);
-    request.onsuccess = () => {
-      const db = request.result;
-      const tx = db.transaction('encrypted', 'readwrite');
-      const store = tx.objectStore('encrypted');
-      const read = store.get('family');
-      read.onsuccess = () => { store.put({ ...read.result, version: 99 }, 'family'); };
-      tx.oncomplete = () => { db.close(); resolve(); };
-      tx.onabort = () => reject(tx.error);
-    };
-  }));
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('tongyu.family.private', 1);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('encrypted', 'readwrite');
+          const store = tx.objectStore('encrypted');
+          const read = store.get('family');
+          read.onsuccess = () => {
+            store.put({ ...read.result, version: 99 }, 'family');
+          };
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onabort = () => reject(tx.error);
+        };
+      }),
+  );
   await page.reload();
   await expect(page.getByText('这台设备的资料暂时无法读取')).toBeVisible();
   await page.getByLabel('选择备份文件').setInputFiles(archive);

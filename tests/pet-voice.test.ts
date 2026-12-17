@@ -6,14 +6,18 @@ function setup() {
     lang = '';
     continuous = true;
     interimResults = true;
-    onresult: ((event: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null = null;
+    onresult:
+      | ((event: { results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void)
+      | null = null;
     onspeechend: (() => void) | null = null;
     onerror: ((event: { error: string }) => void) | null = null;
     onend: (() => void) | null = null;
     start = vi.fn();
     stop = vi.fn();
     abort = vi.fn();
-    constructor() { active = this; }
+    constructor() {
+      active = this;
+    }
   }
 
   let active: Recognition | undefined;
@@ -27,9 +31,22 @@ function setup() {
   const voice = usePetVoice(transcript, () => 0.4, {
     webkitSpeechRecognition: Recognition,
     SpeechSynthesisUtterance: Utterance as unknown as typeof SpeechSynthesisUtterance,
-    speechSynthesis: { getVoices: () => [{ lang: 'en-US' }, mandarin], cancel, speak } as unknown as SpeechSynthesis,
+    speechSynthesis: {
+      getVoices: () => [{ lang: 'en-US' }, mandarin],
+      cancel,
+      speak,
+    } as unknown as SpeechSynthesis,
   });
-  return { voice, transcript, cancel, speak, mandarin, get active() { return active!; } };
+  return {
+    voice,
+    transcript,
+    cancel,
+    speak,
+    mandarin,
+    get active() {
+      return active!;
+    },
+  };
 }
 
 describe('点点语音', () => {
@@ -41,7 +58,10 @@ describe('点点语音', () => {
     expect(active.lang).toBe('zh-CN');
     expect(active.start).toHaveBeenCalledOnce();
     active.onresult?.({
-      results: [{ isFinal: true, 0: { transcript: ' 你好点点 ' } }, { isFinal: false, 0: { transcript: '忽略' } }],
+      results: [
+        { isFinal: true, 0: { transcript: ' 你好点点 ' } },
+        { isFinal: false, 0: { transcript: '忽略' } },
+      ],
     });
     active.onspeechend?.();
     expect(active.stop).toHaveBeenCalledOnce();

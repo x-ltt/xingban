@@ -1,5 +1,11 @@
 import { conditionsKeyOf } from '../lib/charts';
-import { DEMO_CHILD, DEMO_PLAN_V1, type Observation, type ObservationStepRecord, type SupportLevel } from './demo';
+import {
+  DEMO_CHILD,
+  DEMO_PLAN_V1,
+  type Observation,
+  type ObservationStepRecord,
+  type SupportLevel,
+} from './demo';
 
 const packingConditions = {
   scene: '上学前，在家里餐桌旁',
@@ -76,10 +82,16 @@ const packingObservations: Observation[] = packingExamples.map((example, index) 
   };
 });
 
-type ExampleConditions = Pick<Observation, 'scene' | 'materials' | 'visualSupport' | 'adultResponse' | 'rushed'>;
+type ExampleConditions = Pick<
+  Observation,
+  'scene' | 'materials' | 'visualSupport' | 'adultResponse' | 'rushed'
+>;
 type ExampleStep = Pick<ObservationStepRecord, 'support' | 'supportNote'> &
   Partial<Pick<ObservationStepRecord, 'opportunity' | 'outcome'>>;
-type ExampleObservation = Pick<Observation, 'observedAt' | 'childExperience' | 'experienceSource' | 'childExpression' | 'familyBurden' | 'note'> & {
+type ExampleObservation = Pick<
+  Observation,
+  'observedAt' | 'childExperience' | 'experienceSource' | 'childExpression' | 'familyBurden' | 'note'
+> & {
   conditions: ExampleConditions;
   steps: ExampleStep[];
 };
@@ -246,8 +258,12 @@ const pauseObservations = exampleObservations(
 );
 
 // Used only for the report's simulated preview.
-export const REVIEW_EXAMPLE_OBSERVATIONS = [...packingObservations, ...turnObservations, ...pauseObservations];
+export const REVIEW_EXAMPLE_OBSERVATIONS = [
+  ...packingObservations,
+  ...turnObservations,
+  ...pauseObservations,
+];
 export const REVIEW_EXAMPLE_CUTOFF = REVIEW_EXAMPLE_OBSERVATIONS.reduce(
-  (latest, { observedAt }) => observedAt > latest ? observedAt : latest,
+  (latest, { observedAt }) => (observedAt > latest ? observedAt : latest),
   '',
 );

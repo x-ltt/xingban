@@ -11,7 +11,8 @@
 export const LAST_PATH_KEY = 'xingban.candidate.v1.lastPath';
 
 /** 值得记住的页面：家长工作台与儿童空间，排除纯跳转页与未知路径。 */
-const REMEMBERABLE = /^\/(home|child-profile|plan|courses|records|family-support|knowledge|collaboration|child-space)(\/[^?#]*)?$/;
+const REMEMBERABLE =
+  /^\/(home|child-profile|plan|courses|records|family-support|knowledge|collaboration|child-space)(\/[^?#]*)?$/;
 
 export function normalizePath(path: unknown): string | null {
   if (typeof path !== 'string') return null;

@@ -15,18 +15,18 @@ export type Id = string;
 
 /** 观察中"这一项到底发生了什么"，五态互斥。 */
 export type OpportunityState =
-  | 'unknown'          // 未观察 / 没记录
-  | 'no-opportunity'   // 这次没出现机会
-  | 'happened';        // 机会出现了（再看支持等级）
+  | 'unknown' // 未观察 / 没记录
+  | 'no-opportunity' // 这次没出现机会
+  | 'happened'; // 机会出现了（再看支持等级）
 
 /** 实际支持等级。只有 happened 时才可填。 */
 export type SupportLevel =
-  | 'none'             // 无额外成人提示
-  | 'gesture'          // 手势提示
-  | 'verbal'           // 口头提示
-  | 'model'            // 示范
-  | 'joint'            // 共同完成
-  | 'mixed';           // 多种支持（必须补充具体方式）
+  | 'none' // 无额外成人提示
+  | 'gesture' // 手势提示
+  | 'verbal' // 口头提示
+  | 'model' // 示范
+  | 'joint' // 共同完成
+  | 'mixed'; // 多种支持（必须补充具体方式）
 
 export const SUPPORT_LABEL: Record<SupportLevel, string> = {
   none: '无额外成人提示',
@@ -61,7 +61,9 @@ export function isCompleted(s: { opportunity: OpportunityState; outcome: StepOut
 
 /** 无额外成人提示完成：既明确完成，又确实没有额外帮助。 */
 export function isIndependentComplete(s: {
-  opportunity: OpportunityState; outcome: StepOutcome; support: SupportLevel | null;
+  opportunity: OpportunityState;
+  outcome: StepOutcome;
+  support: SupportLevel | null;
 }): boolean {
   return isCompleted(s) && s.support === 'none';
 }
@@ -269,10 +271,10 @@ export interface ReportSnapshot {
  * R03：变更必须由这个字段决定，不能用文案里是否出现"拆"之类的字符串匹配。
  */
 export type AdjustmentAction =
-  | 'split-packing-step'   // 把放物步骤拆小（唯一会改 packingSteps 的动作）
-  | 'add-card'             // 在清单/支持条件里增加一张卡
-  | 'reduce-frequency'     // 降低活动频次
-  | 'none';                // 仅记录，不改结构
+  | 'split-packing-step' // 把放物步骤拆小（唯一会改 packingSteps 的动作）
+  | 'add-card' // 在清单/支持条件里增加一张卡
+  | 'reduce-frequency' // 降低活动频次
+  | 'none'; // 仅记录，不改结构
 
 export interface AdjustmentChange {
   action: AdjustmentAction;
@@ -323,7 +325,8 @@ export interface CollabFeedback {
 // 演示数据
 // ---------------------------------------------------------------------------
 
-export const DEMO_NOTICE = '演示资料：以下儿童、观察与报告均为合成示例，不是真实儿童记录，也不代表平台已产生帮助效果。';
+export const DEMO_NOTICE =
+  '演示资料：以下儿童、观察与报告均为合成示例，不是真实儿童记录，也不代表平台已产生帮助效果。';
 
 export const DEMO_CHILD: Child = {
   id: 'child-demo-01',
@@ -336,7 +339,8 @@ export const DEMO_CHILD: Child = {
   interests: ['小汽车', '轻拍铃鼓', '把东西装进包再拿出来'],
   communication: '主要用指物、递物和两张图卡（"帮我" "停一下"）表达；口语短句 2—3 字，需要时用成人确认。',
   sensory: '对突然的高音和嘈杂环境敏感；喜欢轻拍、低音量；不喜欢被突然触碰。',
-  background: '已有三甲医院发育行为科诊断（2024 年），诊断资料在家长处保存；无听力、视力问题；睡眠偶有入睡困难。',
+  background:
+    '已有三甲医院发育行为科诊断（2024 年），诊断资料在家长处保存；无听力、视力问题；睡眠偶有入睡困难。',
   familyConcern: '出门前准备经常需要连续催促，家长希望减少重复提醒；同时希望孩子能主动说出"帮我"。',
 };
 
@@ -349,55 +353,67 @@ export const DEMO_ASSESSMENT: Assessment = {
   preparedBy: '家长（主要照护者）整理，未经过专业复核',
   findings: [
     {
-      id: 'F01', domain: '沟通与社会互动',
-      statement: '在需要帮助时，孩子会递出「帮我」图卡或把物品推给成人；成人多数能及时回应。已观察到 3 次自然机会，其中 2 次为主动递卡，1 次需成人先问「要不要帮忙」。',
+      id: 'F01',
+      domain: '沟通与社会互动',
+      statement:
+        '在需要帮助时，孩子会递出「帮我」图卡或把物品推给成人；成人多数能及时回应。已观察到 3 次自然机会，其中 2 次为主动递卡，1 次需成人先问「要不要帮忙」。',
       sources: ['X01 情境观察（星伴自编，非标准化量表）'],
       status: 'known',
     },
     {
-      id: 'F02', domain: '生活适应与自主',
-      statement: '出门准备时，孩子可以自己选物品。放进包时，口头提醒能帮孩子接着做。一起检查时，可以由成人带着看。',
+      id: 'F02',
+      domain: '生活适应与自主',
+      statement:
+        '出门准备时，孩子可以自己选物品。放进包时，口头提醒能帮孩子接着做。一起检查时，可以由成人带着看。',
       sources: ['X01 情境观察（星伴自编，非标准化量表）'],
       status: 'known',
     },
     {
-      id: 'F03', domain: '照护者与家庭支持',
-      statement: '主要照护者说，工作日早晨时间紧张，准备和提醒孩子占去大部分精力，平时大多由自己负责。到了周末，祖辈可以帮一小会儿。',
+      id: 'F03',
+      domain: '照护者与家庭支持',
+      statement:
+        '主要照护者说，工作日早晨时间紧张，准备和提醒孩子占去大部分精力，平时大多由自己负责。到了周末，祖辈可以帮一小会儿。',
       sources: ['X01 家长访谈（星伴自编）'],
       status: 'known',
     },
     {
-      id: 'F04', domain: '感官与健康背景',
+      id: 'F04',
+      domain: '感官与健康背景',
       statement: '在家长描述和两次现场观察中，孩子对突然的高音比较敏感，在嘈杂场所会捂耳朵。',
       sources: ['X01 家长访谈'],
       status: 'partial',
     },
     {
-      id: 'F05', domain: '学习、认知与运动',
+      id: 'F05',
+      domain: '学习、认知与运动',
       statement: '如果家里想进一步了解学习、认知或运动，可以先从孩子平时的活动看起。',
       sources: [],
       status: 'gap',
     },
     {
-      id: 'F06', domain: '情绪、注意与行为',
+      id: 'F06',
+      domain: '情绪、注意与行为',
       statement: '家长提到，孩子在切换活动时会明显抗拒。回顾时可以留意容易发生在什么场景。',
       sources: [],
       status: 'gap',
     },
     {
-      id: 'F07', domain: '生活质量与体验',
+      id: 'F07',
+      domain: '生活质量与体验',
       statement: '想了解孩子的体验时，可以先听孩子用自己熟悉的方式表达。',
       sources: [],
       status: 'gap',
     },
     {
-      id: 'F08', domain: '优势兴趣与偏好',
+      id: 'F08',
+      domain: '优势兴趣与偏好',
       statement: '孩子喜欢轻拍的声音，也喜欢按顺序排列物品。在熟悉的环境里，孩子愿意重复自己喜欢的玩法。',
       sources: ['X01 家长访谈', '星伴自编辅助选择（非 PMP-C 结果）'],
       status: 'known',
     },
     {
-      id: 'F09', domain: '生活参与与环境',
+      id: 'F09',
+      domain: '生活参与与环境',
       statement: '目前主要了解的是孩子在家里的情况。需要了解学校或社区时，可以和熟悉这些场景的人聊聊。',
       sources: ['X01 家长访谈'],
       status: 'partial',
@@ -408,10 +424,18 @@ export const DEMO_ASSESSMENT: Assessment = {
   // 字段结构保留，用于说明真实使用时应当记录哪些元数据。
   toolResults: [
     {
-      id: 'TR-01', toolId: 'T02', version: 'ABAS-II 中文版（儿童用，6—18 岁）', language: '简体中文',
-      ageForm: '6—18 岁', informantType: '家长', informantRole: '待填写',
-      filledAt: '', recallWindow: '按手册',
-      scene: '', assistance: '', sourceFile: '',
+      id: 'TR-01',
+      toolId: 'T02',
+      version: 'ABAS-II 中文版（儿童用，6—18 岁）',
+      language: '简体中文',
+      ageForm: '6—18 岁',
+      informantType: '家长',
+      informantRole: '待填写',
+      filledAt: '',
+      recallWindow: '按手册',
+      scene: '',
+      assistance: '',
+      sourceFile: '',
       rawUnit: '标准分（均值 100，标准差 15）',
       scoringBasis: '按中文版手册计分（须由正式施测方出具）',
       status: 'not-administered',
@@ -419,10 +443,18 @@ export const DEMO_ASSESSMENT: Assessment = {
       note: '可参考正式施测报告中的原单位数值、报告者与日期。',
     },
     {
-      id: 'TR-02', toolId: 'T03', version: 'Communication Matrix 简体中文专业版', language: '简体中文',
-      ageForm: '按沟通水平（非年龄）', informantType: '评估人员', informantRole: '待填写',
-      filledAt: '', recallWindow: '当前沟通水平',
-      scene: '', assistance: '', sourceFile: '',
+      id: 'TR-02',
+      toolId: 'T03',
+      version: 'Communication Matrix 简体中文专业版',
+      language: '简体中文',
+      ageForm: '按沟通水平（非年龄）',
+      informantType: '评估人员',
+      informantRole: '待填写',
+      filledAt: '',
+      recallWindow: '当前沟通水平',
+      scene: '',
+      assistance: '',
+      sourceFile: '',
       rawUnit: '等级状态（初现 / 掌握 / 未使用 / 已超越）',
       scoringBasis: '按官方流程整理（须由受训评估人员完成）',
       status: 'not-administered',
@@ -430,10 +462,18 @@ export const DEMO_ASSESSMENT: Assessment = {
       note: '报告中的表达方式描述来自星伴情境观察。',
     },
     {
-      id: 'TR-03', toolId: 'T08', version: 'CGSQ 中文版（21 题，1—5 级）', language: '简体中文',
-      ageForm: '照护者', informantType: '家长', informantRole: '待填写',
-      filledAt: '', recallWindow: '近 6 个月',
-      scene: '', assistance: '', sourceFile: '',
+      id: 'TR-03',
+      toolId: 'T08',
+      version: 'CGSQ 中文版（21 题，1—5 级）',
+      language: '简体中文',
+      ageForm: '照护者',
+      informantType: '家长',
+      informantRole: '待填写',
+      filledAt: '',
+      recallWindow: '近 6 个月',
+      scene: '',
+      assistance: '',
+      sourceFile: '',
       rawUnit: '总分 21—105（越高负担越大）',
       scoringBasis: '按研究用计分方式',
       status: 'not-administered',
@@ -452,10 +492,13 @@ export const DEMO_PLAN_ID = 'plan-demo-01';
 
 export const DEMO_GOALS_V1: Goal[] = [
   {
-    id: 'goal-g01', code: 'G01', title: '出门准备：把选好的东西放进包',
+    id: 'goal-g01',
+    code: 'G01',
+    title: '出门准备：把选好的东西放进包',
     findingIds: ['F02', 'F01'],
     wish: '家长希望早晨少一些重复催促；孩子希望自己"像大人一样"把东西装好。',
-    baseline: '3 次观察中，第 1 步可独立完成 3/3；第 2 步无额外提示完成 0/3，多数需要口头提示，1 次需要共同完成。',
+    baseline:
+      '3 次观察中，第 1 步可独立完成 3/3；第 2 步无额外提示完成 0/3，多数需要口头提示，1 次需要共同完成。',
     supports: '固定视觉清单（三张实物照片）、材料放在桌面固定位置、成人一次只给一条指令。',
     observable: '在第 2 步（放进包）中，孩子无需额外成人提示把选定物品放入包内。',
     activityCodes: ['C02-A01'],
@@ -472,7 +515,9 @@ export const DEMO_GOALS_V1: Goal[] = [
     state: 'active',
   },
   {
-    id: 'goal-g02', code: 'G02', title: '共同活动中的轮流',
+    id: 'goal-g02',
+    code: 'G02',
+    title: '共同活动中的轮流',
     findingIds: ['F08', 'F01'],
     wish: '孩子喜欢轻拍声音；家长希望有来有回的短互动，而不只是各自玩。',
     baseline: '2 次观察中，孩子愿意参与声音活动 2/2；出现可辨认的回应回合 0—1 次，需要成人先示范。',
@@ -492,7 +537,9 @@ export const DEMO_GOALS_V1: Goal[] = [
     state: 'active',
   },
   {
-    id: 'goal-g03', code: 'G03', title: '表达求助或暂停',
+    id: 'goal-g03',
+    code: 'G03',
+    title: '表达求助或暂停',
     findingIds: ['F01', 'F04'],
     wish: '孩子已经会递"帮我"卡；家长希望"停一下"也能被用起来，并在嘈杂场合先说出来而不是直接捂耳朵。',
     baseline: '"帮我"卡：3 次机会中主动使用 2 次；"停一下"卡：3 次机会中主动使用 0 次，均为成人先发现不适。',
@@ -532,19 +579,25 @@ export const DEMO_PLAN_V1: PlanVersion = {
 
 export const DEMO_COLLAB_MEMBERS: CollabMember[] = [
   {
-    id: 'cm-01', role: '家庭', scene: '家里 / 早晨出门',
+    id: 'cm-01',
+    role: '家庭',
+    scene: '家里 / 早晨出门',
     fakeLabel: '主要照护者（演示角色）',
     focus: '固定视觉清单与"帮我 / 停一下"图卡；记录每次实际支持。',
     note: '演示角色，不代表真实参与人。',
   },
   {
-    id: 'cm-02', role: '学校', scene: '教室 / 收拾学习用品',
+    id: 'cm-02',
+    role: '学校',
+    scene: '教室 / 收拾学习用品',
     fakeLabel: '班级教师（演示角色，未建立联系）',
     focus: '同一清单换到学校场景是否可用；目前无资料。',
     note: '本轮不实现邀请或真实共享；此条仅为信息结构示例。',
   },
   {
-    id: 'cm-03', role: '社区', scene: '小区 / 出门路上',
+    id: 'cm-03',
+    role: '社区',
+    scene: '小区 / 出门路上',
     fakeLabel: '社区支持（演示角色，未建立联系）',
     focus: '在户外嘈杂环境使用"停一下"图卡。',
     note: '本轮不填真实机构名称，也不声称已建立合作。',

@@ -2,17 +2,26 @@ import { chromium, expect } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const address = new URL(process.argv[2] ?? 'http://127.0.0.1:5182/');
-if (address.protocol !== 'http:' || address.hostname !== '127.0.0.1') throw new Error('This check uses only loopback.');
+if (address.protocol !== 'http:' || address.hostname !== '127.0.0.1')
+  throw new Error('This check uses only loopback.');
 const version = JSON.parse(readFileSync('dist/version.json', 'utf8')).version;
 const output = 'docs/acceptance/evidence/launch';
 const browser = await chromium.launch();
-const context = await browser.newContext({ locale: 'zh-CN', timezoneId: 'Asia/Shanghai', serviceWorkers: 'block' });
+const context = await browser.newContext({
+  locale: 'zh-CN',
+  timezoneId: 'Asia/Shanghai',
+  serviceWorkers: 'block',
+});
 const page = await context.newPage();
 try {
-  await page.addInitScript(() => { window.print = () => {}; });
+  await page.addInitScript(() => {
+    window.print = () => {};
+  });
   let resume;
-  const preparation = new Promise(resolve => { resume = resolve; });
-  await page.route(/\/assets\/FamilyApp-[\w-]+\.js$/, async route => {
+  const preparation = new Promise((resolve) => {
+    resume = resolve;
+  });
+  await page.route(/\/assets\/FamilyApp-[\w-]+\.js$/, async (route) => {
     await preparation;
     await route.continue();
   });
@@ -25,16 +34,16 @@ try {
 
   const mainAction = page.getByRole('button', { name: '安排变了', exact: true });
   await page.getByRole('heading', { level: 1 }).focus();
-  const firstChoice=page.getByRole('button',{name:'给孩子选',exact:true});
+  const firstChoice = page.getByRole('button', { name: '给孩子选', exact: true });
   const homeOrder = [
     firstChoice,
-    page.getByRole('button',{name:'改问题和选项',exact:true}),
+    page.getByRole('button', { name: '改问题和选项', exact: true }),
     mainAction,
-    page.getByRole('button',{name:'我想说',exact:true}),
-    page.getByRole('button',{name:'做件日常小事',exact:true}),
+    page.getByRole('button', { name: '我想说', exact: true }),
+    page.getByRole('button', { name: '做件日常小事', exact: true }),
     page.getByRole('button', { name: '记一句', exact: true }),
     page.getByRole('checkbox', { name: '今天只用卡片' }),
-    page.getByRole('button',{ name:'编辑常用表达' }),
+    page.getByRole('button', { name: '编辑常用表达' }),
     page.getByRole('link', { name: '开始今天的活动' }),
     page.getByRole('link', { name: '换个活动' }),
     page.getByRole('link', { name: '回看记录' }),
@@ -96,7 +105,11 @@ try {
   await page.getByRole('button', { name: '纸卡与交接' }).click();
   await page.getByLabel('选择用途').selectOption('child');
   await expect(page.getByLabel('纸卡预览').getByRole('listitem')).toHaveCount(24);
-  await page.pdf({ path: output + '/T31-multipage-child.pdf', printBackground: true, preferCSSPageSize: true });
+  await page.pdf({
+    path: output + '/T31-multipage-child.pdf',
+    printBackground: true,
+    preferCSSPageSize: true,
+  });
 
   await page.goto(new URL('#/demo', address).href);
   await expect(page.locator('.home-intro h1')).toBeVisible();
@@ -108,13 +121,32 @@ try {
   await page.getByRole('button', { name: '打印已保存的纸卡' }).click();
   await expect(page.locator('body')).toHaveClass(/town-printing/);
   await page.emulateMedia({ media: 'print' });
-  await page.pdf({ path: output + '/T43-legacy-support.pdf', printBackground: true, preferCSSPageSize: true });
-  writeFileSync(output + '/browser-details.json', JSON.stringify({
-    version, loadingState: true, historyGuard: true, legacyPrint: true, keyboardFocus: true,
-    familyEmptyPagesAt390: emptyPages.map(([route]) => route), longPrintSteps: 24,
-    syntheticFixture: true, chromium: browser.version(),
-  }, null, 2));
-  console.log('Loading, keyboard focus, mobile empty states, navigation history lock and legacy print were verified.');
+  await page.pdf({
+    path: output + '/T43-legacy-support.pdf',
+    printBackground: true,
+    preferCSSPageSize: true,
+  });
+  writeFileSync(
+    output + '/browser-details.json',
+    JSON.stringify(
+      {
+        version,
+        loadingState: true,
+        historyGuard: true,
+        legacyPrint: true,
+        keyboardFocus: true,
+        familyEmptyPagesAt390: emptyPages.map(([route]) => route),
+        longPrintSteps: 24,
+        syntheticFixture: true,
+        chromium: browser.version(),
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(
+    'Loading, keyboard focus, mobile empty states, navigation history lock and legacy print were verified.',
+  );
 } finally {
   await browser.close();
 }

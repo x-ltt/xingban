@@ -13,8 +13,14 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['json', { outputFile: 'docs/acceptance/evidence/e2e/results.json' }]],
   outputDir: 'docs/acceptance/evidence/e2e/diagnostics',
-  use: { baseURL: address, locale: 'zh-CN', timezoneId: 'Asia/Shanghai', trace: { mode:'retain-on-failure', sources:true, screenshots:false, snapshots:false },
-    screenshot: 'only-on-failure', acceptDownloads: true },
+  use: {
+    baseURL: address,
+    locale: 'zh-CN',
+    timezoneId: 'Asia/Shanghai',
+    trace: { mode: 'retain-on-failure', sources: true, screenshots: false, snapshots: false },
+    screenshot: 'only-on-failure',
+    acceptDownloads: true,
+  },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     // Keep action traces and the explicit evidence screenshots. Continuous

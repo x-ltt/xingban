@@ -37,8 +37,13 @@ defineProps<{ to?: RouteLocationRaw }>();
   text-align: start;
   text-decoration: none;
 }
-.back-button svg { flex: none; }
-.back-button span { min-width: 0; overflow-wrap: anywhere; }
+.back-button svg {
+  flex: none;
+}
+.back-button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .back-button:hover:not(:disabled) {
   background: var(--primary-fill);
   text-decoration: none;

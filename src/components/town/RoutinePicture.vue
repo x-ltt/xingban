@@ -7,8 +7,12 @@ const picture = computed(() => routinePicture(props.label));
 </script>
 
 <template>
-  <span v-if="picture" class="routine-picture"
-    :style="{ backgroundImage: 'url(' + picture.src + ')', backgroundPosition: picture.position }" aria-hidden="true"></span>
+  <span
+    v-if="picture"
+    class="routine-picture"
+    :style="{ backgroundImage: 'url(' + picture.src + ')', backgroundPosition: picture.position }"
+    aria-hidden="true"
+  ></span>
 </template>
 
 <style scoped>

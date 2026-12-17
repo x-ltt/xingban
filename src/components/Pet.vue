@@ -71,8 +71,8 @@ const PET_SIZE = computed(() => {
 const petPx = computed(() => PET_SIZE.value);
 const EDGE = 12;
 const MOBILE_BOTTOM_INSET = 72;
-const DRAG_THRESHOLD = 6;   // px，小于此位移视为点击
-const DRAG_TIME = 260;      // ms，短按视为点击
+const DRAG_THRESHOLD = 6; // px，小于此位移视为点击
+const DRAG_TIME = 260; // ms，短按视为点击
 
 /**
  * R07：使用用户已认可的黄色软绒小星星素材（第2阶段_报告页面样稿\素材\星星点点），
@@ -86,7 +86,7 @@ const panelEl = ref<HTMLElement | null>(null);
 const dragging = ref(false);
 const open = ref(false);
 const pressed = ref(false);
-const nudged = ref(false);   // 是否因为避让而移动过
+const nudged = ref(false); // 是否因为避让而移动过
 
 /** 位置：优先用存储的坐标；否则用停靠位置换算 */
 const pos = ref<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -114,7 +114,7 @@ function clampPos(x: number, y: number) {
 
 function applyDock(dock: 'left' | 'right' | 'bottom-right') {
   const { w, h } = viewport();
-  const bottomBar = w <= 1000 ? MOBILE_BOTTOM_INSET : 24;   // 手机上给底栏让位
+  const bottomBar = w <= 1000 ? MOBILE_BOTTOM_INSET : 24; // 手机上给底栏让位
   if (dock === 'left') pos.value = clampPos(EDGE, h * 0.55);
   else if (dock === 'right') pos.value = clampPos(w - PET_SIZE.value - EDGE, h * 0.55);
   else pos.value = clampPos(w - PET_SIZE.value - EDGE, h - PET_SIZE.value - bottomBar);
@@ -140,16 +140,18 @@ function avoidControls() {
   const navigation = '[data-pet-navigation]';
   const controlGroup = '[data-pet-avoid-group]';
   // 窄屏保留拖拽坐标，只临时让开占满一整行的小城导航。
-  const selectors = store.prefs.petPos ? navigation : [
-    'button.primary',
-    'input:not([type="hidden"])',
-    'textarea',
-    'select',
-    'audio',
-    '[data-pet-avoid]',
-    controlGroup,
-    navigation,
-  ].join(',');
+  const selectors = store.prefs.petPos
+    ? navigation
+    : [
+        'button.primary',
+        'input:not([type="hidden"])',
+        'textarea',
+        'select',
+        'audio',
+        '[data-pet-avoid]',
+        controlGroup,
+        navigation,
+      ].join(',');
 
   const targets = Array.from(document.querySelectorAll<HTMLElement>(selectors)).filter((t) => {
     if (t.closest('[data-pet-own]')) return false;
@@ -171,7 +173,10 @@ function avoidControls() {
     const overlapY = Math.min(r.bottom, rect.bottom) - Math.max(r.top, rect.top);
     if (overlapX > 0 && overlapY > 0) {
       const area = overlapX * overlapY;
-      if (area < bestArea) { bestArea = area; hit = rect; }
+      if (area < bestArea) {
+        bestArea = area;
+        hit = rect;
+      }
     }
   }
   if (!hit) return;
@@ -182,21 +187,28 @@ function avoidControls() {
     { axis: 'x' as const, to: hit.right + pad + 4 },
     { axis: 'y' as const, to: hit.top - PET_SIZE.value - pad - 4 },
     { axis: 'y' as const, to: hit.bottom + pad + 4 },
-  ].map((c) => {
-    const dist = c.axis === 'x' ? Math.abs(c.to - pos.value.x) : Math.abs(c.to - pos.value.y);
-    return { ...c, dist };
-  }).sort((a, b) => a.dist - b.dist);
+  ]
+    .map((c) => {
+      const dist = c.axis === 'x' ? Math.abs(c.to - pos.value.x) : Math.abs(c.to - pos.value.y);
+      return { ...c, dist };
+    })
+    .sort((a, b) => a.dist - b.dist);
 
   for (const c of candidates) {
-    const next = c.axis === 'x'
-      ? clampPos(c.to, pos.value.y)
-      : clampPos(pos.value.x, c.to);
+    const next = c.axis === 'x' ? clampPos(c.to, pos.value.y) : clampPos(pos.value.x, c.to);
     // 确认移动后确实不再重叠
     const nr = {
-      left: next.x - pad, top: next.y - pad,
-      right: next.x + PET_SIZE.value + pad, bottom: next.y + PET_SIZE.value + pad,
+      left: next.x - pad,
+      top: next.y - pad,
+      right: next.x + PET_SIZE.value + pad,
+      bottom: next.y + PET_SIZE.value + pad,
     };
-    const stillHit = !(nr.right <= hit.left || nr.left >= hit.right || nr.bottom <= hit.top || nr.top >= hit.bottom);
+    const stillHit = !(
+      nr.right <= hit.left ||
+      nr.left >= hit.right ||
+      nr.bottom <= hit.top ||
+      nr.top >= hit.bottom
+    );
     if (!stillHit) {
       if (Math.abs(next.x - pos.value.x) > 1 || Math.abs(next.y - pos.value.y) > 1) {
         pos.value = next;
@@ -225,7 +237,12 @@ function onResize() {
 }
 
 // ---------- 拖动 ----------
-let startX = 0, startY = 0, originX = 0, originY = 0, startAt = 0, moved = 0;
+let startX = 0,
+  startY = 0,
+  originX = 0,
+  originY = 0,
+  startAt = 0,
+  moved = 0;
 let pointerId: number | null = null;
 let pressedLauncher = false;
 
@@ -235,8 +252,10 @@ function onPointerDown(e: PointerEvent, fromLauncher = true) {
   pressedLauncher = fromLauncher;
   suppressNextClick = false;
   pressed.value = true;
-  startX = e.clientX; startY = e.clientY;
-  originX = pos.value.x; originY = pos.value.y;
+  startX = e.clientX;
+  startY = e.clientY;
+  originX = pos.value.x;
+  originY = pos.value.y;
   startAt = Date.now();
   moved = 0;
   (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -369,9 +388,15 @@ function onKeydown(e: KeyboardEvent) {
   else if (e.key === 'ArrowRight') pos.value = clampPos(pos.value.x + step, pos.value.y);
   else if (e.key === 'ArrowUp') pos.value = clampPos(pos.value.x, pos.value.y - step);
   else if (e.key === 'ArrowDown') pos.value = clampPos(pos.value.x, pos.value.y + step);
-  else if (e.key === 'Home') { e.preventDefault(); setDock('bottom-right'); return; }
-  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePanel(); return; }
-  else handled = false;
+  else if (e.key === 'Home') {
+    e.preventDefault();
+    setDock('bottom-right');
+    return;
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    togglePanel();
+    return;
+  } else handled = false;
   if (handled) {
     e.preventDefault();
     store.prefs.petPos = { ...pos.value };
@@ -418,13 +443,18 @@ onBeforeUnmount(() => {
 });
 
 // 换页时更新页面提示，已打开的聊天框仍留在原处。
-watch(() => route.fullPath, () => {
-  stopVoice();
-  nextTick(() => window.setTimeout(avoidControls, 260));
-});
+watch(
+  () => route.fullPath,
+  () => {
+    stopVoice();
+    nextTick(() => window.setTimeout(avoidControls, 260));
+  },
+);
 
 // 页面内容变化（例如展开图表）后重新避让
-watch(open, (v) => { if (!v) nextTick(avoidControls); });
+watch(open, (v) => {
+  if (!v) nextTick(avoidControls);
+});
 watch([() => store.prefs.petPos, () => store.prefs.petDock], ([position, dock]) => {
   if (!position) {
     applyDock(dock);
@@ -446,7 +476,12 @@ const stylePos = computed(() => ({
 /** 随点点移动，聊天内容变化时外框尺寸不变。 */
 const panelStyle = computed(() => {
   const { w, h } = viewport();
-  const panel = placePetPanel({ ...pos.value, size: petPx.value }, w, h, w <= 1000 ? MOBILE_BOTTOM_INSET : undefined);
+  const panel = placePetPanel(
+    { ...pos.value, size: petPx.value },
+    w,
+    h,
+    w <= 1000 ? MOBILE_BOTTOM_INSET : undefined,
+  );
   return {
     left: panel.x + 'px',
     top: panel.y + 'px',
@@ -475,14 +510,23 @@ function newConversation(): Conversation {
 
 const conversations = reactive({ child: newConversation(), parent: newConversation() });
 const chat = computed(() => conversations[guide.value.audience]);
-const currentCue = computed(() => activityCue.value?.path === route.fullPath ? activityCue.value : null);
+const currentCue = computed(() => (activityCue.value?.path === route.fullPath ? activityCue.value : null));
 
 let voiceReplyVersion = 0;
 const {
-  canListen, canSpeak, state: voiceState, speaking, notice: voiceNotice,
-  toggleListening, cancelListening, play, stopSpeech,
+  canListen,
+  canSpeak,
+  state: voiceState,
+  speaking,
+  notice: voiceNotice,
+  toggleListening,
+  cancelListening,
+  play,
+  stopSpeech,
 } = usePetVoice(
-  (text) => { if (open.value && visible.value) void sendChat(text, false, true); },
+  (text) => {
+    if (open.value && visible.value) void sendChat(text, false, true);
+  },
   () => store.prefs.volume,
 );
 
@@ -497,9 +541,13 @@ function onVisibilityChange() {
   if (document.hidden) stopVoice();
 }
 
-watch([open, visible], ([isOpen, isVisible]) => {
-  if (!isOpen || !isVisible) stopVoice();
-}, { flush: 'sync' });
+watch(
+  [open, visible],
+  ([isOpen, isVisible]) => {
+    if (!isOpen || !isVisible) stopVoice();
+  },
+  { flush: 'sync' },
+);
 
 function addChatMessage(session: Conversation, message: Omit<ChatMsg, 'id'>) {
   const id = (session.messages.at(-1)?.id ?? 0) + 1;
@@ -508,15 +556,23 @@ function addChatMessage(session: Conversation, message: Omit<ChatMsg, 'id'>) {
 
 function addLocalReply(session: Conversation, reply: Reply, path: string, repeated?: ChatMsg) {
   const cue = currentCue.value;
-  const showsPacking = session === conversations.child && cue?.path === path &&
-    cue.stepIndex != null && cue.advancePacking &&
-    (reply.intent === 'next-step' || reply.intent === 'help' ||
-      (reply.intent === 'repeat' && repeated?.packingCard?.path === path && repeated.packingCard.stepIndex === cue.stepIndex));
-  const packingCard = showsPacking ? {
-    path,
-    stepIndex: cue.stepIndex!,
-    title: cue.labels[cue.stepIndex!]?.includes('一件') ? '放一件东西进书包' : '把选好的东西放进书包',
-  } : undefined;
+  const showsPacking =
+    session === conversations.child &&
+    cue?.path === path &&
+    cue.stepIndex != null &&
+    cue.advancePacking &&
+    (reply.intent === 'next-step' ||
+      reply.intent === 'help' ||
+      (reply.intent === 'repeat' &&
+        repeated?.packingCard?.path === path &&
+        repeated.packingCard.stepIndex === cue.stepIndex));
+  const packingCard = showsPacking
+    ? {
+        path,
+        stepIndex: cue.stepIndex!,
+        title: cue.labels[cue.stepIndex!]?.includes('一件') ? '放一件东西进书包' : '把选好的东西放进书包',
+      }
+    : undefined;
   const text = packingCard ? '我把下一步给你看看。' : reply.text;
   addChatMessage(session, {
     who: 'pet',
@@ -536,7 +592,14 @@ async function sendChat(text: string, shortcut: boolean, spokenRequest = false) 
   if (!spokenRequest) stopVoice();
   const version = voiceReplyVersion;
   function speakReply(replyText: string) {
-    if (spokenRequest && version === voiceReplyVersion && session === chat.value && open.value && visible.value && !document.hidden) {
+    if (
+      spokenRequest &&
+      version === voiceReplyVersion &&
+      session === chat.value &&
+      open.value &&
+      visible.value &&
+      !document.hidden
+    ) {
       play(replyText);
     }
   }
@@ -552,12 +615,18 @@ async function sendChat(text: string, shortcut: boolean, spokenRequest = false) 
     speakReply('草稿放在这里了，你可以打开看看再保存。');
     return;
   }
-  if (session === conversations.parent && /^(?:点点[，, ]*)?(?:帮我)?记下刚才发生的事[。！!？?]*$/.test(text)) {
+  if (
+    session === conversations.parent &&
+    /^(?:点点[，, ]*)?(?:帮我)?记下刚才发生的事[。！!？?]*$/.test(text)
+  ) {
     beginObservation();
     return;
   }
-  const reply = repeat ? repeatReply(lastReply ?? null)
-    : shortcut ? localReply(text, context) : basicPetReply(text, context);
+  const reply = repeat
+    ? repeatReply(lastReply ?? null)
+    : shortcut
+      ? localReply(text, context)
+      : basicPetReply(text, context);
   if (reply) {
     speakReply(addLocalReply(session, reply, path, lastReply));
     return;
@@ -572,7 +641,13 @@ async function sendChat(text: string, shortcut: boolean, spokenRequest = false) 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages }),
     });
-    const result: { text?: string; code?: string; error?: string; usage?: ModelUsage; sources?: ChatSource[] } = await response.json();
+    const result: {
+      text?: string;
+      code?: string;
+      error?: string;
+      usage?: ModelUsage;
+      sources?: ChatSource[];
+    } = await response.json();
     recordPetUsage(result?.usage);
 
     if (response.status === 503 && result?.code === 'NOT_CONFIGURED') {
@@ -609,7 +684,10 @@ function findContent() {
   addChatMessage(chat.value, {
     who: 'pet',
     text: '你可以找活动，也可以打开现在的支持计划。',
-    actions: [{ label: '找活动', to: '/courses' }, { label: '看支持计划', to: '/plan' }],
+    actions: [
+      { label: '找活动', to: '/courses' },
+      { label: '看支持计划', to: '/plan' },
+    ],
   });
 }
 
@@ -657,8 +735,12 @@ async function choosePackingAction(id: number, choice: 'done' | 'rest') {
   cue.advancePacking();
   await nextTick();
   const nextCue = currentCue.value;
-  const nextLabel = nextCue?.path === card.path && nextCue.stepIndex != null ? nextCue.labels[nextCue.stepIndex] : undefined;
-  addChatMessage(session, { who: 'pet', text: nextLabel ? `好，接下来一起「${nextLabel}」。` : '好，这次活动到这里。' });
+  const nextLabel =
+    nextCue?.path === card.path && nextCue.stepIndex != null ? nextCue.labels[nextCue.stepIndex] : undefined;
+  addChatMessage(session, {
+    who: 'pet',
+    text: nextLabel ? `好，接下来一起「${nextLabel}」。` : '好，这次活动到这里。',
+  });
 }
 
 /** 从当前路由与计划组装对话上下文，不凭空猜"第几步" */
@@ -667,8 +749,10 @@ const dialogContext = computed<DialogContext>(() => {
   const name = String(route.name || '');
   const requestedGoal = route.query.goalId || route.params.goalId;
   const requestedVersion = Number(route.query.planVersion);
-  const plan = requestedVersion > 0 && Number.isInteger(requestedVersion)
-    ? store.planForVersion(requestedVersion) : store.plan;
+  const plan =
+    requestedVersion > 0 && Number.isInteger(requestedVersion)
+      ? store.planForVersion(requestedVersion)
+      : store.plan;
   let goal = plan?.goals.find((item) => item.id === requestedGoal);
   if (!goal && name === 'home') goal = store.plan.goals.find((item) => item.state === 'active');
   const requestedCode = route.params.code || route.query.activity || goal?.activityCodes[0];
@@ -686,8 +770,9 @@ const dialogContext = computed<DialogContext>(() => {
     activityCode: card?.code,
     goalId: bound ? goal?.id : undefined,
     planVersion: bound ? plan?.version : null,
-    stepLabels: cue?.labels || (card?.media === 'packing' && bound
-      ? plan?.packingSteps : card?.steps.map((item) => item.title)),
+    stepLabels:
+      cue?.labels ||
+      (card?.media === 'packing' && bound ? plan?.packingSteps : card?.steps.map((item) => item.title)),
     stepIndex: cue?.stepIndex ?? null,
     reportKind,
     observationDates: store.observations.map((item) => item.observedAt),
@@ -707,87 +792,90 @@ watch(sizeKey, () => {
 </script>
 
 <template>
-<div v-if="visible" ref="rootEl" data-pet-own>
-  <!-- 小星星本体 -->
-  <button
-    ref="el"
-    type="button"
-    class="pet"
-    :class="{ dragging, open, reduced: reduceMotion }"
-    :style="stylePos"
-    :aria-label="open ? '收起点点面板' : '打开点点面板；可用方向键移动，Home 复位'"
-    :aria-expanded="open"
-    aria-haspopup="dialog"
-    @pointerdown="onPointerDown"
-    @pointermove="onPointerMove"
-    @pointerup="onPointerUp"
-    @pointercancel="onPointerCancel"
-    @lostpointercapture="onPointerCancel"
-    @click="onClick"
-  >
-    <span class="pet-star" aria-hidden="true">
-      <img
-        :src="STAR_SRC"
-        alt=""
-        draggable="false"
-        decoding="async"
-      >
-    </span>
-  </button>
-
-  <div
-    v-if="open"
-    ref="panelEl"
-    class="pet-panel"
-    role="dialog"
-    aria-labelledby="pet-panel-title"
-    tabindex="-1"
-    data-pet-avoid
-    :style="panelStyle"
-  >
-    <header
-      class="pet-panel-head"
-      @pointerdown="onPointerDown($event, false)"
+  <div v-if="visible" ref="rootEl" data-pet-own>
+    <!-- 小星星本体 -->
+    <button
+      ref="el"
+      type="button"
+      class="pet"
+      :class="{ dragging, open, reduced: reduceMotion }"
+      :style="stylePos"
+      :aria-label="open ? '收起点点面板' : '打开点点面板；可用方向键移动，Home 复位'"
+      :aria-expanded="open"
+      aria-haspopup="dialog"
+      @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
       @pointercancel="onPointerCancel"
       @lostpointercapture="onPointerCancel"
+      @click="onClick"
     >
-      <h2 id="pet-panel-title">点点</h2>
-      <button type="button" class="pet-close ghost" aria-label="收起面板" @pointerdown.stop @click="dismissPanel">收起</button>
-    </header>
+      <span class="pet-star" aria-hidden="true">
+        <img :src="STAR_SRC" alt="" draggable="false" decoding="async" />
+      </span>
+    </button>
 
-    <PetChat
-      :key="guide.audience"
-      :guide="guide"
-      :messages="chat.messages"
-      :draft="chat.draft"
-      :pending="chat.pending"
-      :notice="chat.notice"
-      :taking-observation="chat.takingObservation"
-      :can-listen="canListen"
-      :can-speak="canSpeak"
-      :voice-state="voiceState"
-      :voice-notice="voiceNotice"
-      :speaking="speaking"
-      @update:draft="chat.draft = $event"
-      @send="sendChat"
-      @toggle-listen="toggleListening"
-      @play="play"
-      @stop-speaking="stopSpeech"
-      @navigate="goToContent"
-      @begin-observation="beginObservation"
-      @cancel-observation="chat.takingObservation = false"
-      @find-content="findContent"
-      @open-observation="openObservationDraft"
-      @packing-choice="choosePackingAction"
-    />
+    <div
+      v-if="open"
+      ref="panelEl"
+      class="pet-panel"
+      role="dialog"
+      aria-labelledby="pet-panel-title"
+      tabindex="-1"
+      data-pet-avoid
+      :style="panelStyle"
+    >
+      <header
+        class="pet-panel-head"
+        @pointerdown="onPointerDown($event, false)"
+        @pointermove="onPointerMove"
+        @pointerup="onPointerUp"
+        @pointercancel="onPointerCancel"
+        @lostpointercapture="onPointerCancel"
+      >
+        <h2 id="pet-panel-title">点点</h2>
+        <button
+          type="button"
+          class="pet-close ghost"
+          aria-label="收起面板"
+          @pointerdown.stop
+          @click="dismissPanel"
+        >
+          收起
+        </button>
+      </header>
 
-    <footer class="pet-foot">
-      <button type="button" class="pet-hide ghost" @click="hide">隐藏点点</button>
-    </footer>
+      <PetChat
+        :key="guide.audience"
+        :guide="guide"
+        :messages="chat.messages"
+        :draft="chat.draft"
+        :pending="chat.pending"
+        :notice="chat.notice"
+        :taking-observation="chat.takingObservation"
+        :can-listen="canListen"
+        :can-speak="canSpeak"
+        :voice-state="voiceState"
+        :voice-notice="voiceNotice"
+        :speaking="speaking"
+        @update:draft="chat.draft = $event"
+        @send="sendChat"
+        @toggle-listen="toggleListening"
+        @play="play"
+        @stop-speaking="stopSpeech"
+        @navigate="goToContent"
+        @begin-observation="beginObservation"
+        @cancel-observation="chat.takingObservation = false"
+        @find-content="findContent"
+        @open-observation="openObservationDraft"
+        @packing-choice="choosePackingAction"
+      />
+
+      <footer class="pet-foot">
+        <button type="button" class="pet-hide ghost" @click="hide">隐藏点点</button>
+      </footer>
+    </div>
   </div>
-</div>
 </template>
 
 <style scoped>
@@ -808,9 +896,17 @@ watch(sizeKey, () => {
   transition: transform var(--t-fast);
   user-select: none;
 }
-.pet:focus-visible { box-shadow: var(--focus); border-radius: 50%; }
-.pet.dragging { cursor: grabbing; transform: scale(1.06); }
-.pet.open { transform: scale(0.94); }
+.pet:focus-visible {
+  box-shadow: var(--focus);
+  border-radius: 50%;
+}
+.pet.dragging {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+.pet.open {
+  transform: scale(0.94);
+}
 .pet-star {
   display: grid;
   place-items: center;
@@ -831,13 +927,23 @@ watch(sizeKey, () => {
 .pet:not(.dragging):not(.open) .pet-star {
   animation: petIdle 6s ease-in-out infinite;
 }
-.pet.reduced .pet-star { animation: none; }
+.pet.reduced .pet-star {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .pet .pet-star { animation: none !important; }
+  .pet .pet-star {
+    animation: none !important;
+  }
 }
 @keyframes petIdle {
-  0%, 88%, 100% { transform: translateY(0); }
-  94% { transform: translateY(-2.5px); }
+  0%,
+  88%,
+  100% {
+    transform: translateY(0);
+  }
+  94% {
+    transform: translateY(-2.5px);
+  }
 }
 
 .pet-panel {
@@ -866,7 +972,9 @@ watch(sizeKey, () => {
 }
 @media (max-width: 1000px) {
   /* 位于窄屏时为对话多留一点横向空间 */
-  .pet-panel { padding-inline: var(--sp-3); }
+  .pet-panel {
+    padding-inline: var(--sp-3);
+  }
 }
 
 .pet-panel-head {
@@ -880,7 +988,10 @@ watch(sizeKey, () => {
   touch-action: none;
   user-select: none;
 }
-.pet-panel-head h2 { font-size: 18px; margin: 0; }
+.pet-panel-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
 .pet-close,
 .pet-hide {
   min-height: 44px;
@@ -896,8 +1007,12 @@ watch(sizeKey, () => {
   margin-top: 3px;
   border-top: 1px solid var(--border);
 }
-.pet-hide { min-height: 32px; }
+.pet-hide {
+  min-height: 32px;
+}
 @media (pointer: coarse) {
-  .pet-hide { min-height: 44px; }
+  .pet-hide {
+    min-height: 44px;
+  }
 }
 </style>

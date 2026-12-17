@@ -18,12 +18,15 @@ test('离线小岛地图与清单都能找到全部活动，键盘进出故事',
   await expect(map.getByRole('link')).toHaveCount(4);
   const current = page.locator('.island a:is([aria-current="true"],[aria-current="page"])');
   await expect(current).toHaveText(['地图']);
-  const atlas = await map.locator('.scenery').first().evaluate(async el => {
-    const img = new Image();
-    img.src = getComputedStyle(el).backgroundImage.slice(5, -2);
-    await img.decode();
-    return img.naturalWidth;
-  });
+  const atlas = await map
+    .locator('.scenery')
+    .first()
+    .evaluate(async (el) => {
+      const img = new Image();
+      img.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+      await img.decode();
+      return img.naturalWidth;
+    });
   expect(atlas).toBeGreaterThan(0);
   const controls = await button(page, '暂停').boundingBox();
   for (const name of ['在家里', '安排变了', '歇一歇', '一起玩']) {
@@ -31,10 +34,13 @@ test('离线小岛地图与清单都能找到全部活动，键盘进出故事',
     expect(box!.y + box!.height).toBeLessThan(controls!.y);
   }
   await shot(page, info, 'islands-offline');
-  const entries = () => page.locator('.collection a').evaluateAll(nodes => nodes.map(node => {
-    const url = new URL((node as HTMLAnchorElement).href);
-    return url.hash.replace(/[&?](view=list|place=\w+)/g, '');
-  }));
+  const entries = () =>
+    page.locator('.collection a').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const url = new URL((node as HTMLAnchorElement).href);
+        return url.hash.replace(/[&?](view=list|place=\w+)/g, '');
+      }),
+    );
   const all = await entries();
   expect(all.length).toBeGreaterThanOrEqual(25);
   const byIsland: string[] = [];
@@ -42,7 +48,7 @@ test('离线小岛地图与清单都能找到全部活动，键盘进出故事',
     await link(page, name).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
-    byIsland.push(...await entries());
+    byIsland.push(...(await entries()));
     if (name !== '安排变了') await link(page, '回地图').click();
   }
   expect(byIsland.sort()).toEqual(all.sort());
@@ -94,13 +100,17 @@ test('横屏小岛一行浏览，减少动效后无入场动画，求助立即�
   const map = page.getByRole('navigation', { name: '生活小岛' });
   await expect(map).toBeVisible();
   await expect(page.locator('.shelf')).toHaveCSS('animation-name', 'none');
-  const row = await map.getByRole('link').evaluateAll(nodes => nodes.map(node => {
-    const { top, bottom } = node.getBoundingClientRect();
-    return { top, bottom };
-  }));
+  const row = await map.getByRole('link').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const { top, bottom } = node.getBoundingClientRect();
+      return { top, bottom };
+    }),
+  );
   expect(row).toHaveLength(4);
-  expect(Math.max(...row.map(box => box.top))).toBeLessThan(Math.min(...row.map(box => box.bottom)));
-  expect(Math.max(...row.map(box => box.bottom))).toBeLessThan((await button(page, '求助').boundingBox())!.y);
+  expect(Math.max(...row.map((box) => box.top))).toBeLessThan(Math.min(...row.map((box) => box.bottom)));
+  expect(Math.max(...row.map((box) => box.bottom))).toBeLessThan(
+    (await button(page, '求助').boundingBox())!.y,
+  );
   await button(page, '求助').click();
   await expect(page.locator('.ty-child-words')).toHaveText('可以帮帮我吗？');
   await expect(page.locator('.ty-child-words')).toBeInViewport({ ratio: 1 });

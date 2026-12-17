@@ -1,12 +1,29 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
 import { demoRoutes } from './routing/demo';
 import { scrollBehavior } from './routing/scroll';
-import { allowDemo, isDemoAllowed, legacyFamilySection, openLegacyInDemo, takeLegacyPath } from './family/modes';
+import {
+  allowDemo,
+  isDemoAllowed,
+  legacyFamilySection,
+  openLegacyInDemo,
+  takeLegacyPath,
+} from './family/modes';
 
 const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/family' },
-  { path: '/family/:section?', name: 'family', meta: { family: true }, component: () => import('./family/FamilyApp.vue') },
-  { path: '/demo', redirect: () => { allowDemo(true); return takeLegacyPath(); } },
+  {
+    path: '/family/:section?',
+    name: 'family',
+    meta: { family: true },
+    component: () => import('./family/FamilyApp.vue'),
+  },
+  {
+    path: '/demo',
+    redirect: () => {
+      allowDemo(true);
+      return takeLegacyPath();
+    },
+  },
   ...demoRoutes,
   { path: '/:pathMatch(.*)*', redirect: '/family' },
 ];
@@ -17,7 +34,7 @@ export const router = createRouter({
   scrollBehavior,
 });
 
-router.beforeEach(to => {
+router.beforeEach((to) => {
   if (to.meta.family) {
     allowDemo(false);
     return true;

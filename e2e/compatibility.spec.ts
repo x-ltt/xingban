@@ -1,13 +1,22 @@
 import { chromium, expect, test, webkit } from '@playwright/test';
-import { backupPassword, fresh, home, publicBase, saveEvidence, setupAdult, shot, wordsToCard } from './helpers';
+import {
+  backupPassword,
+  fresh,
+  home,
+  publicBase,
+  saveEvidence,
+  setupAdult,
+  shot,
+  wordsToCard,
+} from './helpers';
 
 test('T02 T13 T43 演示保存真实入口、深链接隔离、旧课程工具讨论与小岛游戏', async ({ page }, info) => {
   await fresh(page);
   const oldKeys = ['xingban.candidate.v1', 'xingban.candidate.v1.corrupt'];
-  await page.evaluate(keys => {
+  await page.evaluate((keys) => {
     localStorage.setItem(keys[1], 'SYNTHETIC_CORRUPT_LEGACY_SENTINEL');
   }, oldKeys);
-  expect(await page.evaluate(key => localStorage.getItem(key), oldKeys[0])).toBeNull();
+  expect(await page.evaluate((key) => localStorage.getItem(key), oldKeys[0])).toBeNull();
   await page.getByRole('link', { name: '更多', exact: true }).click();
   await page.getByRole('link', { name: '合成演示与原有功能' }).click();
   await expect(page.getByText('演示资料', { exact: true })).toBeVisible();
@@ -16,15 +25,28 @@ test('T02 T13 T43 演示保存真实入口、深链接隔离、旧课程工具�
   await expect(page.getByText('演示资料', { exact: true })).toBeVisible();
   await page.goto('/#/settings');
   await page.getByRole('button', { name: '减少动效', exact: true }).click();
-  await expect(page.locator('#set-reduce-motion').getByRole('button', { name: /减少动效/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => page.evaluate(key => localStorage.getItem(key), oldKeys[0])).toContain('"reduceMotion":true');
+  await expect(page.locator('#set-reduce-motion').getByRole('button', { name: /减少动效/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect
+    .poll(() => page.evaluate((key) => localStorage.getItem(key), oldKeys[0]))
+    .toContain('"reduceMotion":true');
 
   const paths = [
-    ['/child-profile', /的档案/], ['/child-profile/tools', /评估工具/],
-    ['/plan', /的支持计划/], ['/plan/versions', /计划版本/], ['/plan/report-r2', /支持计划/],
-    ['/courses', /课程与活动/], ['/courses/C02-A01', /出门前的小准备/], ['/family-support', /也给自己一点照顾/],
-    ['/knowledge', /科普与交流/], ['/collaboration', /家校社协作/], ['/records/report-r3', /回顾/],
-    ['/child-space', /童屿小岛/], ['/child-space/bag', /书包带什么/],
+    ['/child-profile', /的档案/],
+    ['/child-profile/tools', /评估工具/],
+    ['/plan', /的支持计划/],
+    ['/plan/versions', /计划版本/],
+    ['/plan/report-r2', /支持计划/],
+    ['/courses', /课程与活动/],
+    ['/courses/C02-A01', /出门前的小准备/],
+    ['/family-support', /也给自己一点照顾/],
+    ['/knowledge', /科普与交流/],
+    ['/collaboration', /家校社协作/],
+    ['/records/report-r3', /回顾/],
+    ['/child-space', /童屿小岛/],
+    ['/child-space/bag', /书包带什么/],
   ] as const;
   const visited = [];
   for (const [path, heading] of paths) {
@@ -36,7 +58,7 @@ test('T02 T13 T43 演示保存真实入口、深链接隔离、旧课程工具�
   await firstItem.click();
   await page.getByRole('button', { name: '把清单做成卡' }).click();
   await expect(page.getByRole('heading', { name: '做一张书包清单' })).toBeVisible();
-  const afterGame = await page.evaluate(key => {
+  const afterGame = await page.evaluate((key) => {
     const value = JSON.parse(localStorage.getItem(key)!);
     return { events: value.observations.length, town: value.town.observations.length };
   }, oldKeys[0]);
@@ -47,12 +69,16 @@ test('T02 T13 T43 演示保存真实入口、深链接隔离、旧课程工具�
   for (const answer of await answers.all()) await answer.check();
   await page.getByRole('button', { name: '保存结果并查看报告' }).click();
   await expect(page.getByRole('heading', { name: /评估报告/ }).first()).toBeVisible();
-  const beforeDiscussion = await page.evaluate(key => {
-    const value = JSON.parse(localStorage.getItem(key)!) as { assessment: { toolResults: { toolId: string; status: string; values: { value: string }[] }[] } };
-    return value.assessment.toolResults.find(result => result.toolId === 'T10' && result.status === 'valid')?.values.map(score => score.value);
+  const beforeDiscussion = await page.evaluate((key) => {
+    const value = JSON.parse(localStorage.getItem(key)!) as {
+      assessment: { toolResults: { toolId: string; status: string; values: { value: string }[] }[] };
+    };
+    return value.assessment.toolResults
+      .find((result) => result.toolId === 'T10' && result.status === 'valid')
+      ?.values.map((score) => score.value);
   }, oldKeys[0]);
   expect(beforeDiscussion).toHaveLength(7);
-  expect(beforeDiscussion?.every(value => value === '50.0')).toBe(true);
+  expect(beforeDiscussion?.every((value) => value === '50.0')).toBe(true);
   await page.goto('/#/knowledge/change-of-plan');
   await expect(page.getByRole('heading', { name: '家长讨论' })).toBeVisible();
   const reply = `合成的浏览器讨论夹具 ${info.project.name}`;
@@ -75,13 +101,23 @@ test('T02 T13 T43 演示保存真实入口、深链接隔离、旧课程工具�
   await expect(page.getByRole('heading', { name: '旧版功能入口' })).toBeVisible();
   await page.getByRole('link', { name: '查看这项演示' }).click();
   await expect(page.getByRole('heading', { name: '评估工具' })).toBeVisible();
-  const checks = await page.evaluate(keys => ({
-    state: JSON.parse(localStorage.getItem(keys[0])!).prefs.reduceMotion,
-    marker: localStorage.getItem(keys[1]),
-  }), oldKeys);
+  const checks = await page.evaluate(
+    (keys) => ({
+      state: JSON.parse(localStorage.getItem(keys[0])!).prefs.reduceMotion,
+      marker: localStorage.getItem(keys[1]),
+    }),
+    oldKeys,
+  );
   expect(checks).toEqual({ state: true, marker: 'SYNTHETIC_CORRUPT_LEGACY_SENTINEL' });
-  saveEvidence(info, 'T43-compatibility-routes.json', { visited, afterGame, checks, kindlAnswers: 24,
-    kindlScores: beforeDiscussion, discussionRoundTrip: true, serverDirectory: 'Playwright 独立临时目录' });
+  saveEvidence(info, 'T43-compatibility-routes.json', {
+    visited,
+    afterGame,
+    checks,
+    kindlAnswers: 24,
+    kindlScores: beforeDiscussion,
+    discussionRoundTrip: true,
+    serverDirectory: 'Playwright 独立临时目录',
+  });
   await shot(page, info, 'T43-old-tools-in-demo');
 });
 
@@ -102,7 +138,10 @@ test('T04 T08 上海零点、G04 与 G01 并存时的正常入口', async ({ pag
   await shot(page, info, 'T08-shanghai-midnight-history');
   await page.getByRole('link', { name: '更多', exact: true }).click();
   await page.getByRole('link', { name: '家庭支持计划' }).click();
-  for (const [name, action] of [['G04 安排变化', '用图卡说清楚去哪里'], ['G01 出门准备', '选择并带上水壶']]) {
+  for (const [name, action] of [
+    ['G04 安排变化', '用图卡说清楚去哪里'],
+    ['G01 出门准备', '选择并带上水壶'],
+  ]) {
     await page.getByRole('button', { name: '新建目标' }).click();
     await page.getByLabel('目标名称').fill(name);
     await page.getByLabel('想观察的行为').fill(action);
@@ -123,11 +162,15 @@ test('T22 本机文字路径和演示语音故障在不外发的条件下可恢�
   const context = await browser.newContext({ baseURL: publicBase, serviceWorkers: 'block', locale: 'zh-CN' });
   const page = await context.newPage();
   const external: string[] = [];
-  page.on('request', request => { if (!request.url().startsWith(publicBase)) external.push(request.url()); });
+  page.on('request', (request) => {
+    if (!request.url().startsWith(publicBase)) external.push(request.url());
+  });
   await page.addInitScript(() => {
     class DeniedRecognition {
       onerror?: (event: { error: string }) => void;
-      start() { queueMicrotask(() => this.onerror?.({ error: 'not-allowed' })); }
+      start() {
+        queueMicrotask(() => this.onerror?.({ error: 'not-allowed' }));
+      }
       abort() {}
       stop() {}
     }
@@ -141,10 +184,12 @@ test('T22 本机文字路径和演示语音故障在不外发的条件下可恢�
   await expect(page.getByText('成人 · 大人的回应')).toBeVisible();
   await page.getByRole('button', { name: '取消这次记录' }).click();
   let response = 0;
-  await context.route('**/api/diandian/chat', async route => {
+  await context.route('**/api/diandian/chat', async (route) => {
     response++;
-    if (response === 1) await route.fulfill({ status: 503, json: { code: 'NOT_CONFIGURED', error: '无演示密钥' } });
-    else if (response === 2) await route.fulfill({ status: 504, json: { error: '演示超时，仍可继续打字。' } });
+    if (response === 1)
+      await route.fulfill({ status: 503, json: { code: 'NOT_CONFIGURED', error: '无演示密钥' } });
+    else if (response === 2)
+      await route.fulfill({ status: 504, json: { error: '演示超时，仍可继续打字。' } });
     else await route.fulfill({ status: 200, json: { invalid: true } });
   });
   await page.goto('/#/demo');
@@ -152,8 +197,11 @@ test('T22 本机文字路径和演示语音故障在不外发的条件下可恢�
   const dialog = page.getByRole('dialog', { name: '点点' });
   await dialog.locator('button.mic').click();
   await expect(dialog.getByText(/可以在浏览器里允许使用麦克风/)).toBeVisible();
-  for (const [text, alert] of [['讲一个云朵的虚构故事', /还没有填写 DeepSeek 密钥/],
-    ['讲一个泡泡的虚构故事', /演示超时/], ['讲一个飞鱼的虚构故事', /没有收到回复/]] as const) {
+  for (const [text, alert] of [
+    ['讲一个云朵的虚构故事', /还没有填写 DeepSeek 密钥/],
+    ['讲一个泡泡的虚构故事', /演示超时/],
+    ['讲一个飞鱼的虚构故事', /没有收到回复/],
+  ] as const) {
     await dialog.locator('textarea').fill(text);
     await dialog.getByRole('button', { name: '发送', exact: true }).click();
     await expect(dialog.getByText(alert)).toBeVisible();
@@ -161,16 +209,25 @@ test('T22 本机文字路径和演示语音故障在不外发的条件下可恢�
   }
   expect(response).toBe(3);
   expect(external).toEqual([]);
-  saveEvidence(info, 'T22-faults.json', { microphone: 'mocked denied', modelRequestsIntercepted: response, external });
+  saveEvidence(info, 'T22-faults.json', {
+    microphone: 'mocked denied',
+    modelRequestsIntercepted: response,
+    external,
+  });
   await context.close();
-  const unsupported = await browser.newContext({ baseURL: publicBase, serviceWorkers: 'block', locale: 'zh-CN' });
+  const unsupported = await browser.newContext({
+    baseURL: publicBase,
+    serviceWorkers: 'block',
+    locale: 'zh-CN',
+  });
   try {
     await unsupported.addInitScript(() => {
       Object.defineProperty(window, 'SpeechRecognition', { value: undefined, configurable: true });
       Object.defineProperty(window, 'webkitSpeechRecognition', { value: undefined, configurable: true });
     });
-    await unsupported.route('**/api/diandian/chat', route =>
-      route.fulfill({ status: 503, json: { code: 'NOT_CONFIGURED' } }));
+    await unsupported.route('**/api/diandian/chat', (route) =>
+      route.fulfill({ status: 503, json: { code: 'NOT_CONFIGURED' } }),
+    );
     const other = await unsupported.newPage();
     await other.goto('/#/demo');
     await other.getByRole('button', { name: '找点点聊聊' }).click();
@@ -179,7 +236,9 @@ test('T22 本机文字路径和演示语音故障在不外发的条件下可恢�
     await chat.locator('textarea').fill('这里仍可用合成文字提问');
     await chat.getByRole('button', { name: '发送', exact: true }).click();
     await expect(chat.getByText(/还没有填写 DeepSeek 密钥/)).toBeVisible();
-  } finally { await unsupported.close(); }
+  } finally {
+    await unsupported.close();
+  }
 });
 
 test('T38 T47 两个浏览器引擎间传递实际加密备份', async ({ page, browserName }, info) => {
@@ -199,7 +258,11 @@ test('T38 T47 两个浏览器引擎间传递实际加密备份', async ({ page, 
 
   const destination = await (browserName === 'chromium' ? webkit : chromium).launch();
   try {
-    const receiving = await destination.newPage({ baseURL: publicBase, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+    const receiving = await destination.newPage({
+      baseURL: publicBase,
+      locale: 'zh-CN',
+      timezoneId: 'Asia/Shanghai',
+    });
     await receiving.goto('/#/family/privacy');
     await receiving.getByLabel('选择备份文件').setInputFiles(file);
     await receiving.getByLabel('备份文件的口令').fill(backupPassword);
@@ -210,6 +273,13 @@ test('T38 T47 两个浏览器引擎间传递实际加密备份', async ({ page, 
     await receiving.getByRole('link', { name: '记录', exact: true }).click();
     await receiving.getByRole('button', { name: /随时表达/ }).click();
     await expect(receiving.getByText('两种浏览器都能恢复的合成记录')).toBeVisible();
-    saveEvidence(info, 'T38-cross-engine.json', { previous: browserName, receiver: destination.browserType().name(), receiverVersion: destination.version(), restored: 1 });
-  } finally { await destination.close(); }
+    saveEvidence(info, 'T38-cross-engine.json', {
+      previous: browserName,
+      receiver: destination.browserType().name(),
+      receiverVersion: destination.version(),
+      restored: 1,
+    });
+  } finally {
+    await destination.close();
+  }
 });

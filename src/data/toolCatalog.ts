@@ -82,17 +82,59 @@ const WHO_FOR: Record<string, string> = {
 
 // 列表直接显示家长做选择时需要的条件和填写角色。
 const CARD_FACTS: Record<string, { title?: string; fit: string; by: string }> = {
-  T01: { title: '儿童孤独症谱系筛查', fit: '4—11 岁，家长对孩子的发展有担忧、想进一步了解时。星伴关注其中 6—9 岁尚未确诊的孩子。', by: '家长' },
-  T02: { title: '适应性行为评定量表', fit: '6—18 岁，想了解孩子的日常适应能力。', by: '熟悉孩子日常表现的家长、老师分别填写' },
-  T03: { fit: '处于早期沟通阶段的孩子，按孩子目前的表达方式选择。', by: '家长或老师提供生活中的例子，也可和评估人员一起梳理' },
-  T04: { title: '日常参与与环境问卷', fit: '原版 5—17 岁。中文版研究覆盖香港 5—12 岁孩子。', by: '家长根据日常了解的情况填写' },
-  T05: { title: '图片参与访谈', fit: '中文版研究覆盖 5—9 岁，适合能理解图片选项并回答的孩子。', by: '由受过训练的访谈者引导，孩子本人回答' },
-  T06: { title: '长处与困难问卷', fit: '4—17 岁，关注孩子的情绪、注意力、行为或同伴相处。', by: '家长版、老师版各自填写' },
-  T07: { title: '儿童生活质量量表', fit: '6—7 岁用 5—7 岁表，8—9 岁用 8—12 岁表。', by: '儿童自述与家长代报分别填写' },
-  T08: { title: '照护者负担问卷', fit: '希望了解自身照护压力的家庭。中文版研究覆盖 1—14 岁孩子的照护者。', by: '主要照护者本人填写' },
-  T09: { title: '目标达成评定法', fit: '家里已经有一个具体想推进的目标，想看一段时间后有怎样的变化。', by: '家庭和共同支持孩子的人一起约定，并根据实际记录回顾' },
-  [KINDL_TOOL_ID]: { fit: '6—9 岁，想从家长视角了解孩子近一周的生活体验。', by: '熟悉孩子近一周情况的家长或主要照护者' },
-  X01: { title: '基础访谈与情境观察', fit: '6—9 岁，适合想记下孩子平时的表现和支持需要的家庭。', by: '家长记录日常情况，也可以写下孩子自己的表达' },
+  T01: {
+    title: '儿童孤独症谱系筛查',
+    fit: '4—11 岁，家长对孩子的发展有担忧、想进一步了解时。星伴关注其中 6—9 岁尚未确诊的孩子。',
+    by: '家长',
+  },
+  T02: {
+    title: '适应性行为评定量表',
+    fit: '6—18 岁，想了解孩子的日常适应能力。',
+    by: '熟悉孩子日常表现的家长、老师分别填写',
+  },
+  T03: {
+    fit: '处于早期沟通阶段的孩子，按孩子目前的表达方式选择。',
+    by: '家长或老师提供生活中的例子，也可和评估人员一起梳理',
+  },
+  T04: {
+    title: '日常参与与环境问卷',
+    fit: '原版 5—17 岁。中文版研究覆盖香港 5—12 岁孩子。',
+    by: '家长根据日常了解的情况填写',
+  },
+  T05: {
+    title: '图片参与访谈',
+    fit: '中文版研究覆盖 5—9 岁，适合能理解图片选项并回答的孩子。',
+    by: '由受过训练的访谈者引导，孩子本人回答',
+  },
+  T06: {
+    title: '长处与困难问卷',
+    fit: '4—17 岁，关注孩子的情绪、注意力、行为或同伴相处。',
+    by: '家长版、老师版各自填写',
+  },
+  T07: {
+    title: '儿童生活质量量表',
+    fit: '6—7 岁用 5—7 岁表，8—9 岁用 8—12 岁表。',
+    by: '儿童自述与家长代报分别填写',
+  },
+  T08: {
+    title: '照护者负担问卷',
+    fit: '希望了解自身照护压力的家庭。中文版研究覆盖 1—14 岁孩子的照护者。',
+    by: '主要照护者本人填写',
+  },
+  T09: {
+    title: '目标达成评定法',
+    fit: '家里已经有一个具体想推进的目标，想看一段时间后有怎样的变化。',
+    by: '家庭和共同支持孩子的人一起约定，并根据实际记录回顾',
+  },
+  [KINDL_TOOL_ID]: {
+    fit: '6—9 岁，想从家长视角了解孩子近一周的生活体验。',
+    by: '熟悉孩子近一周情况的家长或主要照护者',
+  },
+  X01: {
+    title: '基础访谈与情境观察',
+    fit: '6—9 岁，适合想记下孩子平时的表现和支持需要的家庭。',
+    by: '家长记录日常情况，也可以写下孩子自己的表达',
+  },
 };
 
 export interface ToolCard {
@@ -160,10 +202,23 @@ export function purposeOf(key: PurposeKey): PurposeGroup | undefined {
 export function searchTools(query: string): ToolCard[] {
   const q = query.trim().toLowerCase();
   if (!q) return TOOL_CARDS;
-  return TOOL_CARDS.filter((c) => [
-    c.tool.code, c.tool.name, c.tool.fullName, c.title, c.summary, c.fit, c.filledBy,
-    c.whoFor, c.tool.yields, c.tool.reportDomains.join(' '),
-  ].join(' ').toLowerCase().includes(q));
+  return TOOL_CARDS.filter((c) =>
+    [
+      c.tool.code,
+      c.tool.name,
+      c.tool.fullName,
+      c.title,
+      c.summary,
+      c.fit,
+      c.filledBy,
+      c.whoFor,
+      c.tool.yields,
+      c.tool.reportDomains.join(' '),
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(q),
+  );
 }
 
 /** 详情里"能了解到什么"的可读条目：来自登记字段，不编造 */

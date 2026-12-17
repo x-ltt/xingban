@@ -26,7 +26,11 @@ test('T05 T07 T17 T31 新素材、编辑版本、实际 A4 与接收者预览', 
   await expect(page.getByRole('navigation', { name: '家庭主导航' })).toBeHidden();
   await expect(printed.locator('article')).toHaveCount(2);
   if (browserName === 'chromium') {
-    await page.pdf({ path: evidence(info, 'T31-a4-short-duplex.pdf'), preferCSSPageSize: true, printBackground: true });
+    await page.pdf({
+      path: evidence(info, 'T31-a4-short-duplex.pdf'),
+      preferCSSPageSize: true,
+      printBackground: true,
+    });
   }
   await shot(page, info, 'T31-print-short');
   await page.emulateMedia({ media: 'screen' });
@@ -40,25 +44,39 @@ test('T05 T07 T17 T31 新素材、编辑版本、实际 A4 与接收者预览', 
   await home(page);
   await page.getByRole('button', { name: '做件日常小事' }).click();
   await page.getByLabel('卡片名称').fill('去菜市场前的生活清单');
-  await page.getByLabel('步骤 1', { exact: true }).fill('折好可以重复使用的购物袋，放在玄关左侧的收纳盒里，出门时一起确认拿到了'.repeat(3));
+  await page
+    .getByLabel('步骤 1', { exact: true })
+    .fill('折好可以重复使用的购物袋，放在玄关左侧的收纳盒里，出门时一起确认拿到了'.repeat(3));
   await page.getByLabel('步骤 2', { exact: true }).fill('带上要还回去的干净纸盒');
   await page.getByRole('button', { name: '移除 雨伞' }).click();
   await page.getByRole('button', { name: '确认这张卡' }).click();
   await page.getByRole('button', { name: '纸卡与交接' }).click();
-  for (const [mode, filename] of [['child', 'T31-a4-long-child'], ['adult', 'T31-a4-adult'], ['handoff', 'T31-a4-handoff']] as const) {
+  for (const [mode, filename] of [
+    ['child', 'T31-a4-long-child'],
+    ['adult', 'T31-a4-adult'],
+    ['handoff', 'T31-a4-handoff'],
+  ] as const) {
     await page.getByLabel('选择用途').selectOption(mode);
     if (mode === 'handoff') {
       await page.getByLabel('本次可选项或步骤').check();
       await page.getByLabel('卡片图示').check();
     }
     await page.emulateMedia({ media: 'print' });
-    if (browserName === 'chromium') await page.pdf({ path: evidence(info, filename + '.pdf'), preferCSSPageSize: true, printBackground: true });
+    if (browserName === 'chromium')
+      await page.pdf({
+        path: evidence(info, filename + '.pdf'),
+        preferCSSPageSize: true,
+        printBackground: true,
+      });
     await shot(page, info, filename);
     await page.emulateMedia({ media: 'screen' });
   }
 });
 
-test('T04 T09 T11 T13 T21 T42 T44 T45 家庭重点流程、键盘、长文本、多视口', async ({ page, browserName }, info) => {
+test('T04 T09 T11 T13 T21 T42 T44 T45 家庭重点流程、键盘、长文本、多视口', async ({
+  page,
+  browserName,
+}, info) => {
   await fresh(page);
   const familyTools = page.getByRole('region', { name: '家庭支持', exact: true });
   for (const title of ['家庭支持计划', '生活回顾', '家庭资料与备份']) {
@@ -114,11 +132,17 @@ test('T04 T09 T11 T13 T21 T42 T44 T45 家庭重点流程、键盘、长文本、
 
   if (browserName !== 'chromium') return;
   const geometry = [];
-  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [768, 1024],
+    [1440, 900],
+  ]) {
     await page.setViewportSize({ width, height });
     await page.reload();
     await home(page);
-    const measure = () => page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, view: innerWidth }));
+    const measure = () =>
+      page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, view: innerWidth }));
     expect((await measure()).scroll).toBeLessThanOrEqual(width);
     const nav = await page.getByRole('navigation', { name: '家庭主导航' }).boundingBox();
     const actionLimit = width <= 1000 ? nav!.y : height;
@@ -139,19 +163,31 @@ test('T04 T09 T11 T13 T21 T42 T44 T45 家庭重点流程、键盘、长文本、
     expect((await measure()).scroll).toBeLessThanOrEqual(width);
     await shot(page, info, `T44-child-${width}`);
     const action = (await page.getByRole('button', { name: '求助', exact: true }).boundingBox())!;
-    geometry.push({ width, height, css: await measure(), homeActions, actionLimit, actionWidth: action.width, actionHeight: action.height });
+    geometry.push({
+      width,
+      height,
+      css: await measure(),
+      homeActions,
+      actionLimit,
+      actionWidth: action.width,
+      actionHeight: action.height,
+    });
     expect(action.width).toBeGreaterThanOrEqual(44);
     await page.getByRole('button', { name: '结束，回家庭' }).click();
   }
   await page.setViewportSize({ width: 960, height: 700 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
+  await page.evaluate(() => {
+    document.documentElement.style.zoom = '2';
+  });
   await expect(page.getByRole('button', { name: /我想说/ })).toBeVisible();
   await page.getByRole('button', { name: /我想说/ }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: '暂停', exact: true })).toBeVisible();
   await shot(page, info, 'T45-zoom-200-reduced-motion');
-  await page.evaluate(() => { document.documentElement.style.zoom = '1'; });
+  await page.evaluate(() => {
+    document.documentElement.style.zoom = '1';
+  });
   await page.getByRole('button', { name: '结束，回家庭' }).click();
   await page.setViewportSize({ width: 390, height: 490 });
   await page.getByRole('button', { name: '安排变了' }).click();
@@ -162,7 +198,10 @@ test('T04 T09 T11 T13 T21 T42 T44 T45 家庭重点流程、键盘、长文本、
   await organize.scrollIntoViewIfNeeded();
   await expect(organize).toBeInViewport();
   await organize.click();
-  await page.screenshot({ path: evidence(info, 'T44-keyboard-height-emulation.png'), animations: 'disabled' });
+  await page.screenshot({
+    path: evidence(info, 'T44-keyboard-height-emulation.png'),
+    animations: 'disabled',
+  });
   saveEvidence(info, 'T44-layout.json', geometry);
 });
 
@@ -171,12 +210,22 @@ test('T10 暂停和拒绝终止正在播放的本地语音，主动继续前不�
     const calls = { speak: 0, cancel: 0 };
     Object.defineProperty(window, '__syntheticVoiceCalls', { value: calls });
     const voice = { lang: 'zh-CN', localService: true };
-    Object.defineProperty(window, 'speechSynthesis', { value: {
-      getVoices: () => [voice], speak: () => { calls.speak++; }, cancel: () => { calls.cancel++; },
-    } });
-    Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class {
-      constructor(readonly text: string) {}
-    } });
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        getVoices: () => [voice],
+        speak: () => {
+          calls.speak++;
+        },
+        cancel: () => {
+          calls.cancel++;
+        },
+      },
+    });
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      value: class {
+        constructor(readonly text: string) {}
+      },
+    });
   });
   await fresh(page);
   await page.getByRole('button', { name: '安排变了' }).click();
@@ -184,7 +233,12 @@ test('T10 暂停和拒绝终止正在播放的本地语音，主动继续前不�
   await page.getByRole('button', { name: '给孩子看' }).click();
   await expect(page.locator('.ty-child-image')).toHaveCount(0);
   await expect(page.getByText('今天不去花园了。')).toBeVisible();
-  const voice = () => page.evaluate(() => (window as unknown as { __syntheticVoiceCalls: { speak: number; cancel: number } }).__syntheticVoiceCalls);
+  const voice = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { __syntheticVoiceCalls: { speak: number; cancel: number } })
+          .__syntheticVoiceCalls,
+    );
   await page.getByRole('button', { name: '听一遍' }).click();
   await expect(page.getByRole('button', { name: '停止朗读' })).toBeVisible();
   await page.getByRole('button', { name: '暂停', exact: true }).click();
@@ -201,5 +255,10 @@ test('T10 暂停和拒绝终止正在播放的本地语音，主动继续前不�
   await page.getByRole('button', { name: '不用记录' }).click();
   await page.getByRole('link', { name: '记录', exact: true }).click();
   await expect(page.getByText(/还没有生活记录/)).toBeVisible();
-  saveEvidence(info, 'T10-voice-events.json', { speechService: '本地语音 API 合成夹具', speak: 2, cancel: 2, recordCreated: 0 });
+  saveEvidence(info, 'T10-voice-events.json', {
+    speechService: '本地语音 API 合成夹具',
+    speak: 2,
+    cancel: 2,
+    recordCreated: 0,
+  });
 });

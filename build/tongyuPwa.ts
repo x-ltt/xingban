@@ -2,16 +2,33 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 
 const staticFiles = [
-  '/index.html', '/manifest.webmanifest', '/brand/tongyu-192.png', '/brand/tongyu-512.png',
-  '/media/diandian-star.webp', '/media/welcome-observation-notebook.png',
-  '/brand/xingban-milky-yellow.png', '/media/caregiver-quiet-nook.png', '/media/caregiver-relax-grounding.png',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/brand/tongyu-192.png',
+  '/brand/tongyu-512.png',
+  '/media/diandian-star.webp',
+  '/media/welcome-observation-notebook.png',
+  '/brand/xingban-milky-yellow.png',
+  '/media/caregiver-quiet-nook.png',
+  '/media/caregiver-relax-grounding.png',
   '/media/course-taking-turns.png',
-  '/media/caregiver-soft-piano.mp3', '/media/caregiver-slow-beat.mp3', '/media/caregiver-carefree.mp3',
-  '/media/tambourine-painted.png', '/media/tambourine-hit.wav',
-  ...['town', 'knowledge'].flatMap(folder => readdirSync('public/' + folder)
-    .filter(file => /\.(?:png|webp)$/.test(file)).map(file => '/' + folder + '/' + file)),
-  '/town/city.webp', '/town/bag.webp', '/town/home-activity-pictures.png',
-  '/town/rain.webp', '/town/library-queue.png', '/town/quiet.webp', '/town/school.webp',
+  '/media/caregiver-soft-piano.mp3',
+  '/media/caregiver-slow-beat.mp3',
+  '/media/caregiver-carefree.mp3',
+  '/media/tambourine-painted.png',
+  '/media/tambourine-hit.wav',
+  ...['town', 'knowledge'].flatMap((folder) =>
+    readdirSync('public/' + folder)
+      .filter((file) => /\.(?:png|webp)$/.test(file))
+      .map((file) => '/' + folder + '/' + file),
+  ),
+  '/town/city.webp',
+  '/town/bag.webp',
+  '/town/home-activity-pictures.png',
+  '/town/rain.webp',
+  '/town/library-queue.png',
+  '/town/quiet.webp',
+  '/town/school.webp',
 ];
 
 export function tongyuPwa(version: string): Plugin {
@@ -20,20 +37,28 @@ export function tongyuPwa(version: string): Plugin {
     apply: 'build',
     enforce: 'post',
     generateBundle(_options, bundle) {
-      const files = [...new Set([...staticFiles, ...Object.keys(bundle)
-        .filter(name => /\.(?:js|css|png|webp|woff2)$/.test(name)).map(name => '/' + name)])].sort();
+      const files = [
+        ...new Set([
+          ...staticFiles,
+          ...Object.keys(bundle)
+            .filter((name) => /\.(?:js|css|png|webp|woff2)$/.test(name))
+            .map((name) => '/' + name),
+        ]),
+      ].sort();
       const document = bundle['index.html'];
       if (!document || document.type !== 'asset') this.error('缺少与当前版本一致的离线首页。');
-      const shell = typeof document.source === 'string' ? document.source : new TextDecoder().decode(document.source);
+      const shell =
+        typeof document.source === 'string' ? document.source : new TextDecoder().decode(document.source);
       this.emitFile({
-        type: 'asset', fileName: 'sw.js',
+        type: 'asset',
+        fileName: 'sw.js',
         source: `
 const version = ${JSON.stringify(version)};
 const files = ${JSON.stringify(files)};
 const cacheName = 'tongyu-shell-' + version;
 const marker = '/__tongyu_offline_ready__';
 const shell = ${JSON.stringify(shell)};
-${readFileSync('build/publicAssets.js','utf8')}
+${readFileSync('build/publicAssets.js', 'utf8')}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

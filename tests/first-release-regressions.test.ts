@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { assessComparability, conditionsKeyOf, explainConditionDiff } from '../src/lib/charts';
 
-const known = { materials: '水杯', scene: '家里', visualSupport: '图片', adultResponse: '等待', rushed: false, stepsVersion: 'v1' };
+const known = {
+  materials: '水杯',
+  scene: '家里',
+  visualSupport: '图片',
+  adultResponse: '等待',
+  rushed: false,
+  stepsVersion: 'v1',
+};
 
 describe('首版修复前回归样例', () => {
   it('T26 未回答时间压力不是已经确认不赶时间', () => {

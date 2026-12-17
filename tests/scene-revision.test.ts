@@ -134,27 +134,39 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
   });
 
   it('多句同时保留“课和时间都没动”时不误伤时间和活动', () => {
-    const c = parse('今天下午两点去科学课，奶奶陪你去。', '先把奶奶陪同那条撤了，还没定谁陪，课和时间都没动。');
+    const c = parse(
+      '今天下午两点去科学课，奶奶陪你去。',
+      '先把奶奶陪同那条撤了，还没定谁陪，课和时间都没动。',
+    );
     expect(c.fields.companion.value).toBe('');
     expect(c.fields.time.value).toContain('两点');
     expect(c.fields.after.value).toContain('科学课');
   });
 
   it('精确匹配亲属与老师称呼，防止前缀词混入接送人并覆盖旧接送人', () => {
-    const c = parse('等会儿三点是奶奶接去上语言课。', '奶奶坐过站赶不过来了，三点改妈妈直接去接，不让奶奶跑了。');
+    const c = parse(
+      '等会儿三点是奶奶接去上语言课。',
+      '奶奶坐过站赶不过来了，三点改妈妈直接去接，不让奶奶跑了。',
+    );
     expect(c.fields.companion.value).toBe('妈妈');
     expect(projectChild(c).speech).not.toContain('奶奶');
     expect(projectChild(c).speech).not.toContain('等会儿');
   });
 
   it('接放学改爸爸去了正确替换旧接送人', () => {
-    const c = parse('今天下午四点妈妈接放学，然后带去感统教室上课。', '接放学改爸爸去了，时间还是下午四点不变。');
+    const c = parse(
+      '今天下午四点妈妈接放学，然后带去感统教室上课。',
+      '接放学改爸爸去了，时间还是下午四点不变。',
+    );
     expect(c.fields.companion.value).toBe('爸爸');
     expect(projectChild(c).speech).not.toContain('妈妈');
   });
 
   it('几点看情况与不可用接送人在同轮同时清空旧值', () => {
-    const c = parse('今天下午三点半原本是叔叔开车接去奶奶家吃晚饭。', '叔叔临时有事去不了了，那个先撤回，几点出发也看情况。');
+    const c = parse(
+      '今天下午三点半原本是叔叔开车接去奶奶家吃晚饭。',
+      '叔叔临时有事去不了了，那个先撤回，几点出发也看情况。',
+    );
     expect(c.fields.companion.value).toBe('');
     expect(c.fields.time.value).toBe('');
     expect(projectChild(c).speech).not.toContain('叔叔');
@@ -168,13 +180,19 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
   });
 
   it('排不开了不误当作闭馆，原本句不泄漏作废时间与接送人', () => {
-    const c = parse('今天上午九点原本约了李老师来家里上感统课。', '李老师刚才说上午九点排不开了，感统课还是照常。');
+    const c = parse(
+      '今天上午九点原本约了李老师来家里上感统课。',
+      '李老师刚才说上午九点排不开了，感统课还是照常。',
+    );
     expect(c.fields.before.value).not.toContain('上午九点');
     expect(projectChild(c).speech).not.toContain('上午九点排');
   });
 
   it('最后决定句式同时更新钟点和接送人，不残留旧钟点', () => {
-    const c = parse('今天不去乐高班了，阿姨四点接去滑冰场，不对，时间说错了是四点半。', '刚又通知滑冰场维护，不去了，最后决定还是五点阿姨带去图书馆。');
+    const c = parse(
+      '今天不去乐高班了，阿姨四点接去滑冰场，不对，时间说错了是四点半。',
+      '刚又通知滑冰场维护，不去了，最后决定还是五点阿姨带去图书馆。',
+    );
     expect(c.fields.time.value).toBe('五点');
     expect(c.fields.companion.value).toBe('阿姨');
     expect(c.fields.after.value).toContain('图书馆');
@@ -182,33 +200,51 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
   });
 
   it('已明确不去原活动后，原定中间方案不覆盖before，跨日延后不写入当天before', () => {
-    const c1 = parse('今天不去手工课了，原定姨妈带去儿童剧场。', '儿童剧场不一定开演，谁接和去哪现在都没定。');
+    const c1 = parse(
+      '今天不去手工课了，原定姨妈带去儿童剧场。',
+      '儿童剧场不一定开演，谁接和去哪现在都没定。',
+    );
     expect(c1.fields.before.value).toBe('手工课');
     expect(projectChild(c1).speech).not.toContain('儿童剧场');
 
-    const c2 = parse('今天放学不去足球班了，爸爸四点半带去面包房。', '顺便提醒，原计划去干洗店取大衣改到后天阿姨去办，今天照常爸爸四点半带去面包房。');
+    const c2 = parse(
+      '今天放学不去足球班了，爸爸四点半带去面包房。',
+      '顺便提醒，原计划去干洗店取大衣改到后天阿姨去办，今天照常爸爸四点半带去面包房。',
+    );
     expect(c2.fields.before.value).toBe('足球班');
     expect(projectChild(c2).speech).not.toContain('干洗店');
     expect(projectChild(c2).speech).not.toContain('阿姨');
   });
 
   it('指代尾句这点/老样子/照旧不覆盖具体不变事项，取消掉不写入before', () => {
-    const c1 = parse('下午的感统课今天取消，换成去植物园散步，出门背着蓝色水壶。', '妈妈四点带去植物园，蓝色水壶照旧带着，这点不变。');
+    const c1 = parse(
+      '下午的感统课今天取消，换成去植物园散步，出门背着蓝色水壶。',
+      '妈妈四点带去植物园，蓝色水壶照旧带着，这点不变。',
+    );
     expect(c1.fields.unchanged.value).toContain('蓝色水壶');
 
-    const c2 = parse('今天不去早教中心了，爸爸五点接去吃饺子，吃完再去玩具店。', '玩具店今天不去了，取消掉，就五点爸爸带去吃饺子。');
+    const c2 = parse(
+      '今天不去早教中心了，爸爸五点接去吃饺子，吃完再去玩具店。',
+      '玩具店今天不去了，取消掉，就五点爸爸带去吃饺子。',
+    );
     expect(c2.fields.before.value).toBe('早教中心');
   });
 
   it('跨日语句与另外/先说下/中段改到明天完全隔离，那今天切回当天', () => {
-    const c1 = parse('今天不去体能训练营了，训练营挪到明天傍晚六点去，王教练带。', '那今天下午三点半改由爷爷带他去市民广场放风筝。');
+    const c1 = parse(
+      '今天不去体能训练营了，训练营挪到明天傍晚六点去，王教练带。',
+      '那今天下午三点半改由爷爷带他去市民广场放风筝。',
+    );
     expect(c1.fields.before.value).toBe('体能训练营');
     expect(c1.fields.companion.value).toBe('爷爷');
     expect(c1.fields.time.value).toBe('下午三点半');
     expect(c1.fields.after.value).toContain('市民广场');
     expect(projectChild(c1).speech).not.toContain('王教练');
 
-    const c2 = parse('先说下明天上午叔叔十点要带去火车站接舅舅。', '今天的话，下午不去书法工作室了，爸爸带去理发店理发。');
+    const c2 = parse(
+      '先说下明天上午叔叔十点要带去火车站接舅舅。',
+      '今天的话，下午不去书法工作室了，爸爸带去理发店理发。',
+    );
     expect(c2.fields.time.value).toBe('');
     expect(c2.fields.companion.value).toBe('爸爸');
     expect(projectChild(c2).speech).not.toContain('十点');
@@ -216,56 +252,89 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
   });
 
   it('不用赶时间/时间另算清空作废钟点，改到钟点+进去只改时间，改带/换去正常更新目的地', () => {
-    const c1 = parse('今天下午不去绘本室了，爸爸下午四点带他去体育馆看乒乓球赛。', '下午四点这个时间点作废了，不用赶四点，爸爸带去体育馆但时间另算。');
+    const c1 = parse(
+      '今天下午不去绘本室了，爸爸下午四点带他去体育馆看乒乓球赛。',
+      '下午四点这个时间点作废了，不用赶四点，爸爸带去体育馆但时间另算。',
+    );
     expect(c1.fields.time.value).toBe('');
     expect(projectChild(c1).speech).not.toContain('四点');
 
-    const c2 = parse('今天不去钢琴教室了，改去科技馆看展，奶奶下午两点带他去。', '科技馆下午两点那场约满了，改到下午四点进去，还是奶奶带着去。');
+    const c2 = parse(
+      '今天不去钢琴教室了，改去科技馆看展，奶奶下午两点带他去。',
+      '科技馆下午两点那场约满了，改到下午四点进去，还是奶奶带着去。',
+    );
     expect(c2.fields.time.value).toBe('下午四点');
     expect(c2.fields.after.value).toContain('科技馆');
     expect(projectChild(c2).speech).not.toContain('下午两点');
 
-    const c3 = parse('今天上午不去手工坊做陶艺了，姨妈带他去城北植物园看多肉。', '城北太远了，姨妈改带他去市民广场看喷泉。');
+    const c3 = parse(
+      '今天上午不去手工坊做陶艺了，姨妈带他去城北植物园看多肉。',
+      '城北太远了，姨妈改带他去市民广场看喷泉。',
+    );
     expect(c3.fields.companion.value).toBe('姨妈');
     expect(c3.fields.after.value).toContain('市民广场');
     expect(projectChild(c3).speech).not.toContain('植物园');
 
-    const c4 = parse('今天上午十点不去菜市场了，改去万达超市买水果，爸爸陪着去。', '超市人太多了，换去街角生鲜店吧，还是爸爸十点陪着去。');
+    const c4 = parse(
+      '今天上午十点不去菜市场了，改去万达超市买水果，爸爸陪着去。',
+      '超市人太多了，换去街角生鲜店吧，还是爸爸十点陪着去。',
+    );
     expect(c4.fields.after.value).toContain('街角生鲜店');
     expect(projectChild(c4).speech).not.toContain('万达超市');
   });
 
   it('去不去得看天气情况与看状态再决定不写入after', () => {
-    const c1 = parse('今天上午的户外拓展课先取消，要是十点前雨停了就去紫竹院公园。', '现在外面还在飘雨，去不去紫竹院公园得看天气情况，先不算定下来。');
+    const c1 = parse(
+      '今天上午的户外拓展课先取消，要是十点前雨停了就去紫竹院公园。',
+      '现在外面还在飘雨，去不去紫竹院公园得看天气情况，先不算定下来。',
+    );
     expect(c1.fields.after.value).toBe('');
     expect(projectChild(c1).speech).not.toContain('紫竹院公园');
 
-    const c2 = parse('今天晚上不去舞蹈教室了，原本打算七点带去小区超市逛逛。', '但孩子说有点困，晚上七点去不去小区超市还不一定，看状态再决定。');
+    const c2 = parse(
+      '今天晚上不去舞蹈教室了，原本打算七点带去小区超市逛逛。',
+      '但孩子说有点困，晚上七点去不去小区超市还不一定，看状态再决定。',
+    );
     expect(c2.fields.after.value).toBe('');
     expect(c2.fields.time.value).toBe('');
 
-    const c3 = parse('今天下午两点半不去美术工作室了。', '刚姨妈问要不要改去市民广场，两点半也不一定赶得上。');
+    const c3 = parse(
+      '今天下午两点半不去美术工作室了。',
+      '刚姨妈问要不要改去市民广场，两点半也不一定赶得上。',
+    );
     expect(c3.fields.time.value).toBe('');
     expect(projectChild(c3).speech).not.toContain('两点半');
   });
 
   it('再出发/那场/再过去正确更新钟点并清理时间修饰，取消不去了保护before，规矩不变不覆盖unchanged', () => {
-    const c1 = parse('今天不去陶艺坊了，改去儿童乐园，下午两点奶奶带过去。', '时间往后挪一下，两点太早了，改到三点半再出发，还是奶奶带去儿童乐园。');
+    const c1 = parse(
+      '今天不去陶艺坊了，改去儿童乐园，下午两点奶奶带过去。',
+      '时间往后挪一下，两点太早了，改到三点半再出发，还是奶奶带去儿童乐园。',
+    );
     expect(c1.fields.time.value).toBe('三点半');
     expect(c1.fields.after.value).toContain('儿童乐园');
     expect(projectChild(c1).speech).not.toContain('两点');
 
-    const c2 = parse('今天不去击剑馆了，改去外婆家，原本约好三点出发，不对，记混了是三点半。', '刚才老师通知放学推迟了，后来决定四点半再过去外婆家。');
+    const c2 = parse(
+      '今天不去击剑馆了，改去外婆家，原本约好三点出发，不对，记混了是三点半。',
+      '刚才老师通知放学推迟了，后来决定四点半再过去外婆家。',
+    );
     expect(c2.fields.time.value).toBe('四点半');
     expect(c2.fields.after.value).toContain('外婆家');
     expect(projectChild(c2).speech).not.toContain('三点半');
 
-    const c3 = parse('今天不去编程班了，改去文化馆看木偶戏，本来是两点，刚又改成两点半。', '售票处刚才来消息说两点半那场满了，后来决定换成四点半那场。');
+    const c3 = parse(
+      '今天不去编程班了，改去文化馆看木偶戏，本来是两点，刚又改成两点半。',
+      '售票处刚才来消息说两点半那场满了，后来决定换成四点半那场。',
+    );
     expect(c3.fields.time.value).toBe('四点半');
     expect(c3.fields.after.value).toContain('文化馆');
     expect(projectChild(c3).speech).not.toContain('两点半');
 
-    const c4 = parse('今天小提琴课取消不去了，原本说去文化宫，由表姐带着。', '文化宫今天闭馆，改去市民广场，还是表姐陪着。');
+    const c4 = parse(
+      '今天小提琴课取消不去了，原本说去文化宫，由表姐带着。',
+      '文化宫今天闭馆，改去市民广场，还是表姐陪着。',
+    );
     expect(c4.fields.before.value).toBe('小提琴课');
     expect(c4.fields.after.value).toContain('市民广场');
     expect(projectChild(c4).speech).not.toContain('文化宫');
@@ -273,129 +342,204 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     const c5 = parse('今天不去篮球训练了，改去外婆家待一会儿，晚上还是回家睡。', '晚上回家睡这一点不变。');
     expect(c5.fields.after.value).toContain('外婆家');
 
-    const c6 = parse('今天不去围棋课了，改去叔叔家，到了还是先写完作业。', '到了叔叔家还是先写完作业再玩，规矩不变。');
+    const c6 = parse(
+      '今天不去围棋课了，改去叔叔家，到了还是先写完作业。',
+      '到了叔叔家还是先写完作业再玩，规矩不变。',
+    );
     expect(c6.fields.unchanged.value).toContain('写完作业');
   });
 
   it('接的人改口带钟点、晚点不去与校门口接人不覆盖主目的地、没有别的安排清空跨日残留', () => {
-    const c1 = parse('今天晚点不去机器人教室了，本来想改去儿童剧场看木偶戏。', '木偶戏的票还没抢到，先不去儿童剧场，去哪看情况。');
+    const c1 = parse(
+      '今天晚点不去机器人教室了，本来想改去儿童剧场看木偶戏。',
+      '木偶戏的票还没抢到，先不去儿童剧场，去哪看情况。',
+    );
     expect(c1.fields.before.value).toBe('机器人教室');
     expect(projectChild(c1).speech).not.toContain('儿童剧场');
 
-    const c2 = parse('今天放学不去声乐班了，先改去儿童医院吧，三点一刻阿姨接。', '刚医院打电话说不用复查了，后来决定改去社区图书馆看书，接的人也改口让爸爸四点半去。');
+    const c2 = parse(
+      '今天放学不去声乐班了，先改去儿童医院吧，三点一刻阿姨接。',
+      '刚医院打电话说不用复查了，后来决定改去社区图书馆看书，接的人也改口让爸爸四点半去。',
+    );
     expect(c2.fields.companion.value).toBe('爸爸');
     expect(c2.fields.time.value).toBe('四点半');
     expect(c2.fields.after.value).toContain('社区图书馆');
     expect(projectChild(c2).speech).not.toContain('阿姨');
 
-    const c3 = parse('今天不去拉丁舞课了，改去美术馆看油画展，两点四十姑姑带去。', '美术馆今天闭馆，看油画展改到明天下午两点四十姑姑带去，今天就是拉丁舞课请假，没有别的安排。');
+    const c3 = parse(
+      '今天不去拉丁舞课了，改去美术馆看油画展，两点四十姑姑带去。',
+      '美术馆今天闭馆，看油画展改到明天下午两点四十姑姑带去，今天就是拉丁舞课请假，没有别的安排。',
+    );
     expect(c3.fields.before.value).toBe('拉丁舞课');
     expect(c3.fields.after.value).toBe('');
     expect(c3.fields.companion.value).toBe('');
     expect(c3.fields.time.value).toBe('');
 
-    const c4 = parse('今天放学不去击剑馆了，改去眼科医院测视力，晚饭照常在家吃。', '顺便说下，晚上还是在家吃晚饭，这点不变，四点十分爸爸去校门口接。');
+    const c4 = parse(
+      '今天放学不去击剑馆了，改去眼科医院测视力，晚饭照常在家吃。',
+      '顺便说下，晚上还是在家吃晚饭，这点不变，四点十分爸爸去校门口接。',
+    );
     expect(c4.fields.after.value).toContain('眼科医院');
     expect(c4.fields.companion.value).toBe('爸爸');
     expect(c4.fields.time.value).toBe('四点十分');
 
-    const c5 = parse('今天不去象棋社了，改去滨江公园放风筝，三点四十舅舅在门口等。', '还是三点四十去滨江公园放风筝，舅舅没赶上车，改成阿姨在门口等。');
+    const c5 = parse(
+      '今天不去象棋社了，改去滨江公园放风筝，三点四十舅舅在门口等。',
+      '还是三点四十去滨江公园放风筝，舅舅没赶上车，改成阿姨在门口等。',
+    );
     expect(c5.fields.after.value).toContain('滨江公园');
     expect(c5.fields.companion.value).toBe('阿姨');
   });
 
   it('要看精神怎么样不写入after，奶奶今天陪着提取陪同人，最终定在两点半准时走不覆盖after为在走', () => {
-    const c1 = parse('今天上午不去早教班了，奶奶原本想带你去百货商场逛一逛。', '奶奶今天照样陪着你，但到底去不去百货商场还没定下来，要看你起床后精神怎么样。');
+    const c1 = parse(
+      '今天上午不去早教班了，奶奶原本想带你去百货商场逛一逛。',
+      '奶奶今天照样陪着你，但到底去不去百货商场还没定下来，要看你起床后精神怎么样。',
+    );
     expect(c1.fields.after.value).toBe('');
     expect(c1.fields.companion.value).toBe('奶奶');
 
-    const c2 = parse('今天不去口才班了，爸爸带你去动物园，改到三点。', '爸爸查了班车表，三点有点晚，后来决定最终定在两点半准时走。');
+    const c2 = parse(
+      '今天不去口才班了，爸爸带你去动物园，改到三点。',
+      '爸爸查了班车表，三点有点晚，后来决定最终定在两点半准时走。',
+    );
     expect(c2.fields.time.value).toBe('两点半');
     expect(c2.fields.after.value).toContain('动物园');
   });
 
   it('时间也不卡四点了清空作废钟点，穿好外套与晚上的安排不变不覆盖主目的地或unchanged', () => {
-    const c1 = parse('今天不去陶泥课了，改去小明家写作业，原本约好哥哥四点送过去。', '不用哥哥送了，哥哥那头取消，宝宝自己去小明家写作业就行，时间也不卡四点了。');
+    const c1 = parse(
+      '今天不去陶泥课了，改去小明家写作业，原本约好哥哥四点送过去。',
+      '不用哥哥送了，哥哥那头取消，宝宝自己去小明家写作业就行，时间也不卡四点了。',
+    );
     expect(c1.fields.time.value).toBe('');
     expect(c1.fields.companion.value).toBe('');
     expect(projectChild(c1).speech).not.toContain('四点');
 
-    const c2 = parse('今天不去泥塑工坊了，改去植物园温室，爸爸陪着去，穿好防晒外套。', '衣服方面照旧穿防晒外套，和原计划一样不用换。');
+    const c2 = parse(
+      '今天不去泥塑工坊了，改去植物园温室，爸爸陪着去，穿好防晒外套。',
+      '衣服方面照旧穿防晒外套，和原计划一样不用换。',
+    );
     expect(c2.fields.after.value).toContain('植物园温室');
 
-    const c3 = parse('今天少儿合唱团取消了，改去水族馆，晚上回来还要照例听睡前故事。', '晚上的安排不变，临睡前跟平时一样继续讲睡前故事。');
+    const c3 = parse(
+      '今天少儿合唱团取消了，改去水族馆，晚上回来还要照例听睡前故事。',
+      '晚上的安排不变，临睡前跟平时一样继续讲睡前故事。',
+    );
     expect(c3.fields.unchanged.value).toContain('睡前故事');
   });
 
   it('不上课保护before，赶不上不写入after，在馆门口接人不覆盖主目的地，只安排更新目的地', () => {
-    const c1 = parse('今天不上小提琴课了，表姐带你去体育用品店挑护腕。', '体育用品店今天盘点关门，改去文具批发城买画笔，还是表姐带你去。');
+    const c1 = parse(
+      '今天不上小提琴课了，表姐带你去体育用品店挑护腕。',
+      '体育用品店今天盘点关门，改去文具批发城买画笔，还是表姐带你去。',
+    );
     expect(c1.fields.before.value).toBe('小提琴课');
     expect(c1.fields.after.value).toContain('文具批发城');
     expect(projectChild(c1).speech).not.toContain('体育用品店');
 
-    const c2 = parse('今天不去滑冰场了，改去新华书店，本来约两点，刚才弄错了老师改约三点。', '三点还是赶不上校车，后来又重新约好改到四点半过去，妈妈陪你。');
+    const c2 = parse(
+      '今天不去滑冰场了，改去新华书店，本来约两点，刚才弄错了老师改约三点。',
+      '三点还是赶不上校车，后来又重新约好改到四点半过去，妈妈陪你。',
+    );
     expect(c2.fields.time.value).toBe('四点半');
     expect(c2.fields.after.value).toContain('新华书店');
 
-    const c3 = parse('今天下午不去游泳馆了，改去少儿图书馆看绘本，记得把保温水壶带上。', '对了，下午四点妈妈在馆门口接你，喝水用的水壶还是照旧随身带着。');
+    const c3 = parse(
+      '今天下午不去游泳馆了，改去少儿图书馆看绘本，记得把保温水壶带上。',
+      '对了，下午四点妈妈在馆门口接你，喝水用的水壶还是照旧随身带着。',
+    );
     expect(c3.fields.after.value).toContain('少儿图书馆');
     expect(c3.fields.companion.value).toBe('妈妈');
 
-    const c4 = parse('今天不去芭蕾舞课了，叔叔带你去美术馆看画展，顺道还要去吃披萨。', '晚上吃家里做的面条，吃披萨那项取消了，叔叔也临时有会去不了，今天就只安排去美术馆看画展。');
+    const c4 = parse(
+      '今天不去芭蕾舞课了，叔叔带你去美术馆看画展，顺道还要去吃披萨。',
+      '晚上吃家里做的面条，吃披萨那项取消了，叔叔也临时有会去不了，今天就只安排去美术馆看画展。',
+    );
     expect(c4.fields.after.value).toContain('美术馆');
     expect(c4.fields.companion.value).toBe('');
   });
 
   it('最终改成钟点+任意动词只更新时间不覆写主目的地，地铁口等不覆盖美术馆且保留钟点', () => {
-    const c1 = parse('今天不去国画班了，改去儿童口腔科洗牙，十点去……不对，刚看单子写的是十一点。', '护士刚才打来电话调号了，最终改成下午两点半洗牙，妈妈陪你过去。');
+    const c1 = parse(
+      '今天不去国画班了，改去儿童口腔科洗牙，十点去……不对，刚看单子写的是十一点。',
+      '护士刚才打来电话调号了，最终改成下午两点半洗牙，妈妈陪你过去。',
+    );
     expect(c1.fields.time.value).toBe('下午两点半');
     expect(c1.fields.after.value).toContain('儿童口腔科');
     expect(c1.fields.companion.value).toBe('妈妈');
     expect(projectChild(c1).speech).not.toContain('十一点');
 
-    const c2 = parse('今天不去街心公园滑滑板了，改去儿童美术馆看画展，水壶要灌满带好。', '水壶还是跟平时一样自己背着，两点半爸爸在地铁口等你。');
+    const c2 = parse(
+      '今天不去街心公园滑滑板了，改去儿童美术馆看画展，水壶要灌满带好。',
+      '水壶还是跟平时一样自己背着，两点半爸爸在地铁口等你。',
+    );
     expect(c2.fields.time.value).toBe('两点半');
     expect(c2.fields.companion.value).toBe('爸爸');
     expect(c2.fields.after.value).toContain('儿童美术馆');
   });
 
   it('看你到时候想干嘛不写入after，最后又改成替换旧人，随性一点不误抓一点且反正提取同伴', () => {
-    const c1 = parse('今天不去古筝课了，妈妈四点半来接。', '今天去哪儿玩还没定，看你到时候想干嘛，妈妈还是四点半准时来接。');
+    const c1 = parse(
+      '今天不去古筝课了，妈妈四点半来接。',
+      '今天去哪儿玩还没定，看你到时候想干嘛，妈妈还是四点半准时来接。',
+    );
     expect(c1.fields.after.value).toBe('');
     expect(c1.fields.companion.value).toBe('妈妈');
 
-    const c2 = parse('今天不去奥数班了，后来换成叔叔三点半来接。', '叔叔刚打电话说车送去保养了，最后又改成小姨四点整来接你去奶奶家。');
+    const c2 = parse(
+      '今天不去奥数班了，后来换成叔叔三点半来接。',
+      '叔叔刚打电话说车送去保养了，最后又改成小姨四点整来接你去奶奶家。',
+    );
     expect(c2.fields.companion.value).toBe('小姨');
     expect(c2.fields.time.value).toBe('四点整');
     expect(c2.fields.after.value).toContain('奶奶家');
     expect(projectChild(c2).speech).not.toContain('叔叔');
 
-    const c3 = parse('今天不去口才班了，约好三点半叔叔带你去宠物店看小猫。', '刚才把三点半这个时间取消了，什么时候出门随性一点，反正是叔叔带你去宠物店。');
+    const c3 = parse(
+      '今天不去口才班了，约好三点半叔叔带你去宠物店看小猫。',
+      '刚才把三点半这个时间取消了，什么时候出门随性一点，反正是叔叔带你去宠物店。',
+    );
     expect(c3.fields.time.value).toBe('');
     expect(c3.fields.companion.value).toBe('叔叔');
     expect(c3.fields.after.value).toContain('宠物店');
   });
 
   it('改带去更新目的地，最后还是带人与钟点覆盖旧人，改口与改到由提取同伴，一点没变不写unchanged', () => {
-    const c1 = parse('今天放学不去击剑馆了，改去市民广场放风筝，爸爸五点半带过去。', '广场风太大，爸爸不变，还是五点半，改带去室内海洋馆。');
+    const c1 = parse(
+      '今天放学不去击剑馆了，改去市民广场放风筝，爸爸五点半带过去。',
+      '广场风太大，爸爸不变，还是五点半，改带去室内海洋馆。',
+    );
     expect(c1.fields.after.value).toContain('海洋馆');
     expect(projectChild(c1).speech).not.toContain('市民广场');
 
-    const c2 = parse('今天不去象棋社了，改去体育公园散步，后来换成小姨接。', '刚才弄错了，小姨今天值班，最后还是大伯四点半来接去体育公园。');
+    const c2 = parse(
+      '今天不去象棋社了，改去体育公园散步，后来换成小姨接。',
+      '刚才弄错了，小姨今天值班，最后还是大伯四点半来接去体育公园。',
+    );
     expect(c2.fields.companion.value).toBe('大伯');
     expect(c2.fields.time.value).toBe('四点半');
     expect(c2.fields.after.value).toContain('体育公园');
     expect(projectChild(c2).speech).not.toContain('小姨');
 
-    const c3 = parse('今天不去架子鼓练习室了，改去公园划脚踏船，本来姨夫两点半接。', '不对，姨夫记错时间了，后来改口换成表哥四点整来接去划船。');
+    const c3 = parse(
+      '今天不去架子鼓练习室了，改去公园划脚踏船，本来姨夫两点半接。',
+      '不对，姨夫记错时间了，后来改口换成表哥四点整来接去划船。',
+    );
     expect(c3.fields.companion.value).toBe('表哥');
     expect(c3.fields.time.value).toBe('四点整');
 
-    const c4 = parse('今天不去编程营了，改去口腔医院洗牙，刚说十点半。', '后来决定改到下午两点二十由妈妈带去。');
+    const c4 = parse(
+      '今天不去编程营了，改去口腔医院洗牙，刚说十点半。',
+      '后来决定改到下午两点二十由妈妈带去。',
+    );
     expect(c4.fields.companion.value).toBe('妈妈');
     expect(c4.fields.time.value).toBe('下午两点二十');
 
-    const c5 = parse('今天不去书法教室了，改去烘焙坊买面包，回屋先写完口算题。', '先做口算题这件事照旧，一点没变。');
+    const c5 = parse(
+      '今天不去书法教室了，改去烘焙坊买面包，回屋先写完口算题。',
+      '先做口算题这件事照旧，一点没变。',
+    );
     expect(c5.fields.unchanged.value).toContain('口算题');
 
     const s037 = parse('原本考虑去社区医院复查，绕了一圈后来还是决定去妇幼保健院检查。');
@@ -994,7 +1138,9 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     expect(bb59.fields.after.value).toContain('小区滑梯区');
     expect(bb59.fields.companion.value).toBe('外婆');
 
-    const cc06 = parse('本来打算吃过午饭两点去植物园，这会儿太阳太晒改到四点半出门，爸爸带你坐地铁，出门带着那条格子小手帕。');
+    const cc06 = parse(
+      '本来打算吃过午饭两点去植物园，这会儿太阳太晒改到四点半出门，爸爸带你坐地铁，出门带着那条格子小手帕。',
+    );
     expect(cc06.fields.before.value).toBe('去植物园');
     expect(cc06.fields.time.value).toBe('四点半');
     expect(cc06.fields.companion.value).toBe('爸爸');
@@ -1049,7 +1195,9 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     expect(cc49.fields.unchanged.value).toBe('');
     expect(cc49.fields.after.value).toContain('语言康复站');
 
-    const cc60 = parse('今天本来想叫表姐带你去甜品屋，表姐临时赶不回来，今天直接照平常习惯走，五点一刻奶奶在家陪你呆着。');
+    const cc60 = parse(
+      '今天本来想叫表姐带你去甜品屋，表姐临时赶不回来，今天直接照平常习惯走，五点一刻奶奶在家陪你呆着。',
+    );
     expect(cc60.fields.after.value).toBe('在家');
     expect(cc60.fields.companion.value).toBe('奶奶');
     expect(cc60.fields.time.value).toBe('五点一刻');
@@ -1144,7 +1292,10 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     const dd36 = parse('今天不去早教中心了，先改去游乐城堡玩。', '外头风大算了，还是老老实实待在家吧。');
     expect(dd36.fields.after.value).toContain('家');
 
-    const dd53 = parse('今天外头起风了先待在家，睡前绘本照旧读。', '明晚再去银泰城聚餐，六点十五叔叔开车来接。');
+    const dd53 = parse(
+      '今天外头起风了先待在家，睡前绘本照旧读。',
+      '明晚再去银泰城聚餐，六点十五叔叔开车来接。',
+    );
     expect(dd53.fields.after.value).toContain('家');
 
     const dd49 = parse(
@@ -1225,17 +1376,29 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     expect(ee10.fields.after.value).toContain('社区医院');
     expect(ee10.fields.unchanged.value).toContain('接种证和医保卡随身带着');
 
-    const ee17 = parse('今晚不去奶奶家过夜了，直接回自己家睡。', '接人的换回妈妈，7点20分到楼下，睡前讲故事不变。');
+    const ee17 = parse(
+      '今晚不去奶奶家过夜了，直接回自己家睡。',
+      '接人的换回妈妈，7点20分到楼下，睡前讲故事不变。',
+    );
     expect(ee17.fields.after.value).toContain('家');
     expect(ee17.fields.companion.value).toBe('妈妈');
 
-    const ee19 = parse('今天放学后不去姑姑家吃饭，改去万达广场三楼吃饺子。', '5点50分到那儿，今天改由外公带队过去。');
+    const ee19 = parse(
+      '今天放学后不去姑姑家吃饭，改去万达广场三楼吃饺子。',
+      '5点50分到那儿，今天改由外公带队过去。',
+    );
     expect(ee19.fields.time.value).toBe('5点50分');
 
-    const ee22 = parse('下午不去踢足球了，改去社区眼科查视力，大概4点30分到。', '谁去接孩子还没商量好，爸爸和爷爷都还没空回消息。');
+    const ee22 = parse(
+      '下午不去踢足球了，改去社区眼科查视力，大概4点30分到。',
+      '谁去接孩子还没商量好，爸爸和爷爷都还没空回消息。',
+    );
     expect(ee22.fields.time.value).toBe('4点30分');
 
-    const ee32 = parse('今晚不去外婆家吃饭了，改在5点20分去西街口饺子馆吃饭。', '时间再调一下，5点20分来不及，最终定在5点55分碰头。');
+    const ee32 = parse(
+      '今晚不去外婆家吃饭了，改在5点20分去西街口饺子馆吃饭。',
+      '时间再调一下，5点20分来不及，最终定在5点55分碰头。',
+    );
     expect(ee32.fields.after.value).toContain('西街口饺子馆');
     expect(ee32.fields.time.value).toBe('5点55分');
 
@@ -1245,7 +1408,10 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     );
     expect(ee39.fields.after.value).toContain('妇幼保健院');
 
-    const ee21 = parse('今天放学不去托管了，改去外婆家写作业。', '至于几点去接回来现在还没定，得等我下班看情况。');
+    const ee21 = parse(
+      '今天放学不去托管了，改去外婆家写作业。',
+      '至于几点去接回来现在还没定，得等我下班看情况。',
+    );
     expect(ee21.fields.after.value).toContain('外婆家');
 
     const ee28 = parse(
@@ -1254,7 +1420,10 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     );
     expect(ee28.fields.after.value).toContain('书城');
 
-    const ee04 = parse('今天托管班后不直接回家，先去眼科医院测视力。', '碰头地点跟往常一样，仍旧在西门花坛边等，别的一律照旧。');
+    const ee04 = parse(
+      '今天托管班后不直接回家，先去眼科医院测视力。',
+      '碰头地点跟往常一样，仍旧在西门花坛边等，别的一律照旧。',
+    );
     expect(ee04.fields.unchanged.value).toContain('西门花坛边等');
 
     const ee44 = parse(
@@ -1269,7 +1438,10 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     );
     expect(ee50.fields.after.value).toContain('家');
 
-    const ee55 = parse('今天放学后不去姑姑家了，改去新华书店挑练习册，4点20分集合。', '明早8点让爷爷送去参加演讲比赛，今天由外婆陪着逛书店就行。');
+    const ee55 = parse(
+      '今天放学后不去姑姑家了，改去新华书店挑练习册，4点20分集合。',
+      '明早8点让爷爷送去参加演讲比赛，今天由外婆陪着逛书店就行。',
+    );
     expect(ee55.fields.after.value).toContain('新华书店');
 
     const w039 = parse(
@@ -1302,25 +1474,46 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     const ff02 = parse('本来今天傍晚去外婆家吃饭，现在改回家吃。', '晚饭菜式照旧不变，还是炖排骨配青菜。');
     expect(ff02.fields.after.value).toContain('回家');
 
-    const ff03 = parse('周三的轮滑课场地临时换到南门体育馆，4点40开始。', '随身物品和以前一样，继续背蓝色双肩包。');
+    const ff03 = parse(
+      '周三的轮滑课场地临时换到南门体育馆，4点40开始。',
+      '随身物品和以前一样，继续背蓝色双肩包。',
+    );
     expect(ff03.fields.unchanged.value).toContain('背蓝色双肩包');
 
-    const ff05 = parse('下午写完作业不去游乐场了，改去姑姑家院子玩。', '睡前安排一切照常，照样先洗漱再听故事音频。');
+    const ff05 = parse(
+      '下午写完作业不去游乐场了，改去姑姑家院子玩。',
+      '睡前安排一切照常，照样先洗漱再听故事音频。',
+    );
     expect(ff05.fields.unchanged.value).toContain('先洗漱再听故事音频');
 
-    const ff08 = parse('本来约了去植物园写生，今天改去市民公园草坪。', '回家路线和原先相同，照常走过街天桥回来。');
+    const ff08 = parse(
+      '本来约了去植物园写生，今天改去市民公园草坪。',
+      '回家路线和原先相同，照常走过街天桥回来。',
+    );
     expect(ff08.fields.after.value).toContain('市民公园草坪');
 
-    const ff13 = parse('今晚不出去吃火锅了，今天改回家吃晚饭，爸爸5点40到学校接。', '饭后日常照旧不变，还是拼乐高积木。');
+    const ff13 = parse(
+      '今晚不出去吃火锅了，今天改回家吃晚饭，爸爸5点40到学校接。',
+      '饭后日常照旧不变，还是拼乐高积木。',
+    );
     expect(ff13.fields.after.value).toContain('回家');
 
-    const ff19 = parse('今天不去爷爷家吃晚饭了，改去街角理发店剪头发。', '时间改到6点05，妈妈下班后直接带过去。');
+    const ff19 = parse(
+      '今天不去爷爷家吃晚饭了，改去街角理发店剪头发。',
+      '时间改到6点05，妈妈下班后直接带过去。',
+    );
     expect(ff19.fields.companion.value).toBe('妈妈');
 
-    const ff38 = parse('本来周五要去补习，今天改由阿姨带着去植物园。', '刚刚又调整过，阿姨换成了伯伯，植物园也改去海洋馆。');
+    const ff38 = parse(
+      '本来周五要去补习，今天改由阿姨带着去植物园。',
+      '刚刚又调整过，阿姨换成了伯伯，植物园也改去海洋馆。',
+    );
     expect(ff38.fields.companion.value).toBe('伯伯');
 
-    const ff32 = parse('今天围棋班取消，妈妈刚说4点20去接去森林公园。', '刚又改口了，时间往后推到5点05，地点不变还是森林公园。');
+    const ff32 = parse(
+      '今天围棋班取消，妈妈刚说4点20去接去森林公园。',
+      '刚又改口了，时间往后推到5点05，地点不变还是森林公园。',
+    );
     expect(ff32.fields.after.value).toContain('森林公园');
 
     const gg52 = parse(
@@ -1379,7 +1572,10 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     );
     expect(gg09.fields.companion.value).toBe('表叔');
 
-    const gg11 = parse('今天不去小饭桌了，放学改去文化宫看展览。', '顺便把接人也调一下，改让姐姐4点35分去带他。');
+    const gg11 = parse(
+      '今天不去小饭桌了，放学改去文化宫看展览。',
+      '顺便把接人也调一下，改让姐姐4点35分去带他。',
+    );
     expect(gg11.fields.after.value).toContain('文化宫');
 
     const gg12 = parse(
@@ -1394,13 +1590,22 @@ describe('非对称安全优先更正门控（Fail-Safe Invalidation Gate）', (
     );
     expect(gg14.fields.after.value).toContain('外婆家');
 
-    const gg15 = parse('今天放学地点不用变，只是时间往后延到6点15分。', '接的人也调成哥哥去，记得让他6点15分准时到。');
+    const gg15 = parse(
+      '今天放学地点不用变，只是时间往后延到6点15分。',
+      '接的人也调成哥哥去，记得让他6点15分准时到。',
+    );
     expect(gg15.fields.companion.value).toBe('哥哥');
 
-    const gg17 = parse('原本约了去跆拳道馆，今天停练，改回家待着，4点50分就到校门口。', '换成婶婶去校门口接他回家。');
+    const gg17 = parse(
+      '原本约了去跆拳道馆，今天停练，改回家待着，4点50分就到校门口。',
+      '换成婶婶去校门口接他回家。',
+    );
     expect(gg17.fields.time.value).toBe('4点50分');
 
-    const gg18 = parse('今天接孩子的时间提前到三点四十，改成伯伯去。', '书包里那盒彩色铅笔照常带着，别漏在教室了。');
+    const gg18 = parse(
+      '今天接孩子的时间提前到三点四十，改成伯伯去。',
+      '书包里那盒彩色铅笔照常带着，别漏在教室了。',
+    );
     expect(gg18.fields.companion.value).toBe('伯伯');
 
     const gg19 = parse(

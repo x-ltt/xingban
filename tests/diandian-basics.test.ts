@@ -14,9 +14,15 @@ describe('点点在本机回答的基础问题', () => {
 
   it('常见的日期问法直接按北京时间回答，跨午夜时也能算对星期', () => {
     const midnight = new Date('2026-11-22T16:06:00Z');
-    expect(basicPetReply('点点，你知道今天是星期几吗？', {}, midnight)?.text).toMatch(/2026年11月23日.*星期一/);
-    expect(basicPetReply('帮我联网查一下明天几号？', {}, midnight)?.text).toMatch(/明天.*2026年11月24日.*星期二/);
-    expect(basicPetReply('可以告诉我昨天几月几日吗？', {}, midnight)?.text).toMatch(/昨天.*2026年11月22日.*星期日/);
+    expect(basicPetReply('点点，你知道今天是星期几吗？', {}, midnight)?.text).toMatch(
+      /2026年11月23日.*星期一/,
+    );
+    expect(basicPetReply('帮我联网查一下明天几号？', {}, midnight)?.text).toMatch(
+      /明天.*2026年11月24日.*星期二/,
+    );
+    expect(basicPetReply('可以告诉我昨天几月几日吗？', {}, midnight)?.text).toMatch(
+      /昨天.*2026年11月22日.*星期日/,
+    );
     expect(basicPetReply('点点，现在几点几分？', {}, midnight)?.text).toContain('00:06');
     expect(basicPetReply('点点，帮我看看明天济南的天气', {}, midnight)).toBeNull();
   });
@@ -52,8 +58,13 @@ describe('点点在本机回答的基础问题', () => {
 
   it('儿童端就当前活动答步骤，儿童入口和联网查询仍能使用', () => {
     const path = '/child-space/activity/C02-A01';
-    const context = { routePath: path, currentActivityPath: path, activityCode: 'C02-A01',
-      stepLabels: ['先选物品', '把东西放进包'], stepIndex: 1 };
+    const context = {
+      routePath: path,
+      currentActivityPath: path,
+      activityCode: 'C02-A01',
+      stepLabels: ['先选物品', '把东西放进包'],
+      stepIndex: 1,
+    };
     expect(basicPetReply('我忘了下一步', context)?.text).toBe('这一步是「把东西放进包」。');
     expect(basicPetReply('支持计划在哪', context)?.actions).toEqual([]);
     expect(basicPetReply('我想一起玩', context)?.actions[0]?.to).toBe('/child-space/play');

@@ -75,7 +75,12 @@ export const EXAMPLE_SHARES: KnowledgePost[] = [
   },
 ];
 
-const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Shanghai' });
+const dateFormat = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'Asia/Shanghai',
+});
 
 export function formatKnowledgeDate(value: string) {
   const date = new Date(value);

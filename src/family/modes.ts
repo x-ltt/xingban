@@ -7,12 +7,17 @@ export function allowDemo(value: boolean) {
   try {
     if (value) sessionStorage.setItem(key, '1');
     else sessionStorage.removeItem(key);
-  } catch { /* explicit demo is still usable in the current page */ }
+  } catch {
+    /* explicit demo is still usable in the current page */
+  }
 }
 
 export function isDemoAllowed() {
-  try { return demoMode || sessionStorage.getItem(key) === '1'; }
-  catch { return demoMode; }
+  try {
+    return demoMode || sessionStorage.getItem(key) === '1';
+  } catch {
+    return demoMode;
+  }
 }
 
 export function openLegacyInDemo(path: string) {

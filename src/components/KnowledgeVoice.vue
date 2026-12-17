@@ -5,10 +5,13 @@ import { formatKnowledgeDate, shareExcerpt } from '../data/knowledgeExamples';
 import type { KnowledgePost, KnowledgePostTopic } from '../data/knowledgePosts';
 import Icon from '../ui/Icon.vue';
 
-const props = withDefaults(defineProps<{
-  post: KnowledgePost;
-  variant?: 'feed' | 'detail';
-}>(), { variant: 'feed' });
+const props = withDefaults(
+  defineProps<{
+    post: KnowledgePost;
+    variant?: 'feed' | 'detail';
+  }>(),
+  { variant: 'feed' },
+);
 const emit = defineEmits<{ discuss: [] }>();
 
 const tones: Record<KnowledgePostTopic, string> = {
@@ -23,22 +26,27 @@ const exampleIllustrations: Partial<Record<string, string>> = {
   'sample-sunday-shoes': '/knowledge/scene-choice.webp',
 };
 const isExample = computed(() => props.post.id.startsWith('sample-'));
-const illustration = computed(() => props.variant === 'feed' && isExample.value
-  ? exampleIllustrations[props.post.id]
-  : undefined);
+const illustration = computed(() =>
+  props.variant === 'feed' && isExample.value ? exampleIllustrations[props.post.id] : undefined,
+);
 const authorMark = computed(() => [...props.post.nickname.trim()][0] || '家');
 const dateLabel = computed(() => formatKnowledgeDate(props.post.createdAt));
-const paragraphs = computed(() => props.post.body
-  .split(/\r?\n\s*\r?\n/)
-  .map(paragraph => paragraph.trim())
-  .filter(Boolean));
-const shownParagraphs = computed(() => props.variant === 'detail'
-  ? paragraphs.value
-  : paragraphs.value.slice(0, 1).map(shareExcerpt));
+const paragraphs = computed(() =>
+  props.post.body
+    .split(/\r?\n\s*\r?\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean),
+);
+const shownParagraphs = computed(() =>
+  props.variant === 'detail' ? paragraphs.value : paragraphs.value.slice(0, 1).map(shareExcerpt),
+);
 </script>
 
 <template>
-  <article class="knowledge-voice" :class="['voice-' + variant, 'voice-' + tones[post.topic], { 'voice-illustrated': illustration }]">
+  <article
+    class="knowledge-voice"
+    :class="['voice-' + variant, 'voice-' + tones[post.topic], { 'voice-illustrated': illustration }]"
+  >
     <header class="voice-header">
       <div class="voice-byline">
         <span class="voice-avatar" aria-hidden="true">
@@ -66,8 +74,12 @@ const shownParagraphs = computed(() => props.variant === 'detail'
     </div>
 
     <footer class="voice-footer">
-      <RouterLink v-if="variant === 'feed'" :to="{ name: 'knowledge-post', params: { id: post.id } }"
-        class="voice-action" data-pet-avoid>
+      <RouterLink
+        v-if="variant === 'feed'"
+        :to="{ name: 'knowledge-post', params: { id: post.id } }"
+        class="voice-action"
+        data-pet-avoid
+      >
         阅读分享 <Icon name="arrow" :size="16" />
       </RouterLink>
       <p v-else-if="isExample" class="voice-example-note">
@@ -77,7 +89,15 @@ const shownParagraphs = computed(() => props.variant === 'detail'
         <Icon name="knowledge" :size="18" /> 参与讨论
       </button>
     </footer>
-    <img v-if="illustration" class="voice-illustration" :src="illustration" alt="" width="108" height="84" loading="lazy">
+    <img
+      v-if="illustration"
+      class="voice-illustration"
+      :src="illustration"
+      alt=""
+      width="108"
+      height="84"
+      loading="lazy"
+    />
   </article>
 </template>
 
@@ -92,9 +112,21 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   border-radius: 14px;
   background: var(--voice-paper);
 }
-.voice-sage { --voice-paper: #f5f7ee; --voice-accent: #e7ede1; --voice-ink: #405b44; }
-.voice-honey { --voice-paper: #fdf6e6; --voice-accent: #f4e9cd; --voice-ink: #614b23; }
-.voice-lilac { --voice-paper: #faf2f4; --voice-accent: #eee3e9; --voice-ink: #684355; }
+.voice-sage {
+  --voice-paper: #f5f7ee;
+  --voice-accent: #e7ede1;
+  --voice-ink: #405b44;
+}
+.voice-honey {
+  --voice-paper: #fdf6e6;
+  --voice-accent: #f4e9cd;
+  --voice-ink: #614b23;
+}
+.voice-lilac {
+  --voice-paper: #faf2f4;
+  --voice-accent: #eee3e9;
+  --voice-ink: #684355;
+}
 .voice-byline {
   display: flex;
   align-items: center;
@@ -120,8 +152,14 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-.voice-author strong { font-size: 15px; color: var(--fg); }
-.voice-author :is(time, span) { color: var(--muted); font-size: 13px; }
+.voice-author strong {
+  font-size: 15px;
+  color: var(--fg);
+}
+.voice-author :is(time, span) {
+  color: var(--muted);
+  font-size: 13px;
+}
 .voice-topic {
   flex: 0 0 auto;
   padding: 3px 10px;
@@ -138,8 +176,14 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   color: var(--primary-strong);
   overflow-wrap: anywhere;
 }
-.voice-title a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
-.voice-title a:hover { text-decoration: underline; }
+.voice-title a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.voice-title a:hover {
+  text-decoration: underline;
+}
 .voice-text {
   color: var(--fg-soft);
   font-size: 15px;
@@ -147,8 +191,13 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.voice-text p { margin: 0; max-width: 42em; }
-.voice-text p + p { margin-top: 6px; }
+.voice-text p {
+  margin: 0;
+  max-width: 42em;
+}
+.voice-text p + p {
+  margin-top: 6px;
+}
 .voice-footer {
   display: flex;
   align-items: center;
@@ -169,8 +218,11 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   background: var(--primary-fill);
   padding: 7px 14px;
 }
-.voice-action:where(button):hover { background: var(--primary-hover); }
-.voice-title a:focus-visible, .voice-action:focus-visible {
+.voice-action:where(button):hover {
+  background: var(--primary-hover);
+}
+.voice-title a:focus-visible,
+.voice-action:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
   box-shadow: none;
@@ -185,15 +237,23 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   align-items: baseline;
   gap: 2px 8px;
 }
-.voice-feed .voice-title { color: var(--voice-ink); }
-.voice-feed .voice-text { margin-top: 4px; font-size: 14px; line-height: 1.62; }
+.voice-feed .voice-title {
+  color: var(--voice-ink);
+}
+.voice-feed .voice-text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.62;
+}
 .voice-feed .voice-text p {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-.voice-feed .voice-footer { justify-content: flex-start; }
+.voice-feed .voice-footer {
+  justify-content: flex-start;
+}
 .voice-feed .voice-action {
   min-height: 40px;
   gap: 4px;
@@ -201,14 +261,22 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   font-size: 13px;
   text-decoration: none;
 }
-.voice-feed .voice-action:hover { text-decoration: underline; }
+.voice-feed .voice-action:hover {
+  text-decoration: underline;
+}
 .voice-illustrated {
   grid-template-columns: minmax(0, 1fr) clamp(74px, 10vw, 108px);
-  grid-template-areas: "head art" "preview art" "link art";
+  grid-template-areas: 'head art' 'preview art' 'link art';
 }
-.voice-illustrated .voice-header { grid-area: head; }
-.voice-illustrated .voice-text { grid-area: preview; }
-.voice-illustrated .voice-footer { grid-area: link; }
+.voice-illustrated .voice-header {
+  grid-area: head;
+}
+.voice-illustrated .voice-text {
+  grid-area: preview;
+}
+.voice-illustrated .voice-footer {
+  grid-area: link;
+}
 .voice-illustration {
   grid-area: art;
   display: block;
@@ -228,8 +296,13 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   background: var(--voice-paper);
   padding: clamp(22px, 4vw, 41px);
 }
-.voice-detail .voice-avatar { flex-basis: 52px; height: 52px; }
-.voice-detail .voice-topic { background: var(--card); }
+.voice-detail .voice-avatar {
+  flex-basis: 52px;
+  height: 52px;
+}
+.voice-detail .voice-topic {
+  background: var(--card);
+}
 .voice-detail .voice-title {
   max-width: 27em;
   margin-top: clamp(15px, 3vw, 24px);
@@ -242,8 +315,12 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   font-size: clamp(16px, 1.8vw, 18px);
   line-height: 1.84;
 }
-.voice-detail .voice-text p { max-width: 38em; }
-.voice-detail .voice-text p + p { margin-top: 16px; }
+.voice-detail .voice-text p {
+  max-width: 38em;
+}
+.voice-detail .voice-text p + p {
+  margin-top: 16px;
+}
 .voice-detail .voice-footer {
   padding: 12px clamp(22px, 4vw, 41px);
   border-top: 1px solid var(--voice-accent);
@@ -257,16 +334,32 @@ const shownParagraphs = computed(() => props.variant === 'detail'
   color: var(--muted);
   font-size: 14px;
 }
-.voice-example-note svg { flex: 0 0 auto; color: var(--voice-ink); }
+.voice-example-note svg {
+  flex: 0 0 auto;
+  color: var(--voice-ink);
+}
 @media (max-width: 430px) {
-  .voice-feed .voice-byline { gap: 6px; }
-  .voice-feed .voice-avatar { flex-basis: 29px; height: 29px; }
-  .voice-detail .voice-avatar { flex-basis: 37px; height: 37px; }
-  .voice-feed .voice-author strong { font-size: 14px; }
-  .voice-topic { padding-inline: 7px; font-size: 12px; }
+  .voice-feed .voice-byline {
+    gap: 6px;
+  }
+  .voice-feed .voice-avatar {
+    flex-basis: 29px;
+    height: 29px;
+  }
+  .voice-detail .voice-avatar {
+    flex-basis: 37px;
+    height: 37px;
+  }
+  .voice-feed .voice-author strong {
+    font-size: 14px;
+  }
+  .voice-topic {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
   .voice-illustrated {
     grid-template-columns: minmax(0, 1fr) 63px;
-    grid-template-areas: "head head" "preview art" "link art";
+    grid-template-areas: 'head head' 'preview art' 'link art';
   }
 }
 </style>

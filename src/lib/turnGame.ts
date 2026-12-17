@@ -137,11 +137,21 @@ export function restart(s: GameState): GameState {
 }
 
 export function end(s: GameState): GameState {
-  return { ...s, phase: 'ended', turn: null, beforePause: null, log: [...s.log, { at: now(), what: '结束' }] };
+  return {
+    ...s,
+    phase: 'ended',
+    turn: null,
+    beforePause: null,
+    log: [...s.log, { at: now(), what: '结束' }],
+  };
 }
 
 export function setMode(s: GameState, mode: 'sound' | 'quiet'): GameState {
-  return { ...s, mode, log: [...s.log, { at: now(), what: mode === 'quiet' ? '改为安静玩法' : '改为有声音' }] };
+  return {
+    ...s,
+    mode,
+    log: [...s.log, { at: now(), what: mode === 'quiet' ? '改为安静玩法' : '改为有声音' }],
+  };
 }
 
 /** 是否允许播放声音：只在点点示范阶段、非暂停非结束、且没静音 */
@@ -161,11 +171,17 @@ export function intervalOf(s: GameState): number {
 
 export function promptFor(s: GameState): string {
   switch (s.phase) {
-    case 'idle': return '准备好了就开始。我先做一个动作，你跟着回应我。';
-    case 'pet-turn': return s.petMove ? `看，我这样做：${s.petMove.label}` : '轮到我。';
-    case 'child-turn': return '轮到你啦，你也来一下。';
-    case 'paused': return '先休息一下，想继续的时候再回来。';
-    case 'ended': return `这次就到这里。你一下，我一下，玩了 ${s.rounds} 回合。`;
-    default: return '';
+    case 'idle':
+      return '准备好了就开始。我先做一个动作，你跟着回应我。';
+    case 'pet-turn':
+      return s.petMove ? `看，我这样做：${s.petMove.label}` : '轮到我。';
+    case 'child-turn':
+      return '轮到你啦，你也来一下。';
+    case 'paused':
+      return '先休息一下，想继续的时候再回来。';
+    case 'ended':
+      return `这次就到这里。你一下，我一下，玩了 ${s.rounds} 回合。`;
+    default:
+      return '';
   }
 }

@@ -62,8 +62,11 @@ function onVisibility() {
   lastTickAt = Date.now();
 }
 
-const visible = computed(() => previewing.value
-  || (!dismissedForSession.value && reminderDue(elapsed.value, minutes.value, snoozedUntil.value)));
+const visible = computed(
+  () =>
+    previewing.value ||
+    (!dismissedForSession.value && reminderDue(elapsed.value, minutes.value, snoozedUntil.value)),
+);
 
 /** 预览时展示的是「开启提醒后大概多久会说一次」，不假装已经坐了那么久。 */
 const shownText = computed(() => {
@@ -164,15 +167,24 @@ onBeforeUnmount(() => {
   color: var(--primary-strong);
   flex: none;
 }
-.time-reminder-text strong { display: block; font-size: var(--fs-sm); }
-.time-reminder-text p { margin: 2px 0 0; font-size: var(--fs-xs); color: var(--fg-soft); }
+.time-reminder-text strong {
+  display: block;
+  font-size: var(--fs-sm);
+}
+.time-reminder-text p {
+  margin: 2px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--fg-soft);
+}
 .time-reminder-actions {
   display: flex;
   gap: var(--sp-2);
   flex-wrap: nowrap;
   justify-content: flex-end;
 }
-.time-reminder-actions button { white-space: nowrap; }
+.time-reminder-actions button {
+  white-space: nowrap;
+}
 
 /* 窄屏：按钮换到下一行并铺满，保证一根手指点得中（44px 起）。 */
 @media (max-width: 640px) {
@@ -184,9 +196,15 @@ onBeforeUnmount(() => {
     grid-column: 1 / -1;
     margin-top: var(--sp-1);
   }
-  .time-reminder-actions button { flex: 1 1 auto; min-height: 44px; padding: 10px 12px; }
+  .time-reminder-actions button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
 }
 @media print {
-  .time-reminder { display: none !important; }
+  .time-reminder {
+    display: none !important;
+  }
 }
 </style>

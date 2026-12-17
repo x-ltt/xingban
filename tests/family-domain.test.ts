@@ -1,22 +1,55 @@
 import { describe, expect, it } from 'vitest';
-import { cardItem, changesFromText, confirmCard, copyForNewOccasion, editCard, isCurrentCard, newCard,
-  projectAdult, projectChild, projectHandoff, removeOption, setField } from '../src/family/cards';
+import {
+  cardItem,
+  changesFromText,
+  confirmCard,
+  copyForNewOccasion,
+  editCard,
+  isCurrentCard,
+  newCard,
+  projectAdult,
+  projectChild,
+  projectHandoff,
+  removeOption,
+  setField,
+} from '../src/family/cards';
 import { mergeFamily, parseFamily, putCard, putEvent, removeEvent } from '../src/family/data';
 import { emptyFamily, uid } from '../src/family/model';
-import { buildReport, compareObservations, newEvent, observationDraft, saveFormal, upsertPlan } from '../src/family/review';
+import {
+  buildReport,
+  compareObservations,
+  newEvent,
+  observationDraft,
+  saveFormal,
+  upsertPlan,
+} from '../src/family/review';
 import { extractNote } from '../src/family/quickNote';
 import { explainConditionDiff, conditionsKeyOf } from '../src/lib/charts';
 
 const date = new Date(2026, 11, 11, 23, 58);
-const pack = (name = '出门准备') => ({ id: uid(), planId: 'plan-A', goalId: 'shared', version: 1, childId: '',
-  title: name, observable: '看看是否有机会放进所需物品', adultResponse: '等待', activity: '准备出门',
-  steps: [cardItem('书'), cardItem('帽子')], savedAt: date.toISOString() });
+const pack = (name = '出门准备') => ({
+  id: uid(),
+  planId: 'plan-A',
+  goalId: 'shared',
+  version: 1,
+  childId: '',
+  title: name,
+  observable: '看看是否有机会放进所需物品',
+  adultResponse: '等待',
+  activity: '准备出门',
+  steps: [cardItem('书'), cardItem('帽子')],
+  savedAt: date.toISOString(),
+});
 
 describe('童屿首版领域规则', () => {
   it('T01 真正空白，没有从合成数据生成对象或引用', () => {
     const empty = emptyFamily();
     expect(empty.profile).toEqual({ alias: '', wayToCommunicate: '', preferredSupport: '' });
-    expect([empty.cards, empty.events, empty.methods, empty.plans, empty.observations, empty.reports].map(value => value.length)).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(
+      [empty.cards, empty.events, empty.methods, empty.plans, empty.observations, empty.reports].map(
+        (value) => value.length,
+      ),
+    ).toEqual([0, 0, 0, 0, 0, 0]);
     expect(parseFamily(empty)).toEqual(empty);
   });
 
@@ -36,7 +69,11 @@ describe('童屿首版领域规则', () => {
     expect(projectChild(confirmCard(third, date)).speech).not.toContain('叔叔');
     changesFromText(third, '还没定谁陪');
     const view = confirmCard(third, date);
-    const content = JSON.stringify([projectChild(view), projectAdult(view), projectHandoff(view, ['message', 'choices', 'response'])]);
+    const content = JSON.stringify([
+      projectChild(view),
+      projectAdult(view),
+      projectHandoff(view, ['message', 'choices', 'response']),
+    ]);
     expect(content).not.toMatch(/叔叔|阿姨|上午/);
     expect(content).toMatch(/邮局.*下午|下午.*邮局/);
     expect(content).toContain('看路牌');
@@ -52,8 +89,13 @@ describe('童屿首版领域规则', () => {
     const view = confirmCard(copied, date);
     expect(projectChild(view).showPictures).toBe(false);
     expect(projectChild(view).speech).toContain('下一步还没定');
-    expect(JSON.stringify([projectChild(view), projectAdult(view), projectHandoff(view, ['message', 'choices', 'response'])]))
-      .not.toMatch(/爷爷|操场|体育馆|跳绳|下午|旧约定/);
+    expect(
+      JSON.stringify([
+        projectChild(view),
+        projectAdult(view),
+        projectHandoff(view, ['message', 'choices', 'response']),
+      ]),
+    ).not.toMatch(/爷爷|操场|体育馆|跳绳|下午|旧约定/);
   });
 
   it('T06 上次爸爸来接，明天放学变了，接送人地点时间均留空', () => {
@@ -66,7 +108,9 @@ describe('童屿首版领域规则', () => {
     expect(confirmed.fields.after.state).toBe('unknown');
     expect(confirmed.fields.time.state).toBe('unknown');
     expect(confirmed.options).toEqual([]);
-    expect(JSON.stringify(projectHandoff(confirmed, ['message', 'choices', 'response']))).not.toMatch(/爸爸|东门|下午|看书/);
+    expect(JSON.stringify(projectHandoff(confirmed, ['message', 'choices', 'response']))).not.toMatch(
+      /爸爸|东门|下午|看书/,
+    );
   });
 
   it('T07 删掉重复引用的选项，保留旧卡所有字段与完整引用', () => {
@@ -78,8 +122,13 @@ describe('童屿首版领域规则', () => {
     const later = editCard(old);
     removeOption(later, later.options[0].id);
     const latest = confirmCard(later, date);
-    expect(JSON.stringify([projectChild(latest), projectAdult(latest), projectHandoff(latest, ['message', 'choices', 'response'])]))
-      .not.toContain('搭积木');
+    expect(
+      JSON.stringify([
+        projectChild(latest),
+        projectAdult(latest),
+        projectHandoff(latest, ['message', 'choices', 'response']),
+      ]),
+    ).not.toContain('搭积木');
     expect(projectChild(old).speech).toContain('搭积木');
     expect(latest.version).toBe(old.version + 1);
   });
@@ -96,7 +145,7 @@ describe('童屿首版领域规则', () => {
     start.steps.splice(2, 1);
     start.options.push(cardItem('晚点再做'));
     const next = copyForNewOccasion(confirmCard(start), date);
-    expect(next.steps.map(step => step.label)).toEqual(['手套', '水壶', '雨伞']);
+    expect(next.steps.map((step) => step.label)).toEqual(['手套', '水壶', '雨伞']);
     expect(next.options).toEqual([]);
     expect(next.steps[0].id).not.toBe(start.steps[0].id);
   });
@@ -108,8 +157,8 @@ describe('童屿首版领域规则', () => {
     ['毛衣自己放好了，不对，是叔叔放的', '毛衣', undefined, undefined],
   ])('T19 T20 否定、纠正、暂停与未发生的例句 %s', (text, step, outcome, support) => {
     const actual = extractNote(text, [step]);
-    expect(actual.find(fact => fact.field === 'outcome')?.value).toBe(outcome);
-    expect(actual.find(fact => fact.field === 'support')?.value).toBe(support);
+    expect(actual.find((fact) => fact.field === 'outcome')?.value).toBe(outcome);
+    expect(actual.find((fact) => fact.field === 'support')?.value).toBe(support);
   });
 
   function observationPair() {
@@ -124,7 +173,14 @@ describe('童屿首版领域规则', () => {
     const b = observationDraft(family, other, plan, date);
     a.steps[0] = { ...a.steps[0], opportunity: 'happened', outcome: 'completed', support: 'gesture' };
     b.steps[0] = { ...b.steps[0], opportunity: 'happened', outcome: 'completed', support: 'none' };
-    a.conditions = { ...a.conditions, materials: '纸|书', scene: '家', visualSupport: '图片', adultResponse: '等待', rushed: false };
+    a.conditions = {
+      ...a.conditions,
+      materials: '纸|书',
+      scene: '家',
+      visualSupport: '图片',
+      adultResponse: '等待',
+      rushed: false,
+    };
     b.conditions = { ...a.conditions };
     return { family, plan, event, other, a, b };
   }
@@ -134,8 +190,12 @@ describe('童屿首版领域规则', () => {
     saveFormal(family, a);
     saveFormal(family, a);
     saveFormal(family, b);
-    expect(family.observations.map(entry => entry.eventId)).toEqual([a.eventId, b.eventId]);
-    expect(compareObservations(family.observations)).toMatchObject({ comparable: true, complete: 2, independent: 1 });
+    expect(family.observations.map((entry) => entry.eventId)).toEqual([a.eventId, b.eventId]);
+    expect(compareObservations(family.observations)).toMatchObject({
+      comparable: true,
+      complete: 2,
+      independent: 1,
+    });
     expect(compareObservations([a, a])).toMatchObject({ comparable: false, complete: 1 });
   });
 
@@ -158,8 +218,12 @@ describe('童屿首版领域规则', () => {
   });
 
   it.each([
-    ['materials', '材料'], ['scene', '场景'], ['visualSupport', '视觉支持'],
-    ['adultResponse', '成人回应'], ['rushed', '时间压力'], ['stepsVersion', '步骤版本'],
+    ['materials', '材料'],
+    ['scene', '场景'],
+    ['visualSupport', '视觉支持'],
+    ['adultResponse', '成人回应'],
+    ['rushed', '时间压力'],
+    ['stepsVersion', '步骤版本'],
   ] as const)('T26 六项条件单独缺失时定位 %s', (key, label) => {
     const { a, b } = observationPair();
     if (key === 'rushed') b.conditions[key] = null;
@@ -170,23 +234,40 @@ describe('童屿首版领域规则', () => {
   it('T27 家庭、孩子、计划、版本、活动、步骤与场景分别阻止错误分组', () => {
     const { a, b } = observationPair();
     expect(compareObservations([a, b]).comparable).toBe(true);
-    for (const changed of [{ familyId: 'other' }, { childId: 'other' }, { planId: 'other' },
-      { goalId: 'other' }, { version: 2 }, { activity: 'other' }, { steps: [b.steps[0]] }]) {
+    for (const changed of [
+      { familyId: 'other' },
+      { childId: 'other' },
+      { planId: 'other' },
+      { goalId: 'other' },
+      { version: 2 },
+      { activity: 'other' },
+      { steps: [b.steps[0]] },
+    ]) {
       expect(compareObservations([a, { ...b, ...changed }]).comparable).toBe(false);
     }
     b.conditions.scene = '门口|电梯';
-    expect(explainConditionDiff(conditionsKeyOf(a.conditions), conditionsKeyOf(b.conditions))).toEqual(['场景不同（家 → 门口|电梯）']);
+    expect(explainConditionDiff(conditionsKeyOf(a.conditions), conditionsKeyOf(b.conditions))).toEqual([
+      '场景不同（家 → 门口|电梯）',
+    ]);
   });
 
   it('T28 R1、R2、R3 保存后不会因档案、步骤和快记修订而变动', () => {
     const { family, a, event, plan } = observationPair();
     saveFormal(family, a);
     family.profile.alias = '合成称呼';
-    family.reports = [buildReport(family, 'R1', [], date), buildReport(family, 'R2', [], date), buildReport(family, 'R3', [event.id], date)];
+    family.reports = [
+      buildReport(family, 'R1', [], date),
+      buildReport(family, 'R2', [], date),
+      buildReport(family, 'R3', [event.id], date),
+    ];
     const before = JSON.stringify(family.reports);
     family.profile.alias = '另一个合成称呼';
     upsertPlan(family, { ...plan, id: uid(), version: 2, steps: [cardItem('另外一步')] });
-    putEvent(family, { ...event, note: '后来才核对。', facts: [{ subject: '成人', field: 'response', value: '另写的说明', evidence: '', source: '人工确认' }] });
+    putEvent(family, {
+      ...event,
+      note: '后来才核对。',
+      facts: [{ subject: '成人', field: 'response', value: '另写的说明', evidence: '', source: '人工确认' }],
+    });
     expect(JSON.stringify(family.reports)).toBe(before);
     expect(buildReport(family, 'R3', [event.id], date).summary.join(' ')).toContain('另写的说明');
   });
@@ -198,16 +279,31 @@ describe('童屿首版领域规则', () => {
     card.original = 'PRIVATE_CHAT';
     card.methodTip = 'PRIVATE_NOTE';
     const current = confirmCard(card, date);
-    expect(projectHandoff(current, [])).toEqual({ day: card.day, message: [], choices: [], response: '', image: 'none' });
-    expect(JSON.stringify(projectHandoff(current, ['message']))).not.toMatch(/PRIVATE|seriesId|original|confirm/);
+    expect(projectHandoff(current, [])).toEqual({
+      day: card.day,
+      message: [],
+      choices: [],
+      response: '',
+      image: 'none',
+    });
+    expect(JSON.stringify(projectHandoff(current, ['message']))).not.toMatch(
+      /PRIVATE|seriesId|original|confirm/,
+    );
     expect(projectHandoff(current, ['message']).message).toEqual(['活动室。']);
   });
 
   it('T39 同编号不同事实不覆盖当前资料，另一家庭禁止混入', () => {
     const { family, event } = observationPair();
-    const modified = { ...family, events: family.events.map(item => item.id === event.id ? { ...item, note: '另外的内容' } : item) };
+    const modified = {
+      ...family,
+      events: family.events.map((item) => (item.id === event.id ? { ...item, note: '另外的内容' } : item)),
+    };
     expect(mergeFamily(family, modified)).toMatchObject({ conflicts: 1, ownFamily: true, data: family });
-    expect(mergeFamily(family, emptyFamily())).toMatchObject({ conflicts: 1, ownFamily: false, data: family });
+    expect(mergeFamily(family, emptyFamily())).toMatchObject({
+      conflicts: 1,
+      ownFamily: false,
+      data: family,
+    });
   });
 
   it('T41 源事件删除以后，正式观察、引用报告和旧备份都不能隐式恢复它', () => {
@@ -222,7 +318,7 @@ describe('童屿首版领域规则', () => {
     removeEvent(family, event.id);
     const merged = mergeFamily(family, old);
     expect(merged.conflicts).toBe(0);
-    expect(merged.data.events.find(entry => entry.id === event.id)).toBeUndefined();
+    expect(merged.data.events.find((entry) => entry.id === event.id)).toBeUndefined();
     expect(merged.data.observations).toEqual([]);
     expect(merged.data.reports).toEqual([]);
     expect(merged.data.cards).toHaveLength(1);

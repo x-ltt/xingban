@@ -22,10 +22,14 @@ describe('knowledge forum', () => {
 
   async function startServer() {
     const middleware = createKnowledgeForumMiddleware({ dataDir });
-    server = createServer((req, res) => middleware(req, res, () => {
-      res.writeHead(404).end();
-    }));
-    await new Promise(resolve => { server.listen(0, '127.0.0.1', resolve); });
+    server = createServer((req, res) =>
+      middleware(req, res, () => {
+        res.writeHead(404).end();
+      }),
+    );
+    await new Promise((resolve) => {
+      server.listen(0, '127.0.0.1', resolve);
+    });
     const address = server.address();
     if (!address || typeof address === 'string') throw new Error('Expected a local TCP address');
     origin = `http://127.0.0.1:${address.port}`;
@@ -33,7 +37,7 @@ describe('knowledge forum', () => {
 
   function stopServer() {
     return new Promise((resolve, reject) => {
-      server.close(error => error ? reject(error) : resolve());
+      server.close((error) => (error ? reject(error) : resolve()));
     });
   }
 
@@ -63,7 +67,10 @@ describe('knowledge forum', () => {
     expect(await initial.json()).toEqual({ comments: [] });
 
     const parentResponse = await post(article, {
-      nickname: '  小星家长  ', body: '  换教室前先去看看地图。  ', ownerToken, replyTo: null,
+      nickname: '  小星家长  ',
+      body: '  换教室前先去看看地图。  ',
+      ownerToken,
+      replyTo: null,
     });
     expect(parentResponse.status).toBe(201);
     const { comment: parent } = await parentResponse.json();
@@ -77,7 +84,10 @@ describe('knowledge forum', () => {
     });
 
     const replyResponse = await post(article, {
-      nickname: '另一位家长', body: '我们也试过提前走一遍。', ownerToken: randomUUID(), replyTo: parent.id,
+      nickname: '另一位家长',
+      body: '我们也试过提前走一遍。',
+      ownerToken: randomUUID(),
+      replyTo: parent.id,
     });
     expect(replyResponse.status).toBe(201);
     const { comment: reply } = await replyResponse.json();
@@ -100,7 +110,10 @@ describe('knowledge forum', () => {
     const response = await post(article, { nickname: '家长', body: '留言正文', ownerToken });
     const { comment } = await response.json();
     const replyResponse = await post(article, {
-      nickname: '家长', body: '收到', ownerToken: randomUUID(), replyTo: comment.id,
+      nickname: '家长',
+      body: '收到',
+      ownerToken: randomUUID(),
+      replyTo: comment.id,
     });
     const { comment: reply } = await replyResponse.json();
     const withdrawUrl = `${article}/${comment.id}/withdraw`;
@@ -118,7 +131,10 @@ describe('knowledge forum', () => {
     expect(raw).not.toContain('留言正文');
 
     const lateReply = await post(article, {
-      nickname: '家长', body: '还有个问题', replyTo: comment.id, ownerToken,
+      nickname: '家长',
+      body: '还有个问题',
+      replyTo: comment.id,
+      ownerToken,
     });
     expect(lateReply.status).toBe(404);
     const repeat = await post(withdrawUrl, { ownerToken });
@@ -127,7 +143,9 @@ describe('knowledge forum', () => {
 
   it('reports local discussion counts from the last 30 days without exposing comment records', async () => {
     expect(await (await fetch(origin + activity)).json()).toEqual({ counts: {} });
-    expect((await fetch(origin + activity, { headers: { Origin: 'https://other.invalid' } })).status).toBe(403);
+    expect((await fetch(origin + activity, { headers: { Origin: 'https://other.invalid' } })).status).toBe(
+      403,
+    );
     const wrongMethod = await post(activity, {});
     expect(wrongMethod.status).toBe(405);
     expect(wrongMethod.headers.get('allow')).toBe('GET');
@@ -135,12 +153,25 @@ describe('knowledge forum', () => {
     const ownerToken = randomUUID();
     const first = await post(article, { nickname: '家长', body: '留言', ownerToken });
     const { comment } = await first.json();
-    expect((await post(article, {
-      nickname: '家长', body: '回复', replyTo: comment.id, ownerToken,
-    })).status).toBe(201);
-    expect((await post('/api/knowledge/discussions/other-article', {
-      nickname: '家长', body: '另一篇留言', ownerToken,
-    })).status).toBe(201);
+    expect(
+      (
+        await post(article, {
+          nickname: '家长',
+          body: '回复',
+          replyTo: comment.id,
+          ownerToken,
+        })
+      ).status,
+    ).toBe(201);
+    expect(
+      (
+        await post('/api/knowledge/discussions/other-article', {
+          nickname: '家长',
+          body: '另一篇留言',
+          ownerToken,
+        })
+      ).status,
+    ).toBe(201);
     expect(await (await fetch(origin + activity)).json()).toEqual({
       counts: { 'school-change': 2, 'other-article': 1 },
     });
@@ -148,7 +179,7 @@ describe('knowledge forum', () => {
 
     const storedPath = join(dataDir, 'discussions.json');
     const records = JSON.parse(await readFile(storedPath, 'utf8'));
-    const otherArticle = records.find(record => record.articleId === 'other-article');
+    const otherArticle = records.find((record) => record.articleId === 'other-article');
     otherArticle.createdAt = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000).toISOString();
     await writeFile(storedPath, JSON.stringify(records));
 
@@ -157,9 +188,13 @@ describe('knowledge forum', () => {
 
   it('rejects cross-origin writes, malformed data and oversized input', async () => {
     const ownerToken = randomUUID();
-    const wrongOrigin = await post(article, { nickname: '家长', body: '留言', ownerToken }, 'https://example.invalid');
+    const wrongOrigin = await post(
+      article,
+      { nickname: '家长', body: '留言', ownerToken },
+      'https://example.invalid',
+    );
     const wrongHostStatus = await new Promise((resolve, reject) => {
-      const req = request(origin + article, { headers: { Host: 'example.invalid' } }, res => {
+      const req = request(origin + article, { headers: { Host: 'example.invalid' } }, (res) => {
         res.resume();
         resolve(res.statusCode);
       });
@@ -169,7 +204,9 @@ describe('knowledge forum', () => {
     expect(wrongOrigin.status).toBe(403);
     expect(wrongHostStatus).toBe(403);
     expect((await post(article, { nickname: '家长', body: '', ownerToken })).status).toBe(400);
-    expect((await post(article, { nickname: '家长', body: '长'.repeat(20_000), ownerToken })).status).toBe(413);
+    expect((await post(article, { nickname: '家长', body: '长'.repeat(20_000), ownerToken })).status).toBe(
+      413,
+    );
     expect((await post(article, { nickname: '家长', body: '留言', ownerToken: 'short' })).status).toBe(400);
     const listed = await fetch(origin + article);
     expect(await listed.json()).toEqual({ comments: [] });
@@ -178,11 +215,13 @@ describe('knowledge forum', () => {
   it('does not drop concurrent posts', async () => {
     const ownerToken = randomUUID();
     const messages = Array.from({ length: 12 }, (_, index) => `留言 ${index + 1}`);
-    const responses = await Promise.all(messages.map(body => post(article, { nickname: '家长', body, ownerToken })));
-    expect(responses.map(response => response.status)).toEqual(messages.map(() => 201));
+    const responses = await Promise.all(
+      messages.map((body) => post(article, { nickname: '家长', body, ownerToken })),
+    );
+    expect(responses.map((response) => response.status)).toEqual(messages.map(() => 201));
     const listed = await fetch(origin + article);
     const { comments } = await listed.json();
-    expect(comments.map(comment => comment.body).sort()).toEqual(messages.sort());
+    expect(comments.map((comment) => comment.body).sort()).toEqual(messages.sort());
   });
 
   it('publishes a parent article, reads it after restarting and keeps a separate discussion', async () => {
@@ -200,7 +239,10 @@ describe('knowledge forum', () => {
       topic: '生活经验',
     });
     const storyDiscussion = '/api/knowledge/discussions/' + story.id;
-    expect((await post(storyDiscussion, { nickname: '家长', body: '想试试看。', ownerToken: randomUUID() })).status).toBe(201);
+    expect(
+      (await post(storyDiscussion, { nickname: '家长', body: '想试试看。', ownerToken: randomUUID() }))
+        .status,
+    ).toBe(201);
     await stopServer();
     await startServer();
 
@@ -215,8 +257,8 @@ describe('knowledge forum', () => {
   it('does not duplicate a publish that has to be retried', async () => {
     const draft = { ...savedStory, nickname: '天台的小猫', submissionId: randomUUID() };
     const responses = await Promise.all([post(posts, draft), post(posts, draft)]);
-    expect(responses.map(response => response.status)).toEqual([201, 201]);
-    const [first, second] = await Promise.all(responses.map(response => response.json()));
+    expect(responses.map((response) => response.status)).toEqual([201, 201]);
+    const [first, second] = await Promise.all(responses.map((response) => response.json()));
     expect(first).toEqual(second);
     expect(first.post).not.toHaveProperty('submissionId');
     expect((await post(posts, { ...draft, title: '另一个标题' })).status).toBe(409);

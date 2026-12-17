@@ -84,7 +84,9 @@ export async function printWithDetails(): Promise<void> {
  * 采用"恢复后清空"的顺序，并依赖幂等标记避免重复恢复。
  */
 export function installPrintHooks(): () => void {
-  const before = () => { openAllDetails(); };
+  const before = () => {
+    openAllDetails();
+  };
   const after = () => {
     restoreDetails();
     resetDetailsTracking();

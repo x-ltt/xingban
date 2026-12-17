@@ -31,22 +31,30 @@ function save(patch: Partial<TownState>): boolean {
   return saved;
 }
 
-watch([host, isBag], ([element, backpack], _previous, onCleanup) => {
-  if (!element) return;
-  feedback.value = '';
-  if (backpack) {
-    onCleanup(mountBag(element, store.town.bag, {
-      onChange: (bag) => save({ bag }),
-      onFinish: (bagDraft) => {
-        if (save({ bagDraft })) void router.push({ name: 'town-builder', params: { id: 'bag' } });
-      },
-    }));
-  } else {
-    onCleanup(mountStation(element, store.town.station, {
-      onChange: (station) => save({ station }),
-    }));
-  }
-}, { immediate: true, flush: 'post' });
+watch(
+  [host, isBag],
+  ([element, backpack], _previous, onCleanup) => {
+    if (!element) return;
+    feedback.value = '';
+    if (backpack) {
+      onCleanup(
+        mountBag(element, store.town.bag, {
+          onChange: (bag) => save({ bag }),
+          onFinish: (bagDraft) => {
+            if (save({ bagDraft })) void router.push({ name: 'town-builder', params: { id: 'bag' } });
+          },
+        }),
+      );
+    } else {
+      onCleanup(
+        mountStation(element, store.town.station, {
+          onChange: (station) => save({ station }),
+        }),
+      );
+    }
+  },
+  { immediate: true, flush: 'post' },
+);
 </script>
 
 <template>
@@ -86,5 +94,7 @@ watch([host, isBag], ([element, backpack], _previous, onCleanup) => {
   background: var(--danger-tint);
 }
 
-.town-game-host { min-width: 0; }
+.town-game-host {
+  min-width: 0;
+}
 </style>

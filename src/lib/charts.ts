@@ -88,7 +88,7 @@ export function conditionsKeyOf(input: ConditionInput): string {
 
 export function conditionParts(key: string | null | undefined): string[] {
   const versioned = key?.startsWith('v2:');
-  const parts = (versioned ? key!.slice(3) : key ?? '').split('|');
+  const parts = (versioned ? key!.slice(3) : (key ?? '')).split('|');
   if (parts.length !== CONDITION_FIELDS.length) return CONDITION_FIELDS.map(() => '?');
   if (!versioned) {
     // A legacy "calm" may be the form's old default. Historical files stay intact.
@@ -104,7 +104,7 @@ export function conditionParts(key: string | null | undefined): string[] {
 
 /** 指纹里是否含未知字段（含未知就不能断言"条件一致"）。 */
 export function hasUnknownCondition(key: string): boolean {
-  return conditionParts(key).some(p => !isKnownCondition(p));
+  return conditionParts(key).some((p) => !isKnownCondition(p));
 }
 
 /**
@@ -131,7 +131,8 @@ export function assessComparability(keys: string[]): Comparability {
   }
   const first = keys[0];
   const unknownFields = CONDITION_FIELDS.filter((_, index) =>
-    keys.some(key => !isKnownCondition(conditionParts(key)[index])));
+    keys.some((key) => !isKnownCondition(conditionParts(key)[index])),
+  );
   if (unknownFields.length) {
     return {
       comparable: false,

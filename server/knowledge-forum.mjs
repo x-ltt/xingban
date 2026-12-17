@@ -32,8 +32,10 @@ function json(res, status, value, headers = {}) {
 
 function isLocalRequest(req) {
   const host = req.headers.host?.toLowerCase();
-  if (!loopback.has(req.socket.remoteAddress) ||
-      !/^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(host ?? '')) {
+  if (
+    !loopback.has(req.socket.remoteAddress) ||
+    !/^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(host ?? '')
+  ) {
     return false;
   }
   const protocol = req.socket.encrypted ? 'https' : 'http';
@@ -45,8 +47,11 @@ function isLocalRequest(req) {
   }
   const origin = req.headers.origin;
   const fetchSite = req.headers['sec-fetch-site'];
-  return fetchSite !== 'cross-site' && fetchSite !== 'same-site' &&
-    (origin === undefined || origin.toLowerCase() === hostOrigin);
+  return (
+    fetchSite !== 'cross-site' &&
+    fetchSite !== 'same-site' &&
+    (origin === undefined || origin.toLowerCase() === hostOrigin)
+  );
 }
 
 async function readBody(req, noun = '留言', maxBytes = 16 * 1024) {
@@ -94,13 +99,22 @@ function readText(value, limit, error) {
 }
 
 function publicComment({ id, nickname, body, createdAt, replyTo, withdrawn }) {
-  return { id, nickname: withdrawn ? '' : nickname, body: withdrawn ? '' : body, createdAt, replyTo, withdrawn };
+  return {
+    id,
+    nickname: withdrawn ? '' : nickname,
+    body: withdrawn ? '' : body,
+    createdAt,
+    replyTo,
+    withdrawn,
+  };
 }
 
 function defaultDataDirectory() {
-  const localData = process.env.LOCALAPPDATA || (process.platform === 'win32'
-    ? join(homedir(), 'AppData', 'Local')
-    : (process.env.XDG_DATA_HOME || join(homedir(), '.local', 'share')));
+  const localData =
+    process.env.LOCALAPPDATA ||
+    (process.platform === 'win32'
+      ? join(homedir(), 'AppData', 'Local')
+      : process.env.XDG_DATA_HOME || join(homedir(), '.local', 'share'));
   return process.env.XINGBAN_FORUM_DATA_DIR || join(localData, 'SERA-Xingban', 'knowledge-forum');
 }
 
@@ -136,7 +150,10 @@ function createStore(dataDir, name) {
       }
       return record;
     });
-    writes = result.then(() => {}, () => {});
+    writes = result.then(
+      () => {},
+      () => {},
+    );
     return result;
   }
 
@@ -176,14 +193,19 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
     if (req.method === 'GET') {
       const posts = await parentPosts.read();
       if (postId === null) return json(res, 200, { posts: posts.reverse().map(publicPost) });
-      const post = posts.find(item => item.id === postId);
+      const post = posts.find((item) => item.id === postId);
       if (!post) throw new ForumError(404, '找不到这篇家长分享。');
       return json(res, 200, { post: publicPost(post) });
     }
     if (req.method !== 'POST' || postId !== null) {
-      return json(res, 405, { error: '当前分享入口无法处理这个请求。' }, {
-        Allow: postId ? 'GET' : 'GET, POST',
-      });
+      return json(
+        res,
+        405,
+        { error: '当前分享入口无法处理这个请求。' },
+        {
+          Allow: postId ? 'GET' : 'GET, POST',
+        },
+      );
     }
 
     const payload = await readBody(req, '分享', 32 * 1024);
@@ -197,21 +219,33 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
     const topic = payload.topic;
     if (!postTopics.has(topic)) throw new ForumError(400, '请选择分享主题。');
     const submissionId = payload.submissionId;
-    if (submissionId !== undefined &&
-        (typeof submissionId !== 'string' || !/^[a-f0-9-]{36}$/.test(submissionId))) {
+    if (
+      submissionId !== undefined &&
+      (typeof submissionId !== 'string' || !/^[a-f0-9-]{36}$/.test(submissionId))
+    ) {
       throw new ForumError(400, '发布状态已失效，请重新打开写作页。');
     }
-    const post = await parentPosts.write(posts => {
-      const existing = submissionId && posts.find(item => item.submissionId === submissionId);
+    const post = await parentPosts.write((posts) => {
+      const existing = submissionId && posts.find((item) => item.submissionId === submissionId);
       if (existing) {
-        if (existing.nickname !== nickname || existing.title !== title || existing.body !== body || existing.topic !== topic) {
+        if (
+          existing.nickname !== nickname ||
+          existing.title !== title ||
+          existing.body !== body ||
+          existing.topic !== topic
+        ) {
           throw new ForumError(409, '这个版本已经发布，请返回家长分享查看。');
         }
         return existing;
       }
       const item = {
-        id: 'parent-' + randomUUID(), nickname, title, body, topic,
-        createdAt: new Date().toISOString(), submissionId,
+        id: 'parent-' + randomUUID(),
+        nickname,
+        title,
+        body,
+        topic,
+        createdAt: new Date().toISOString(),
+        submissionId,
       };
       posts.push(item);
       return item;
@@ -223,19 +257,24 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
     if (req.method === 'GET' && !commentId) {
       const comments = await discussions.read();
       return json(res, 200, {
-        comments: comments.filter(comment => comment.articleId === articleId).map(publicComment),
+        comments: comments.filter((comment) => comment.articleId === articleId).map(publicComment),
       });
     }
     if (req.method !== 'POST') {
-      return json(res, 405, { error: '当前讨论入口无法处理这个请求。' }, {
-        Allow: commentId ? 'POST' : 'GET, POST',
-      });
+      return json(
+        res,
+        405,
+        { error: '当前讨论入口无法处理这个请求。' },
+        {
+          Allow: commentId ? 'POST' : 'GET, POST',
+        },
+      );
     }
     const payload = await readBody(req);
     const hash = ownerHash(payload.ownerToken);
     if (commentId) {
-      const comment = await discussions.write(comments => {
-        const target = comments.find(item => item.articleId === articleId && item.id === commentId);
+      const comment = await discussions.write((comments) => {
+        const target = comments.find((item) => item.articleId === articleId && item.id === commentId);
         if (!target) throw new ForumError(404, '这条留言已找不到。');
         if (target.ownerHash !== hash) throw new ForumError(403, '请用发表这条留言的浏览器撤回。');
         target.withdrawn = true;
@@ -252,10 +291,11 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
     if (replyTo !== null && typeof replyTo !== 'string') {
       throw new ForumError(400, '请选择要回复的留言。');
     }
-    const comment = await discussions.write(comments => {
-      if (replyTo !== null && !comments.some(item =>
-        item.articleId === articleId && item.id === replyTo && !item.withdrawn
-      )) {
+    const comment = await discussions.write((comments) => {
+      if (
+        replyTo !== null &&
+        !comments.some((item) => item.articleId === articleId && item.id === replyTo && !item.withdrawn)
+      ) {
         throw new ForumError(404, '这条留言已不能回复，可以发表新的留言。');
       }
       const item = {
@@ -282,10 +322,12 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
     if (!isLocalRequest(req)) return json(res, 403, { error: '请从本机的星伴页面打开科普与交流。' });
     const match = isPost || isActivity ? null : route.exec(path.slice(endpoint.length + 1));
     if (!isPost && !isActivity && !match) return json(res, 404, { error: '这个讨论入口不存在。' });
-    const response = isActivity ? handleActivity(req, res)
-      : isPost ? handlePost(req, res, path)
-      : handleDiscussion(req, res, match[1], match[2]);
-    void response.catch(error => {
+    const response = isActivity
+      ? handleActivity(req, res)
+      : isPost
+        ? handlePost(req, res, path)
+        : handleDiscussion(req, res, match[1], match[2]);
+    void response.catch((error) => {
       if (error instanceof ForumError) return json(res, error.status, { error: error.message });
       return json(res, 500, { error: (isPost ? '分享' : '讨论') + '暂时无法读取或保存，请稍后重试。' });
     });

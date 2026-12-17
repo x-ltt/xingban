@@ -1,16 +1,16 @@
 export interface KnowledgeArticle {
-  id: string
-  title: string
-  summary: string
-  category: string
-  art: string
-  artAlt?: string
-  takeaway?: string
-  minutes: number
-  sections: { title: string; paragraphs: string[] }[]
-  sources: { title: string; url: string }[]
-  action: { label: string; to: string }
-  prompt: string
+  id: string;
+  title: string;
+  summary: string;
+  category: string;
+  art: string;
+  artAlt?: string;
+  takeaway?: string;
+  minutes: number;
+  sections: { title: string; paragraphs: string[] }[];
+  sources: { title: string; url: string }[];
+  action: { label: string; to: string };
+  prompt: string;
 }
 
 export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
@@ -40,8 +40,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '英国 NHS｜怎样支持孤独症儿童', url: 'https://www.nhs.uk/conditions/autism/supporting-a-child/' },
-      { title: '莱斯特郡 NHS 信托｜理解视觉支持', url: 'https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/understanding-visual-support-for-autistic-people/' },
+      {
+        title: '英国 NHS｜怎样支持孤独症儿童',
+        url: 'https://www.nhs.uk/conditions/autism/supporting-a-child/',
+      },
+      {
+        title: '莱斯特郡 NHS 信托｜理解视觉支持',
+        url: 'https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/understanding-visual-support-for-autistic-people/',
+      },
     ],
     action: { label: '体验《体育课换地方了》', to: '/child-space/story/sport' },
     prompt: '生活里哪种临时变化最难提前说？孩子更喜欢看照片、听一句话，还是先走一遍路线？',
@@ -72,8 +78,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: 'Alder Hey 儿童医院言语与语言治疗团队｜在日常中创造沟通机会', url: 'https://www.alderhey.nhs.uk/conditions/patient-information-leaflets/developing-early-communication-skills-and-creating-opportunities/' },
-      { title: '贝德福德郡与卢顿 NHS 言语与语言治疗服务｜沟通的基础', url: 'https://bedslutonchildrenshealth.nhs.uk/services/bedfordshire-and-luton-childrens-speech-and-language-therapy-service/foundations-for-communication/' },
+      {
+        title: 'Alder Hey 儿童医院言语与语言治疗团队｜在日常中创造沟通机会',
+        url: 'https://www.alderhey.nhs.uk/conditions/patient-information-leaflets/developing-early-communication-skills-and-creating-opportunities/',
+      },
+      {
+        title: '贝德福德郡与卢顿 NHS 言语与语言治疗服务｜沟通的基础',
+        url: 'https://bedslutonchildrenshealth.nhs.uk/services/bedfordshire-and-luton-childrens-speech-and-language-therapy-service/foundations-for-communication/',
+      },
     ],
     action: { label: '打开《出门前的小准备》', to: '/courses/C02-A01' },
     prompt: '你家孩子平时会怎么表示「我选这个」或「我都不想要」？哪个时刻最方便让孩子自己选？',
@@ -104,8 +116,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '莱斯特郡 NHS 信托｜学校里的感官支持与休息卡', url: 'https://www.leicspart.nhs.uk/autism-space/education/sensory-processing-issues-in-school/' },
-      { title: '英国 NHS｜怎样支持孤独症儿童', url: 'https://www.nhs.uk/conditions/autism/supporting-a-child/' },
+      {
+        title: '莱斯特郡 NHS 信托｜学校里的感官支持与休息卡',
+        url: 'https://www.leicspart.nhs.uk/autism-space/education/sensory-processing-issues-in-school/',
+      },
+      {
+        title: '英国 NHS｜怎样支持孤独症儿童',
+        url: 'https://www.nhs.uk/conditions/autism/supporting-a-child/',
+      },
     ],
     action: { label: '打开《我可以说暂停》', to: '/courses/C04-A01' },
     prompt: '孩子想休息时，你通常会看见什么信号？家里或学校有什么办法接得住这个信号？',
@@ -135,8 +153,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '东伦敦 NHS 信托儿童作业治疗服务｜购物时如何适配感官需求', url: 'https://www.elft.nhs.uk/sites/default/files/2023-08/Everyday%20Situations_Shopping.pdf' },
-      { title: '莱斯特郡 NHS 信托｜更友好的公共空间', url: 'https://www.leicspart.nhs.uk/autism-space/getting-out-and-about/autism-friendly-public-spaces/' },
+      {
+        title: '东伦敦 NHS 信托儿童作业治疗服务｜购物时如何适配感官需求',
+        url: 'https://www.elft.nhs.uk/sites/default/files/2023-08/Everyday%20Situations_Shopping.pdf',
+      },
+      {
+        title: '莱斯特郡 NHS 信托｜更友好的公共空间',
+        url: 'https://www.leicspart.nhs.uk/autism-space/getting-out-and-about/autism-friendly-public-spaces/',
+      },
     ],
     action: { label: '一起看《走廊有点吵》', to: '/child-space/story/quiet' },
     prompt: '你家孩子在哪里更容易觉得吵？换时间、换路线或先休息，哪一个更好用？',
@@ -166,8 +190,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: 'Whittington NHS｜让孩子了解现在与接下来要做什么', url: 'https://www.whittington.nhs.uk/default.asp?c=44966' },
-      { title: '莱斯特郡 NHS 信托｜理解视觉支持', url: 'https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/understanding-visual-support-for-autistic-people/' },
+      {
+        title: 'Whittington NHS｜让孩子了解现在与接下来要做什么',
+        url: 'https://www.whittington.nhs.uk/default.asp?c=44966',
+      },
+      {
+        title: '莱斯特郡 NHS 信托｜理解视觉支持',
+        url: 'https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/understanding-visual-support-for-autistic-people/',
+      },
     ],
     action: { label: '看看《出门前的小准备》里的视觉清单', to: '/courses/C02-A01' },
     prompt: '回家之后，你家最想把哪两步摆清楚？孩子喜欢照片、文字还是实物？',
@@ -197,8 +227,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '北柴郡及默西 NHS｜儿童言语与语言治疗团队的教室沟通资料', url: 'https://northcheshireandmersey.nhs.uk/media/hr4jtkjl/communication-friendly-environment-for-schools.pdf' },
-      { title: '莱斯特郡 NHS 信托｜和孩子及学校一起商量支持', url: 'https://www.leicspart.nhs.uk/autism-space/education/communicating-with-your-child-and-your-childs-school/' },
+      {
+        title: '北柴郡及默西 NHS｜儿童言语与语言治疗团队的教室沟通资料',
+        url: 'https://northcheshireandmersey.nhs.uk/media/hr4jtkjl/communication-friendly-environment-for-schools.pdf',
+      },
+      {
+        title: '莱斯特郡 NHS 信托｜和孩子及学校一起商量支持',
+        url: 'https://www.leicspart.nhs.uk/autism-space/education/communicating-with-your-child-and-your-childs-school/',
+      },
     ],
     action: { label: '试试星伴小城的情境求助卡', to: '/child-space/builder/sport' },
     prompt: '孩子在熟悉的大人面前最常用哪种求助方式？学校里可以怎样接上？',
@@ -228,8 +264,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: 'Whittington NHS｜帮助孩子了解新情境会发生什么', url: 'https://www.whittington.nhs.uk/default.asp?c=44968&print=1' },
-      { title: '莱斯特郡 NHS 信托｜公共场所的视觉指引与休息空间', url: 'https://www.leicspart.nhs.uk/autism-space/getting-out-and-about/autism-friendly-public-spaces/' },
+      {
+        title: 'Whittington NHS｜帮助孩子了解新情境会发生什么',
+        url: 'https://www.whittington.nhs.uk/default.asp?c=44968&print=1',
+      },
+      {
+        title: '莱斯特郡 NHS 信托｜公共场所的视觉指引与休息空间',
+        url: 'https://www.leicspart.nhs.uk/autism-space/getting-out-and-about/autism-friendly-public-spaces/',
+      },
     ],
     action: { label: '用星伴小城的出门清单想一想带什么', to: '/child-space/bag' },
     prompt: '去陌生地方之前，你家孩子最想知道的是什么？一起看照片、听听安排，或先去踩点，哪个更合适？',
@@ -259,8 +301,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '萨尔福德 NHS 儿童言语与语言治疗团队｜和其他孩子一起玩', url: 'https://www.speakupsalford.nhs.uk/media/Staff%20and%20professionals/SRFT-%20Playing%20with%20other%20children.pdf' },
-      { title: '纽卡斯尔医院 NHS｜理解与支持孤独症儿童的社交互动', url: 'https://www.newcastle-hospitals.nhs.uk/resources/understanding-and-supporting-the-social-interaction-of-autistic-children-and-young-people/' },
+      {
+        title: '萨尔福德 NHS 儿童言语与语言治疗团队｜和其他孩子一起玩',
+        url: 'https://www.speakupsalford.nhs.uk/media/Staff%20and%20professionals/SRFT-%20Playing%20with%20other%20children.pdf',
+      },
+      {
+        title: '纽卡斯尔医院 NHS｜理解与支持孤独症儿童的社交互动',
+        url: 'https://www.newcastle-hospitals.nhs.uk/resources/understanding-and-supporting-the-social-interaction-of-autistic-children-and-young-people/',
+      },
     ],
     action: { label: '打开星伴小城的同伴情境', to: '/child-space/story/join' },
     prompt: '孩子想加入时，哪种小游戏最容易一起开始？大人和同伴可以分别做哪一小步？',
@@ -290,8 +338,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '诺福克 NHS 儿童健康服务｜用餐时的支持', url: 'https://www.justonenorfolk.nhs.uk/nd-digital-library/everyday-needs/mealtimes/' },
-      { title: '诺森布里亚 NHS 感官处理服务｜学校午餐和环境调整', url: 'https://sensoryot.northumbria.nhs.uk/resources/' },
+      {
+        title: '诺福克 NHS 儿童健康服务｜用餐时的支持',
+        url: 'https://www.justonenorfolk.nhs.uk/nd-digital-library/everyday-needs/mealtimes/',
+      },
+      {
+        title: '诺森布里亚 NHS 感官处理服务｜学校午餐和环境调整',
+        url: 'https://sensoryot.northumbria.nhs.uk/resources/',
+      },
     ],
     action: { label: '看看《走廊有点吵》里的学校情境', to: '/child-space/story/quiet' },
     prompt: '学校午餐里，哪一步最值得先和孩子聊聊？老师方便一起试哪项调整？',
@@ -321,8 +375,14 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '美国沟通需求联合委员会（NJC）｜《沟通权利声明》第三版', url: 'https://www.asha.org/NJC/Communication-Bill-of-Rights/' },
-      { title: '诺福克 NHS 儿童健康服务｜辅助与替代沟通方式', url: 'https://www.justonenorfolk.nhs.uk/speech-and-language/augmentative-and-alternative-communication-aac/' },
+      {
+        title: '美国沟通需求联合委员会（NJC）｜《沟通权利声明》第三版',
+        url: 'https://www.asha.org/NJC/Communication-Bill-of-Rights/',
+      },
+      {
+        title: '诺福克 NHS 儿童健康服务｜辅助与替代沟通方式',
+        url: 'https://www.justonenorfolk.nhs.uk/speech-and-language/augmentative-and-alternative-communication-aac/',
+      },
     ],
     action: { label: '看《一起搭个小车站》怎样留出拒绝和结束的选择', to: '/courses/C01-A01' },
     prompt: '亲友见面时，孩子喜欢怎样打招呼？你准备怎样把他的选择提前告诉家人？',
@@ -352,10 +412,16 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
       },
     ],
     sources: [
-      { title: '布莱克浦教学医院 NHS｜学龄儿童睡眠指导', url: 'https://www.blackpoolteachinghospitals.nhs.uk/patients/patient-leaflets/PL1669' },
-      { title: '贝德福德郡与卢顿 NHS｜神经多样性儿童和青少年的睡眠支持', url: 'https://bedslutonchildrenshealth.nhs.uk/neurodiversity-support/a-whole-person-approach/sleep-for-neurodivergent-children-and-young-people/' },
+      {
+        title: '布莱克浦教学医院 NHS｜学龄儿童睡眠指导',
+        url: 'https://www.blackpoolteachinghospitals.nhs.uk/patients/patient-leaflets/PL1669',
+      },
+      {
+        title: '贝德福德郡与卢顿 NHS｜神经多样性儿童和青少年的睡眠支持',
+        url: 'https://bedslutonchildrenshealth.nhs.uk/neurodiversity-support/a-whole-person-approach/sleep-for-neurodivergent-children-and-young-people/',
+      },
     ],
     action: { label: '参考《出门前的小准备》里的步骤清单', to: '/courses/C02-A01' },
     prompt: '你家孩子最愿意用哪件熟悉的小事来结束一天？睡前哪一步可以一起重新商量？',
   },
-]
+];

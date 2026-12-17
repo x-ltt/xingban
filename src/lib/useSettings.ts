@@ -8,7 +8,13 @@
  */
 import { computed } from 'vue';
 import { useDemo } from '../stores/demo';
-import { DEFAULT_SETTINGS, PREFERENCE_KEYS, normalizeSettings, type PrefKey, type SettingsPrefs } from './settings';
+import {
+  DEFAULT_SETTINGS,
+  PREFERENCE_KEYS,
+  normalizeSettings,
+  type PrefKey,
+  type SettingsPrefs,
+} from './settings';
 
 /** 写入的键包含 petPos：它不是「偏好项」，但同样走 setPref 才能进入保存流程。 */
 export type WritablePrefKey = PrefKey | 'petPos';

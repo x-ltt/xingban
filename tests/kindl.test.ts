@@ -26,7 +26,10 @@ describe('KINDL® parent core', () => {
 
   it('recodes the official negative items and anchors the six scales and total at 0 and 100', () => {
     const reverseCommon = [1, 2, 3, 6, 7, 8, 15, 16, 20, 24];
-    for (const [form, reverse] of [[kiddy, reverseCommon], [kid, [...reverseCommon, 23]]] as const) {
+    for (const [form, reverse] of [
+      [kiddy, reverseCommon],
+      [kid, [...reverseCommon, 23]],
+    ] as const) {
       const high = answersAt(form, 5);
       const low = answersAt(form, 1);
       for (const number of reverse) {
@@ -40,10 +43,24 @@ describe('KINDL® parent core', () => {
 
   it('calculates the distinct school and total scores for the same responses in the two versions', () => {
     const answers = { ...answersAt(kid, 3), q23: 5 };
-    expect(scoreKindl(kiddy, answers)?.map((entry) => entry.value))
-      .toEqual(['52.1', '50.0', '50.0', '50.0', '50.0', '50.0', '62.5']);
-    expect(scoreKindl(kid, answers)?.map((entry) => entry.value))
-      .toEqual(['47.9', '50.0', '50.0', '50.0', '50.0', '50.0', '37.5']);
+    expect(scoreKindl(kiddy, answers)?.map((entry) => entry.value)).toEqual([
+      '52.1',
+      '50.0',
+      '50.0',
+      '50.0',
+      '50.0',
+      '50.0',
+      '62.5',
+    ]);
+    expect(scoreKindl(kid, answers)?.map((entry) => entry.value)).toEqual([
+      '47.9',
+      '50.0',
+      '50.0',
+      '50.0',
+      '50.0',
+      '50.0',
+      '37.5',
+    ]);
   });
 
   it('leaves an unfinished or invalid questionnaire unscored', () => {

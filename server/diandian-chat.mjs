@@ -8,7 +8,9 @@ const frontendRoot = fileURLToPath(new URL('../', import.meta.url));
 const endpoint = '/api/diandian/chat';
 const keyPath = join(
   process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'),
-  'SERA-Xingban', 'diandian', '.env.deepseek',
+  'SERA-Xingban',
+  'diandian',
+  '.env.deepseek',
 );
 
 export const candidateFs = {
@@ -18,21 +20,30 @@ export const candidateFs = {
   allow: [frontendRoot, realpathSync(join(frontendRoot, 'node_modules'))],
 };
 
-const instruction = '你是星伴里的点点。用温和、简短、好懂的中文回应对方，一次说一件事。'
-  + '只根据聊天内容回答，不猜测对方的身份、身体情况或正在做的活动。'
-  + '不要索要姓名、地址、学校或联系方式。遇到可能受伤、生病或不安全的情况，提醒对方找身边信任的大人。';
+const instruction =
+  '你是星伴里的点点。用温和、简短、好懂的中文回应对方，一次说一件事。' +
+  '只根据聊天内容回答，不猜测对方的身份、身体情况或正在做的活动。' +
+  '不要索要姓名、地址、学校或联系方式。遇到可能受伤、生病或不安全的情况，提醒对方找身边信任的大人。';
 
-const searchInstruction = '用户明确要求联网，或问题需要核实最新的公开资料时，使用联网搜索，优先用官方来源。'
-  + '普通聊天、站内问题和按当前时间换算日期无需搜索。搜索词只包含公开信息，不把聊天里提到的个人资料带入搜索。没有查到时如实说明，不猜测。'
-  + '用简短的纯文本回答，来源链接会在星伴单独展示。';
-const noSearchRequest = /(?:不用|别|不要|不必|无需|不想|禁止|关闭|(?<!能)不能)\s*(?:(?:再|去|帮我|给我|用|打开|启用)\s*){0,2}(?:联网|上网|在网上|网上搜索|搜索|搜一下)/;
+const searchInstruction =
+  '用户明确要求联网，或问题需要核实最新的公开资料时，使用联网搜索，优先用官方来源。' +
+  '普通聊天、站内问题和按当前时间换算日期无需搜索。搜索词只包含公开信息，不把聊天里提到的个人资料带入搜索。没有查到时如实说明，不猜测。' +
+  '用简短的纯文本回答，来源链接会在星伴单独展示。';
+const noSearchRequest =
+  /(?:不用|别|不要|不必|无需|不想|禁止|关闭|(?<!能)不能)\s*(?:(?:再|去|帮我|给我|用|打开|启用)\s*){0,2}(?:联网|上网|在网上|网上搜索|搜索|搜一下)/;
 const beijingClock = new Intl.DateTimeFormat('zh-CN', {
-  timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  weekday: 'long',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
 });
 
 function usageFor(usage) {
-  const count = (value) => Number.isSafeInteger(value) && value >= 0 ? value : null;
+  const count = (value) => (Number.isSafeInteger(value) && value >= 0 ? value : null);
   const inputTokens = count(usage?.prompt_tokens);
   const outputTokens = count(usage?.completion_tokens);
   if (inputTokens === null || outputTokens === null) return undefined;
@@ -159,7 +170,8 @@ export function diandianChat({ getKey = readKey, send = globalThis.fetch } = {})
     if (!key) return json(res, 503, { code: 'NOT_CONFIGURED', error: '还没有填写 DeepSeek 密钥。' });
 
     const webSearch = !noSearchRequest.test(messages.at(-1).content);
-    const clockContext = '本机当前北京时间为 ' + beijingClock.format(new Date()) + '。回答日期、星期或时间时以此为准。';
+    const clockContext =
+      '本机当前北京时间为 ' + beijingClock.format(new Date()) + '。回答日期、星期或时间时以此为准。';
     const systemMessage = [instruction, clockContext, ...(webSearch ? [searchInstruction] : [])].join('\n');
     try {
       const response = await send('https://api.deepseek.com/chat/completions', {
@@ -192,12 +204,14 @@ export function diandianChat({ getKey = readKey, send = globalThis.fetch } = {})
         return json(res, 502, { error, usage });
       }
       const sources = webSearch ? citationsFor(message.annotations) : [];
-      const text = (sources.length || usage?.searches) ? content.replace(/\*\*([^*\r\n]+)\*\*/g, '$1') : content;
+      const text =
+        sources.length || usage?.searches ? content.replace(/\*\*([^*\r\n]+)\*\*/g, '$1') : content;
       return json(res, 200, { text, usage, sources });
     } catch (error) {
-      const message = error.name === 'TimeoutError'
-        ? '这次等得太久，点点暂时没收到回复。'
-        : '点点暂时连不上 DeepSeek，可以检查网络后再试。';
+      const message =
+        error.name === 'TimeoutError'
+          ? '这次等得太久，点点暂时没收到回复。'
+          : '点点暂时连不上 DeepSeek，可以检查网络后再试。';
       return json(res, 502, { error: message });
     }
   }

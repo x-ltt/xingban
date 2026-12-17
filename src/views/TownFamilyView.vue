@@ -2,7 +2,13 @@
 import BackButton from '../ui/BackButton.vue';
 import { computed, nextTick, onBeforeUnmount, reactive, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { TOWN_ACTIVITIES, townActivity, townSupportPhrases, type TownCard, type TownObservation } from '../data/town';
+import {
+  TOWN_ACTIVITIES,
+  townActivity,
+  townSupportPhrases,
+  type TownCard,
+  type TownObservation,
+} from '../data/town';
 import { useDemo } from '../stores/demo';
 import Panel from '../ui/Panel.vue';
 import RoutineSequence from '../components/town/RoutineSequence.vue';
@@ -21,10 +27,19 @@ const savedPhrase = computed(() => {
   return choices[store.town.supportPhrase] ?? choices.directions;
 });
 const savedRecommendation = computed(() => townActivity(store.town.recommended));
-const sharedCards = computed(() => store.town.cards.filter((card) => card.shared).slice().reverse());
+const sharedCards = computed(() =>
+  store.town.cards
+    .filter((card) => card.shared)
+    .slice()
+    .reverse(),
+);
 const activeCardId = ref('');
-const activeCard = computed(() => sharedCards.value.find((card) => card.id === activeCardId.value) ?? sharedCards.value[0]);
-const activeActivity = computed(() => activeCard.value ? townActivity(activeCard.value.activityId) : undefined);
+const activeCard = computed(
+  () => sharedCards.value.find((card) => card.id === activeCardId.value) ?? sharedCards.value[0],
+);
+const activeActivity = computed(() =>
+  activeCard.value ? townActivity(activeCard.value.activityId) : undefined,
+);
 
 function showResult(area: FeedbackKind, saved: boolean, message: string) {
   failed[area] = !saved;
@@ -46,7 +61,11 @@ function saveSupport() {
       visible: supportDraft.visible,
     },
   });
-  showResult('support', saved, supportDraft.visible ? '孩子现在可以在首页看到这条提示。' : '现场提示已保存。');
+  showResult(
+    'support',
+    saved,
+    supportDraft.visible ? '孩子现在可以在首页看到这条提示。' : '现场提示已保存。',
+  );
 }
 
 function saveRecommendation() {
@@ -61,7 +80,7 @@ function saveRecommendation() {
 
 function invite(card: TownCard) {
   const saved = store.saveTown({
-    cards: store.town.cards.map((item) => item.id === card.id ? { ...item, invited: true } : item),
+    cards: store.town.cards.map((item) => (item.id === card.id ? { ...item, invited: true } : item)),
   });
   showResult('invitation', saved, '孩子可以在「我的卡片」里看到邀请。');
 }
@@ -86,12 +105,22 @@ function today() {
   return values.map((value) => String(value).padStart(2, '0')).join('-');
 }
 
-const usedOptions = ['孩子自己找到了信息', '孩子自己出示了卡', '提醒后用上了', '我们一起用的', '孩子用了别的办法', '这次没有用上'];
+const usedOptions = [
+  '孩子自己找到了信息',
+  '孩子自己出示了卡',
+  '提醒后用上了',
+  '我们一起用的',
+  '孩子用了别的办法',
+  '这次没有用上',
+];
 const observation = reactive({ source: '', observedAt: today(), support: '', note: '' });
 const sourceSelect = ref<HTMLSelectElement | null>(null);
 const observationCard = computed(() => sharedCards.value.find((card) => card.id === observation.source));
 const observationPlaceholder = computed(() => {
-  if (observationCard.value) return townActivity(observationCard.value.activityId)?.placeInLife || '事发时孩子做了什么，身边的人怎么帮的？';
+  if (observationCard.value)
+    return (
+      townActivity(observationCard.value.activityId)?.placeInLife || '事发时孩子做了什么，身边的人怎么帮的？'
+    );
   return '孩子怎么找到新地点？现场是谁、用什么方式帮的？';
 });
 
@@ -148,23 +177,39 @@ function recordObservation() {
         <div class="town-fields">
           <div>
             <label for="town-destination">去哪里</label>
-            <input id="town-destination" v-model="supportDraft.destination" maxlength="30" placeholder="例如一楼活动室">
+            <input
+              id="town-destination"
+              v-model="supportDraft.destination"
+              maxlength="30"
+              placeholder="例如一楼活动室"
+            />
           </div>
           <div>
             <label for="town-contact">找谁问</label>
-            <input id="town-contact" v-model="supportDraft.contact" maxlength="30" required>
+            <input id="town-contact" v-model="supportDraft.contact" maxlength="30" required />
           </div>
           <div>
             <label for="town-timing">什么时候用</label>
-            <input id="town-timing" v-model="supportDraft.timing" maxlength="30" placeholder="例如周五第 3 节课">
+            <input
+              id="town-timing"
+              v-model="supportDraft.timing"
+              maxlength="30"
+              placeholder="例如周五第 3 节课"
+            />
           </div>
         </div>
-        <label class="town-checkbox"><input v-model="supportDraft.visible" type="checkbox"> 在儿童端显示这条提示</label>
+        <label class="town-checkbox"
+          ><input v-model="supportDraft.visible" type="checkbox" /> 在儿童端显示这条提示</label
+        >
         <div class="row">
           <button type="submit" class="primary">保存现场提示</button>
-          <button type="button" :disabled="!savedSupport.contact.trim()" @click="printSupport">打印已保存的纸卡</button>
+          <button type="button" :disabled="!savedSupport.contact.trim()" @click="printSupport">
+            打印已保存的纸卡
+          </button>
         </div>
-        <p v-if="feedback.support" :class="['small', failed.support ? 'town-error' : 'muted']" role="status">{{ feedback.support }}</p>
+        <p v-if="feedback.support" :class="['small', failed.support ? 'town-error' : 'muted']" role="status">
+          {{ feedback.support }}
+        </p>
       </form>
 
       <div class="town-preview">
@@ -173,9 +218,14 @@ function recordObservation() {
           <span class="small">{{ savedSupport.visible ? '已放到儿童首页' : '提示预览' }}</span>
         </div>
         <dl>
-          <dt>去哪里</dt><dd>{{ savedSupport.destination || '先问体育课在哪里上' }}</dd>
-          <dt>找谁问</dt><dd>{{ savedSupport.contact || '可以在这里填写' }}</dd>
-          <template v-if="savedSupport.timing"><dt>什么时候用</dt><dd>{{ savedSupport.timing }}</dd></template>
+          <dt>去哪里</dt>
+          <dd>{{ savedSupport.destination || '先问体育课在哪里上' }}</dd>
+          <dt>找谁问</dt>
+          <dd>{{ savedSupport.contact || '可以在这里填写' }}</dd>
+          <template v-if="savedSupport.timing"
+            ><dt>什么时候用</dt>
+            <dd>{{ savedSupport.timing }}</dd></template
+          >
         </dl>
         <p class="town-phrase">{{ savedPhrase }}</p>
         <div class="row town-preview-actions">
@@ -192,12 +242,20 @@ function recordObservation() {
       <div class="town-recommend">
         <select id="town-recommendation" v-model="recommendation">
           <option value="">暂时不推荐活动</option>
-          <option v-for="activity in TOWN_ACTIVITIES" :key="activity.id" :value="activity.id">{{ activity.title }}</option>
+          <option v-for="activity in TOWN_ACTIVITIES" :key="activity.id" :value="activity.id">
+            {{ activity.title }}
+          </option>
         </select>
         <button class="primary" type="submit">保存推荐</button>
       </div>
       <p v-if="savedRecommendation" class="small">当前推荐 · {{ savedRecommendation.title }}</p>
-      <p v-if="feedback.recommendation" :class="['small', failed.recommendation ? 'town-error' : 'muted']" role="status">{{ feedback.recommendation }}</p>
+      <p
+        v-if="feedback.recommendation"
+        :class="['small', failed.recommendation ? 'town-error' : 'muted']"
+        role="status"
+      >
+        {{ feedback.recommendation }}
+      </p>
     </form>
   </Panel>
 
@@ -205,7 +263,14 @@ function recordObservation() {
     <template v-if="activeCard">
       <div v-if="sharedCards.length > 1" class="town-form town-form-compact">
         <label for="town-shares">选一张卡看看</label>
-        <select id="town-shares" :value="activeCard.id" @change="activeCardId = ($event.target as HTMLSelectElement).value; feedback.invitation = ''">
+        <select
+          id="town-shares"
+          :value="activeCard.id"
+          @change="
+            activeCardId = ($event.target as HTMLSelectElement).value;
+            feedback.invitation = '';
+          "
+        >
           <option v-for="card in sharedCards" :key="card.id" :value="card.id">{{ card.phrase }}</option>
         </select>
       </div>
@@ -213,7 +278,10 @@ function recordObservation() {
         <div class="town-preview town-shared">
           <strong>{{ activeActivity?.title ?? '孩子的卡片' }}</strong>
           <p class="town-phrase">{{ activeCard.phrase }}</p>
-          <RoutineSequence v-if="activeCard.activityId === 'routine' && activeCard.items?.length" :items="activeCard.items" />
+          <RoutineSequence
+            v-if="activeCard.activityId === 'routine' && activeCard.items?.length"
+            :items="activeCard.items"
+          />
           <ul v-else-if="activeCard.items?.length" class="town-items">
             <li v-for="item in activeCard.items" :key="item">{{ item }}</li>
           </ul>
@@ -227,7 +295,13 @@ function recordObservation() {
           <button type="button" :disabled="activeCard.invited" @click="invite(activeCard)">
             {{ activeCard.invited ? '陪练邀请已送到' : '给孩子留个陪练邀请' }}
           </button>
-          <p v-if="feedback.invitation" :class="['small', failed.invitation ? 'town-error' : 'muted']" role="status">{{ feedback.invitation }}</p>
+          <p
+            v-if="feedback.invitation"
+            :class="['small', failed.invitation ? 'town-error' : 'muted']"
+            role="status"
+          >
+            {{ feedback.invitation }}
+          </p>
         </div>
       </div>
     </template>
@@ -247,7 +321,7 @@ function recordObservation() {
         </div>
         <div>
           <label for="town-observed-at">哪天发生的</label>
-          <input id="town-observed-at" v-model="observation.observedAt" type="date" :max="today()" required>
+          <input id="town-observed-at" v-model="observation.observedAt" type="date" :max="today()" required />
         </div>
         <div>
           <label for="town-observation-status">当时的情况</label>
@@ -258,13 +332,26 @@ function recordObservation() {
         </div>
       </div>
       <label for="town-observation-note">发生了什么</label>
-      <textarea id="town-observation-note" v-model="observation.note" :placeholder="observationPlaceholder" rows="3" maxlength="280" required />
+      <textarea
+        id="town-observation-note"
+        v-model="observation.note"
+        :placeholder="observationPlaceholder"
+        rows="3"
+        maxlength="280"
+        required
+      />
       <div class="row">
         <button class="primary" type="submit">保存到回顾</button>
         <RouterLink class="btn" to="/records">生活记录</RouterLink>
         <RouterLink class="btn" to="/records/report-r3?latest=1">回顾调整报告</RouterLink>
       </div>
-      <p v-if="feedback.observation" :class="['small', failed.observation ? 'town-error' : 'muted']" role="status">{{ feedback.observation }}</p>
+      <p
+        v-if="feedback.observation"
+        :class="['small', failed.observation ? 'town-error' : 'muted']"
+        role="status"
+      >
+        {{ feedback.observation }}
+      </p>
     </form>
   </Panel>
 
@@ -272,50 +359,143 @@ function recordObservation() {
     <article class="town-paper" aria-hidden="true">
       <h1>体育课换地方了</h1>
       <p v-if="savedSupport.timing">{{ savedSupport.timing }}</p>
-      <p>去哪里<br><strong>{{ savedSupport.destination || '先问体育课在哪里上' }}</strong></p>
-      <p>找谁问<br><strong>{{ savedSupport.contact }}</strong></p>
+      <p>
+        去哪里<br /><strong>{{ savedSupport.destination || '先问体育课在哪里上' }}</strong>
+      </p>
+      <p>
+        找谁问<br /><strong>{{ savedSupport.contact }}</strong>
+      </p>
       <p class="town-paper-phrase">{{ savedPhrase }}</p>
     </article>
   </Teleport>
 </template>
 
 <style scoped>
-.town-family-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-.town-family-head h1 { margin: 5px 0; }
-.town-support-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: var(--sp-4); align-items: start; }
-.town-form { display: grid; gap: var(--sp-3); }
-.town-form label { display: block; font-weight: 650; margin-bottom: 4px; }
-.town-form input:not([type="checkbox"]), .town-form select, .town-form textarea { width: 100%; min-height: 44px; }
-.town-form textarea { resize: vertical; }
-.town-fields { display: grid; gap: var(--sp-3); }
-.town-observation .town-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.town-checkbox { display: flex !important; align-items: center; gap: 8px; min-height: 44px; }
-.town-checkbox input { width: 19px; height: 19px; accent-color: var(--primary); }
-.town-recommend { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
-.town-form-compact { max-width: 600px; }
-.town-preview { color: var(--fg); background: var(--primary-tint); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-4); overflow-wrap: anywhere; }
-.town-preview dl { margin: 8px 0; }
-.town-preview dt { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; }
-.town-preview dd { margin: 0 0 5px; font-weight: 700; }
-.town-phrase { margin: 8px 0 12px; font-size: var(--fs-h3); font-weight: 700; }
-.town-shared { margin-top: 8px; }
-.town-items { margin: 0 0 14px; padding-left: 20px; }
-.town-coaching { padding-top: 10px; }
-.town-coaching h3 { margin-bottom: 5px; }
-.town-coaching button + p { margin-top: 7px; }
-.town-error { color: var(--danger); }
+.town-family-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.town-family-head h1 {
+  margin: 5px 0;
+}
+.town-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+.town-form {
+  display: grid;
+  gap: var(--sp-3);
+}
+.town-form label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.town-form input:not([type='checkbox']),
+.town-form select,
+.town-form textarea {
+  width: 100%;
+  min-height: 44px;
+}
+.town-form textarea {
+  resize: vertical;
+}
+.town-fields {
+  display: grid;
+  gap: var(--sp-3);
+}
+.town-observation .town-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.town-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.town-checkbox input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--primary);
+}
+.town-recommend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px;
+}
+.town-form-compact {
+  max-width: 600px;
+}
+.town-preview {
+  color: var(--fg);
+  background: var(--primary-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  overflow-wrap: anywhere;
+}
+.town-preview dl {
+  margin: 8px 0;
+}
+.town-preview dt {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.town-preview dd {
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+.town-phrase {
+  margin: 8px 0 12px;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+.town-shared {
+  margin-top: 8px;
+}
+.town-items {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.town-coaching {
+  padding-top: 10px;
+}
+.town-coaching h3 {
+  margin-bottom: 5px;
+}
+.town-coaching button + p {
+  margin-top: 7px;
+}
+.town-error {
+  color: var(--danger);
+}
 @media (max-width: 670px) {
-  .town-support-grid, .town-observation .town-fields { grid-template-columns: 1fr; }
+  .town-support-grid,
+  .town-observation .town-fields {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 400px) {
-  .town-recommend { grid-template-columns: 1fr; }
+  .town-recommend {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 
 <style>
-.town-paper { display: none; }
+.town-paper {
+  display: none;
+}
 @media print {
-  body.town-printing > :not(.town-paper) { display: none !important; }
+  body.town-printing > :not(.town-paper) {
+    display: none !important;
+  }
   body.town-printing > .town-paper {
     display: block;
     width: 94mm;
@@ -324,8 +504,16 @@ function recordObservation() {
     color: #121212;
     break-inside: avoid;
   }
-  .town-paper h1 { font-size: 18pt; margin-bottom: 5mm; }
-  .town-paper strong { font-size: 19pt; }
-  .town-paper .town-paper-phrase { font-size: 15pt; margin-top: 4mm; }
+  .town-paper h1 {
+    font-size: 18pt;
+    margin-bottom: 5mm;
+  }
+  .town-paper strong {
+    font-size: 19pt;
+  }
+  .town-paper .town-paper-phrase {
+    font-size: 15pt;
+    margin-top: 4mm;
+  }
 }
 </style>

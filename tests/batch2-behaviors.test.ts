@@ -13,11 +13,17 @@ function makeStorage() {
   const map = new Map<string, string>();
   return {
     getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
-    setItem: (k: string, v: string) => { map.set(k, v); },
-    removeItem: (k: string) => { map.delete(k); },
+    setItem: (k: string, v: string) => {
+      map.set(k, v);
+    },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
+    get length() {
+      return map.size;
+    },
     raw: map,
   };
 }
@@ -25,7 +31,10 @@ function makeStorage() {
 async function freshStore(storage = makeStorage()) {
   vi.stubGlobal('localStorage', storage);
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
     addEventListener: () => {},
     removeEventListener: () => {},
@@ -57,13 +66,20 @@ describe('第二批-4 工具选择不等于测评', () => {
     const resultsBefore = store.assessment.toolResults.length;
 
     store.addReport({
-      id: 'R1-x', kind: 'R1', version: 1, childId: store.child.id,
-      formedAt: '2026-11-18', dataCutoff: '2026-11-18', preparedBy: 't',
-      status: 'formed', refs: [], payload: {},
+      id: 'R1-x',
+      kind: 'R1',
+      version: 1,
+      childId: store.child.id,
+      formedAt: '2026-11-18',
+      dataCutoff: '2026-11-18',
+      preparedBy: 't',
+      status: 'formed',
+      refs: [],
+      payload: {},
     });
     const reportsBefore = store.reports.length;
 
-    store.toggleTool('T02');   // 移出
+    store.toggleTool('T02'); // 移出
 
     expect(store.selectedTools).not.toContain('T02');
     expect(store.assessment.toolResults.length).toBe(resultsBefore);
@@ -77,20 +93,43 @@ describe('第二批-4 工具选择不等于测评', () => {
     expect(store.plan.goals.length).toBe(3);
     // 可以保存观察
     const ok = store.saveObservation({
-      id: 'obs-zero', childId: store.child.id, goalId: 'goal-g01',
-      planId: 'plan-demo-01', planVersion: 1, activityCode: 'C02-A01',
-      sessionId: null, observedAt: '2026-11-18', observer: 't',
-      scene: 's', materials: 'm', visualSupport: 'v', adultResponse: 'a',
-      steps: [], childExperience: 'unknown', experienceSource: 'observation',
-      childExpression: '', familyBurden: 'unknown', burdenNote: '', note: '',
-      rushed: false, conditionsKey: 'k', savedAt: new Date().toISOString(),
+      id: 'obs-zero',
+      childId: store.child.id,
+      goalId: 'goal-g01',
+      planId: 'plan-demo-01',
+      planVersion: 1,
+      activityCode: 'C02-A01',
+      sessionId: null,
+      observedAt: '2026-11-18',
+      observer: 't',
+      scene: 's',
+      materials: 'm',
+      visualSupport: 'v',
+      adultResponse: 'a',
+      steps: [],
+      childExperience: 'unknown',
+      experienceSource: 'observation',
+      childExpression: '',
+      familyBurden: 'unknown',
+      burdenNote: '',
+      note: '',
+      rushed: false,
+      conditionsKey: 'k',
+      savedAt: new Date().toISOString(),
     });
     expect(ok).toBe(true);
     // 可以形成报告
     const okReport = store.addReport({
-      id: 'R3-zero', kind: 'R3', version: 1, childId: store.child.id,
-      formedAt: '2026-11-18', dataCutoff: '2026-11-18', preparedBy: 't',
-      status: 'formed', refs: [], payload: {},
+      id: 'R3-zero',
+      kind: 'R3',
+      version: 1,
+      childId: store.child.id,
+      formedAt: '2026-11-18',
+      dataCutoff: '2026-11-18',
+      preparedBy: 't',
+      status: 'formed',
+      refs: [],
+      payload: {},
     });
     expect(okReport).toBe(true);
   });
@@ -147,7 +186,8 @@ describe('第二批-1 点点尺寸档位', () => {
       };
     };
 
-    const w = 390, h = 844;
+    const w = 390,
+      h = 844;
     // 大档位手机 104
     const big = clampWith(104, w, h, 9999, 9999);
     expect(big.x + 104).toBeLessThanOrEqual(w);
@@ -155,7 +195,7 @@ describe('第二批-1 点点尺寸档位', () => {
 
     // 如果错用 56 计算，x 会是 390-56-12=322，加上 104 实际宽度就越界了
     const wrong = clampWith(56, w, h, 9999, 9999);
-    expect(wrong.x + 104).toBeGreaterThan(w);   // 证明必须用实际尺寸
+    expect(wrong.x + 104).toBeGreaterThan(w); // 证明必须用实际尺寸
   });
 });
 
@@ -180,7 +220,9 @@ describe('第二批-3 游戏回合记录不进观察与效果', () => {
   });
 
   it('暂停不推进回合，继续后回合数不变', async () => {
-    const { initialState, start, petTurnDone, childResponds, pause, resume } = await import('../src/lib/turnGame');
+    const { initialState, start, petTurnDone, childResponds, pause, resume } = await import(
+      '../src/lib/turnGame'
+    );
     let g = start(initialState('sound'));
     g = petTurnDone(g);
     g = childResponds(g, '拍一下');
@@ -191,7 +233,7 @@ describe('第二批-3 游戏回合记录不进观察与效果', () => {
     // 暂停期间孩子回应无效
     const afterTry = childResponds(g, '拍两下');
     expect(afterTry.rounds).toBe(rounds);
-    expect(afterTry).toBe(g);   // 原样返回，不消耗回合
+    expect(afterTry).toBe(g); // 原样返回，不消耗回合
 
     g = resume(g);
     expect(g.rounds).toBe(rounds);
@@ -212,7 +254,9 @@ describe('第二批-3 游戏回合记录不进观察与效果', () => {
   });
 
   it('安静玩法下不播放声音，但仍可完成回合', async () => {
-    const { initialState, start, petTurnDone, childResponds, shouldPlaySound } = await import('../src/lib/turnGame');
+    const { initialState, start, petTurnDone, childResponds, shouldPlaySound } = await import(
+      '../src/lib/turnGame'
+    );
     let g = start(initialState('quiet'));
     expect(shouldPlaySound(g)).toBe(false);
     g = petTurnDone(g);

@@ -5,12 +5,19 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  isCompleted, isIndependentComplete,
-  type OpportunityState, type StepOutcome, type SupportLevel,
+  isCompleted,
+  isIndependentComplete,
+  type OpportunityState,
+  type StepOutcome,
+  type SupportLevel,
 } from '../src/data/demo';
 import {
-  conditionsKeyOf, hasUnknownCondition, assessComparability,
-  explainConditionDiff, compareToBaseline, CONDITION_FIELDS,
+  conditionsKeyOf,
+  hasUnknownCondition,
+  assessComparability,
+  explainConditionDiff,
+  compareToBaseline,
+  CONDITION_FIELDS,
 } from '../src/lib/charts';
 
 interface Step {
@@ -98,7 +105,7 @@ describe('R05 可比条件', () => {
     const blank = { ...cond, adultResponse: '' };
     const k1 = conditionsKeyOf(blank);
     const k2 = conditionsKeyOf(blank);
-    expect(k1).toBe(k2);                       // 指纹相同
+    expect(k1).toBe(k2); // 指纹相同
     expect(hasUnknownCondition(k1)).toBe(true); // 但含未知
     const cmp = assessComparability([k1, k2]);
     expect(cmp.comparable).toBe(false);

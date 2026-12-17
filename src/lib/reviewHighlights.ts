@@ -9,8 +9,26 @@ type ReviewStep = Pick<ObservationStepRecord, 'stepIndex' | 'stepLabel' | 'suppo
   support: string | null;
 };
 
-export type ReviewEvidence = Pick<Observation, 'id' | 'goalId' | 'activityCode' | 'planVersion' | 'observedAt' | 'scene'> &
-  Partial<Pick<Observation, 'childId' | 'planId' | 'materials' | 'visualSupport' | 'adultResponse' | 'rushed' | 'conditionsKey' | 'childExpression' | 'childExperience' | 'experienceSource' | 'note'>> & {
+export type ReviewEvidence = Pick<
+  Observation,
+  'id' | 'goalId' | 'activityCode' | 'planVersion' | 'observedAt' | 'scene'
+> &
+  Partial<
+    Pick<
+      Observation,
+      | 'childId'
+      | 'planId'
+      | 'materials'
+      | 'visualSupport'
+      | 'adultResponse'
+      | 'rushed'
+      | 'conditionsKey'
+      | 'childExpression'
+      | 'childExperience'
+      | 'experienceSource'
+      | 'note'
+    >
+  > & {
     steps: ReviewStep[];
   };
 
@@ -64,9 +82,12 @@ function supportLabel(step: ReviewStep): string {
 function outcomeLabel(step: ObservedStep): string {
   if (step.outcome !== 'completed' || !step.support) return OUTCOME_LABEL[step.outcome];
   switch (step.support) {
-    case 'none': return '没有额外成人提示就完成了';
-    case 'joint': return '和成人一起完成了';
-    case 'mixed': return '在多种提示下完成了';
+    case 'none':
+      return '没有额外成人提示就完成了';
+    case 'joint':
+      return '和成人一起完成了';
+    case 'mixed':
+      return '在多种提示下完成了';
     default: {
       const method = SUPPORT_LABEL[step.support as SupportLevel];
       return method ? `在${method}下完成了` : OUTCOME_LABEL.completed;
@@ -80,31 +101,46 @@ function sentence(value: string): string {
 }
 
 function matchingStep(record: { steps: ReviewStep[] }, step: ReviewStep): ObservedStep | undefined {
-  return record.steps.find((entry): entry is ObservedStep =>
-    isObservedReviewStep(entry) && entry.stepIndex === step.stepIndex && entry.stepLabel === step.stepLabel);
+  return record.steps.find(
+    (entry): entry is ObservedStep =>
+      isObservedReviewStep(entry) && entry.stepIndex === step.stepIndex && entry.stepLabel === step.stepLabel,
+  );
 }
 
 export function reviewEvidenceConditionKey(record: ReviewEvidence): string {
-  return record.conditionsKey || conditionsKeyOf({
-    materials: record.materials ?? '',
-    scene: record.scene,
-    visualSupport: record.visualSupport ?? '',
-    adultResponse: record.adultResponse ?? '',
-    rushed: record.rushed ?? null,
-    stepsVersion: typeof record.rushed === 'boolean' ? record.steps.map(step => step.stepLabel).join('>') : '',
-  });
+  return (
+    record.conditionsKey ||
+    conditionsKeyOf({
+      materials: record.materials ?? '',
+      scene: record.scene,
+      visualSupport: record.visualSupport ?? '',
+      adultResponse: record.adultResponse ?? '',
+      rushed: record.rushed ?? null,
+      stepsVersion:
+        typeof record.rushed === 'boolean' ? record.steps.map((step) => step.stepLabel).join('>') : '',
+    })
+  );
 }
 
 export function reviewContextKey(record: ReviewEvidence): string {
-  const steps = [...record.steps].sort((a, b) => a.stepIndex - b.stepIndex)
-    .map(step => [step.stepIndex, step.stepLabel]);
-  return JSON.stringify([record.childId, record.planId, record.planVersion, record.goalId, record.activityCode, steps]);
+  const steps = [...record.steps]
+    .sort((a, b) => a.stepIndex - b.stepIndex)
+    .map((step) => [step.stepIndex, step.stepLabel]);
+  return JSON.stringify([
+    record.childId,
+    record.planId,
+    record.planVersion,
+    record.goalId,
+    record.activityCode,
+    steps,
+  ]);
 }
 
 function latestGoalIn(input: ReviewHighlightInput): NonNullable<SavedGoal['latest']> | undefined {
-  return (input.goalReviews ?? []).flatMap(goal => goal.latest ? [goal.latest] : [])
+  return (input.goalReviews ?? [])
+    .flatMap((goal) => (goal.latest ? [goal.latest] : []))
     .sort((a, b) => b.observedAt.localeCompare(a.observedAt))
-    .find(latest => latest.steps.some(isObservedReviewStep));
+    .find((latest) => latest.steps.some(isObservedReviewStep));
 }
 
 function fallbackHighlights(input: ReviewHighlightInput): ReviewHighlights {
@@ -117,17 +153,29 @@ function fallbackHighlights(input: ReviewHighlightInput): ReviewHighlights {
     const support = supportLabel(step);
     return {
       change: { text: `最近一次的记录里，「${step.stepLabel}」${outcomeLabel(step)}。`, evidence },
-      support: { text: step.supportNote?.trim() ? sentence(step.supportNote) : support ? `做「${step.stepLabel}」这一步时，记录了「${support}」。` : '可以结合下方逐步记录看看当时的支持。', evidence },
+      support: {
+        text: step.supportNote?.trim()
+          ? sentence(step.supportNote)
+          : support
+            ? `做「${step.stepLabel}」这一步时，记录了「${support}」。`
+            : '可以结合下方逐步记录看看当时的支持。',
+        evidence,
+      },
       adjustment: { text: '下次可以在同一情境再记一次，看看孩子想自己试、需要帮忙，还是想停一停。' },
     };
   }
-  const town = [...(input.townObservations ?? [])].sort((a, b) => b.observedAt.localeCompare(a.observedAt))[0];
+  const town = [...(input.townObservations ?? [])].sort((a, b) =>
+    b.observedAt.localeCompare(a.observedAt),
+  )[0];
   if (town) {
     const evidence = [dateLabel(town.observedAt), town.title].filter(Boolean).join(' · ');
     return {
       change: { text: town.note || `本期记下了一次「${town.title}」的小城现场使用。`, evidence },
       support: { text: town.support || `这次记录里用了「${town.phrase}」作为提示。`, evidence },
-      adjustment: { text: '下次遇到类似场景时，可以看看孩子想继续用这次的提示，还是换一种表达方式。', evidence },
+      adjustment: {
+        text: '下次遇到类似场景时，可以看看孩子想继续用这次的提示，还是换一种表达方式。',
+        evidence,
+      },
     };
   }
   return {
@@ -139,20 +187,21 @@ function fallbackHighlights(input: ReviewHighlightInput): ReviewHighlights {
 
 export function deriveReviewHighlights(input: ReviewHighlightInput): ReviewHighlights {
   const entries = (input.evidenceSnapshot ?? [])
-    .filter(record => record.planVersion === input.planVersion && record.steps.some(isObservedReviewStep))
+    .filter((record) => record.planVersion === input.planVersion && record.steps.some(isObservedReviewStep))
     .sort((a, b) => b.observedAt.localeCompare(a.observedAt));
   const latest = entries[0];
   if (!latest) return fallbackHighlights(input);
 
   const context = reviewContextKey(latest);
-  const series = entries.filter(record => reviewContextKey(record) === context);
+  const series = entries.filter((record) => reviewContextKey(record) === context);
   const first = series.at(-1)!;
-  const canCompare = Number.isFinite(Date.parse(first.observedAt))
-    && Date.parse(first.observedAt) < Date.parse(latest.observedAt)
-    && assessComparability(series.map(reviewEvidenceConditionKey)).comparable;
+  const canCompare =
+    Number.isFinite(Date.parse(first.observedAt)) &&
+    Date.parse(first.observedAt) < Date.parse(latest.observedAt) &&
+    assessComparability(series.map(reviewEvidenceConditionKey)).comparable;
   const observed = latest.steps.filter(isObservedReviewStep);
-  const paired = canCompare ? observed.filter(step => matchingStep(first, step)) : [];
-  const changed = paired.find(step => {
+  const paired = canCompare ? observed.filter((step) => matchingStep(first, step)) : [];
+  const changed = paired.find((step) => {
     const prior = matchingStep(first, step)!;
     return outcomeLabel(prior) !== outcomeLabel(step);
   });
@@ -160,48 +209,69 @@ export function deriveReviewHighlights(input: ReviewHighlightInput): ReviewHighl
   const prior = canCompare ? matchingStep(first, focus) : undefined;
   const change = prior
     ? {
-        text: outcomeLabel(prior) === outcomeLabel(focus)
-          ? `在条件相同的两次记录里，「${focus.stepLabel}」都${outcomeLabel(focus)}。`
-          : `在条件相同的两次记录里，「${focus.stepLabel}」前一次${outcomeLabel(prior)}，后一次${outcomeLabel(focus)}。`,
+        text:
+          outcomeLabel(prior) === outcomeLabel(focus)
+            ? `在条件相同的两次记录里，「${focus.stepLabel}」都${outcomeLabel(focus)}。`
+            : `在条件相同的两次记录里，「${focus.stepLabel}」前一次${outcomeLabel(prior)}，后一次${outcomeLabel(focus)}。`,
         evidence: [dateLabel(first.observedAt), observationLabel(latest)].filter(Boolean).join(' → '),
       }
-    : { text: `最近一次的记录里，「${focus.stepLabel}」${outcomeLabel(focus)}。`, evidence: observationLabel(latest) };
+    : {
+        text: `最近一次的记录里，「${focus.stepLabel}」${outcomeLabel(focus)}。`,
+        evidence: observationLabel(latest),
+      };
 
-  const supported = series.flatMap(record => {
+  const supported = series.flatMap((record) => {
     const step = matchingStep(record, focus);
-    return step?.outcome === 'completed' && (supportLabel(step) || record.visualSupport) ? [{ record, step }] : [];
+    return step?.outcome === 'completed' && (supportLabel(step) || record.visualSupport)
+      ? [{ record, step }]
+      : [];
   })[0] ?? { record: latest, step: focus };
   const visual = supported.record.visualSupport || '';
   const hasVisual = isKnownCondition(visual) && !['无', '没有', '不用'].includes(visual.trim());
-  const supportingText = hasVisual
-    ? sentence(visual)
-    : '';
-  const expression = supported.record.childExpression
-    || input.goalReviews?.find(goal => goal.goalId === supported.record.goalId
-      && goal.latest?.observedAt === supported.record.observedAt
-      && goal.latest.scene === supported.record.scene)?.latest?.childExpression;
+  const supportingText = hasVisual ? sentence(visual) : '';
+  const expression =
+    supported.record.childExpression ||
+    input.goalReviews?.find(
+      (goal) =>
+        goal.goalId === supported.record.goalId &&
+        goal.latest?.observedAt === supported.record.observedAt &&
+        goal.latest.scene === supported.record.scene,
+    )?.latest?.childExpression;
   const method = supportLabel(supported.step);
   const support = {
-    text: supportingText
-      + (supported.step.supportNote?.trim() ? sentence(supported.step.supportNote)
-        : method ? `「${focus.stepLabel}」这一步记录了「${method}」。` : '可以结合下方逐步记录看看当时的支持。')
-      + (expression ? sentence(expression) : ''),
+    text:
+      supportingText +
+      (supported.step.supportNote?.trim()
+        ? sentence(supported.step.supportNote)
+        : method
+          ? `「${focus.stepLabel}」这一步记录了「${method}」。`
+          : '可以结合下方逐步记录看看当时的支持。') +
+      (expression ? sentence(expression) : ''),
     evidence: observationLabel(supported.record),
   };
 
-  const packingPause = latest.goalId === 'goal-g01' && latest.activityCode === 'C02-A01'
-    ? series.find(record => record.steps.some(step => isObservedReviewStep(step) && step.stepIndex === 1
-      && step.stepLabel === PACKING_STEPS_V1[1] && step.outcome !== 'completed'))
-    : undefined;
+  const packingPause =
+    latest.goalId === 'goal-g01' && latest.activityCode === 'C02-A01'
+      ? series.find((record) =>
+          record.steps.some(
+            (step) =>
+              isObservedReviewStep(step) &&
+              step.stepIndex === 1 &&
+              step.stepLabel === PACKING_STEPS_V1[1] &&
+              step.outcome !== 'completed',
+          ),
+        )
+      : undefined;
   const adjustment = packingPause
     ? {
         text: `下次可以把「${PACKING_STEPS_V1[1]}」拆小，先${PACKING_STEPS_V2[0]}，再${PACKING_STEPS_V2[1]}。留意孩子在哪一步想自己来或想停一下。`,
         evidence: observationLabel(packingPause),
       }
     : {
-        text: focus.outcome === 'completed'
-          ? `下次做「${focus.stepLabel}」时，先保留这次的${hasVisual ? '视觉提示' : '准备方式'}，给孩子一点自己开始的时间。需要时再提示，并记下实际用了什么支持。`
-          : `下次到「${focus.stepLabel}」这一步时，可以给孩子留出一点时间，让他用习惯的方式求助或表示想停一停。`,
+        text:
+          focus.outcome === 'completed'
+            ? `下次做「${focus.stepLabel}」时，先保留这次的${hasVisual ? '视觉提示' : '准备方式'}，给孩子一点自己开始的时间。需要时再提示，并记下实际用了什么支持。`
+            : `下次到「${focus.stepLabel}」这一步时，可以给孩子留出一点时间，让他用习惯的方式求助或表示想停一停。`,
         evidence: observationLabel(latest),
       };
   return { change, support, adjustment };

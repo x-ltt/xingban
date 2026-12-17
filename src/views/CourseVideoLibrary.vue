@@ -20,10 +20,15 @@ const back = computed(() => ({ name: child.value ? 'town-library' : 'courses', h
       <p>先选一个想学的主题，跟着看一看，再试试视频旁边的星伴活动。</p>
     </header>
     <nav class="library-topics" aria-label="课程主题">
-      <RouterLink v-for="option in topics" :key="option.label"
+      <RouterLink
+        v-for="option in topics"
+        :key="option.label"
         :to="{ name: child ? 'town-video-library' : 'course-video-library', query: { topic: option.id } }"
         :aria-current="topic === option.id ? 'true' : 'false'"
-        class="topic-link" replace data-pet-avoid>
+        class="topic-link"
+        replace
+        data-pet-avoid
+      >
         {{ option.label }}
       </RouterLink>
     </nav>
@@ -32,10 +37,24 @@ const back = computed(() => ({ name: child.value ? 'town-library' : 'courses', h
 </template>
 
 <style scoped>
-.video-library-page { display: grid; gap: var(--sp-4); width: min(100%, 1140px); margin-inline: auto; }
-.library-heading h1 { margin: var(--sp-2) 0 0; }
-.library-heading p { margin: var(--sp-1) 0 0; color: var(--fg-soft); }
-.library-topics { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.video-library-page {
+  display: grid;
+  gap: var(--sp-4);
+  width: min(100%, 1140px);
+  margin-inline: auto;
+}
+.library-heading h1 {
+  margin: var(--sp-2) 0 0;
+}
+.library-heading p {
+  margin: var(--sp-1) 0 0;
+  color: var(--fg-soft);
+}
+.library-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
 .topic-link {
   display: inline-flex;
   align-items: center;
@@ -46,6 +65,13 @@ const back = computed(() => ({ name: child.value ? 'town-library' : 'courses', h
   background: var(--card);
   color: var(--primary-strong);
 }
-.topic-link:hover { border-color: var(--primary-line); text-decoration: none; }
-.topic-link[aria-current="true"] { background: var(--primary-fill); border-color: var(--primary-line); font-weight: 650; }
+.topic-link:hover {
+  border-color: var(--primary-line);
+  text-decoration: none;
+}
+.topic-link[aria-current='true'] {
+  background: var(--primary-fill);
+  border-color: var(--primary-line);
+  font-weight: 650;
+}
 </style>

@@ -9,7 +9,13 @@
  * 回复引擎必须接收明确的页面上下文（route/goalId/planVersion/activity/step），
  * 不能凭空声称"现在在第几步"。读不到实际步骤时就说"打开活动，一起看步骤"。
  */
-import { CHILD_COURSE_CARDS, CHILD_COURSE_LINES, CHILD_COURSE_UNITS, PARENT_COURSE_LINE_ID, cardByCode } from '../data/courses';
+import {
+  CHILD_COURSE_CARDS,
+  CHILD_COURSE_LINES,
+  CHILD_COURSE_UNITS,
+  PARENT_COURSE_LINE_ID,
+  cardByCode,
+} from '../data/courses';
 import { TOOLS } from '../data/tools';
 
 export interface ReplyAction {
@@ -64,13 +70,11 @@ export function activityLink(ctx: DialogContext): ReplyAction {
   if (card?.lineId === PARENT_COURSE_LINE_ID) {
     return child ? { label: '选一个活动', to: '/child-space' } : PARENT_ACT;
   }
-  if (!card) return child
-    ? { label: '选一个活动', to: '/child-space' }
-    : { label: '选一个活动', to: '/courses' };
+  if (!card)
+    return child ? { label: '选一个活动', to: '/child-space' } : { label: '选一个活动', to: '/courses' };
   if (ctx.currentActivityPath) return { label: '回到这一步', to: ctx.currentActivityPath };
   const play = card.media === 'packing' || card.media === 'turn';
-  const route = child ? '/child-space/activity/' + card.code
-    : '/courses/' + card.code + (play ? '/run' : '');
+  const route = child ? '/child-space/activity/' + card.code : '/courses/' + card.code + (play ? '/run' : '');
   return { label: `打开「${card.title}」`, to: route + activityQuery(ctx) };
 }
 
@@ -192,9 +196,12 @@ const RULES: IntentRule[] = [
     key: 'report',
     any: ['报告', '读懂', '看不懂', '评估结果', '回顾', '这个图'],
     build: (ctx) => ({
-      text: ctx.reportKind === 'R1' ? '可以先看孩子的优势、兴趣和家里最关心的事。每条发现旁边都有资料来源。'
-        : ctx.reportKind === 'R2' ? '先看每个目标和可以在家试的小活动。计划里也写了大人怎样陪、过多久一起回顾。'
-          : '先看每个目标这段时间的观察，再一起决定哪种支持可以继续用、哪里可以换个办法。',
+      text:
+        ctx.reportKind === 'R1'
+          ? '可以先看孩子的优势、兴趣和家里最关心的事。每条发现旁边都有资料来源。'
+          : ctx.reportKind === 'R2'
+            ? '先看每个目标和可以在家试的小活动。计划里也写了大人怎样陪、过多久一起回顾。'
+            : '先看每个目标这段时间的观察，再一起决定哪种支持可以继续用、哪里可以换个办法。',
       actions: [reportLink(ctx), ACT.plan],
       understood: true,
       intent: 'report',
@@ -224,7 +231,10 @@ const RULES: IntentRule[] = [
 
 const COURSES: ReplyAction = { label: '打开课程库', to: '/courses' };
 const PARENT_SUPPORT: ReplyAction = { label: '打开家长支持', to: '/family-support' };
-const PARENT_ACT: ReplyAction = { label: '打开「先照顾自己，再回应孩子」', to: '/family-support/practice/act' };
+const PARENT_ACT: ReplyAction = {
+  label: '打开「先照顾自己，再回应孩子」',
+  to: '/family-support/practice/act',
+};
 const REPORTS: ReplyAction[] = [
   { label: '看评估报告', to: '/child-profile/report-r1' },
   { label: '看支持计划报告', to: '/plan/report-r2' },
@@ -233,13 +243,26 @@ const REPORTS: ReplyAction[] = [
 const SETTINGS: ReplyAction = { label: '打开设置', to: '/settings' };
 const BEIJING_ZONE = 'Asia/Shanghai';
 const LOCAL_DATE = new Intl.DateTimeFormat('zh-CN', {
-  timeZone: BEIJING_ZONE, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long',
+  timeZone: BEIJING_ZONE,
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  weekday: 'long',
 });
 const LOCAL_TIME = new Intl.DateTimeFormat('zh-CN', {
-  timeZone: BEIJING_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  timeZone: BEIJING_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
 });
-const DAY_OFFSETS = new Map([['前天', -2], ['昨天', -1], ['明天', 1], ['后天', 2]]);
-const DATE_QUESTION = /^(前天|昨天|今天|今日|明天|后天|现在|当前)?(?:的|是)?(?:(?:几[号日]|几月(?:几[号日])?)(?:星期几|周几)?|(?:星期|礼拜|周)几(?:几月几[号日])?|什么日[期子]|哪一天|日期(?:是?(?:多少|几[号日]))?)$/;
+const DAY_OFFSETS = new Map([
+  ['前天', -2],
+  ['昨天', -1],
+  ['明天', 1],
+  ['后天', 2],
+]);
+const DATE_QUESTION =
+  /^(前天|昨天|今天|今日|明天|后天|现在|当前)?(?:的|是)?(?:(?:几[号日]|几月(?:几[号日])?)(?:星期几|周几)?|(?:星期|礼拜|周)几(?:几月几[号日])?|什么日[期子]|哪一天|日期(?:是?(?:多少|几[号日]))?)$/;
 const TIME_QUESTION = /^(?:(?:现在|此刻|当前)(?:是|的)?(?:几点(?:几分)?|什么时间|时间)|几点(?:几分)?)$/;
 
 function basicReply(text: string, actions: ReplyAction[] = [], intent = 'platform'): Reply {
@@ -252,7 +275,10 @@ function lookupKey(text: string) {
 
 function calendarReply(question: string, now: Date): Reply | null {
   const request = question
-    .replace(/^(?:点点|请问|请|你知道|(?:能不能|能|可以)?告诉我|我想知道|(?:帮我|给我)?(?:(?:联网|上网)?查(?:一下|查)?|看看))+/, '')
+    .replace(
+      /^(?:点点|请问|请|你知道|(?:能不能|能|可以)?告诉我|我想知道|(?:帮我|给我)?(?:(?:联网|上网)?查(?:一下|查)?|看看))+/,
+      '',
+    )
     .replace(/[呗吧哈]+$/, '');
   const date = request.match(DATE_QUESTION);
   if (date) {
@@ -270,10 +296,15 @@ function calendarReply(question: string, now: Date): Reply | null {
 
 function parentSupportLookup(question: string, isLookup: boolean, ctx: DialogContext): Reply | null {
   const practice = /先照顾自己(?:再回应孩子)?/;
-  const practiceMatch = /^(?:先照顾自己(?:再回应孩子)?|C05A01)$/i.test(question) || (isLookup && practice.test(question));
+  const practiceMatch =
+    /^(?:先照顾自己(?:再回应孩子)?|C05A01)$/i.test(question) || (isLookup && practice.test(question));
   const module = /家庭支持|家长支持|家长.{0,5}(?:放松|练习|课程)|正念练习|音乐放松|放松练习/;
-  if (!practiceMatch && !/^(?:家庭支持|家长支持|陪伴也照顾自己|正念练习|音乐放松|放松练习)$/.test(question)
-    && !(isLookup && module.test(question))) return null;
+  if (
+    !practiceMatch &&
+    !/^(?:家庭支持|家长支持|陪伴也照顾自己|正念练习|音乐放松|放松练习)$/.test(question) &&
+    !(isLookup && module.test(question))
+  )
+    return null;
   if (inChildSpace(ctx)) return basicReply('这件事可以请家长一起看。', [], 'family-info');
   return practiceMatch
     ? basicReply('这项练习可以在家长支持里打开。', [PARENT_ACT], 'family-info')
@@ -286,16 +317,28 @@ function courseLookup(question: string, isLookup: boolean, ctx: DialogContext): 
     const title = lookupKey(item.title);
     return question === title || (isLookup && question.includes(title));
   });
-  const topic = (isLookup || /^有.{0,18}(?:活动|课程|练习|卡片|游戏)$/.test(question))
-    && /(?:活动|课程|练习|卡片|游戏)/.test(question);
-  const card = unit ? cardByCode(unit.code)
-    : topic && /轮流|声音|节奏/.test(question) ? CHILD_COURSE_CARDS.find((item) => item.media === 'turn')
-      : topic && /收拾书包|出门准备/.test(question) ? CHILD_COURSE_CARDS.find((item) => item.media === 'packing')
+  const topic =
+    (isLookup || /^有.{0,18}(?:活动|课程|练习|卡片|游戏)$/.test(question)) &&
+    /(?:活动|课程|练习|卡片|游戏)/.test(question);
+  const card = unit
+    ? cardByCode(unit.code)
+    : topic && /轮流|声音|节奏/.test(question)
+      ? CHILD_COURSE_CARDS.find((item) => item.media === 'turn')
+      : topic && /收拾书包|出门准备/.test(question)
+        ? CHILD_COURSE_CARDS.find((item) => item.media === 'packing')
         : undefined;
   if (card) {
     return child
-      ? basicReply(`可以试试「${card.title}」。`, [{ label: '打开活动', to: '/child-space/activity/' + card.code }], 'course')
-      : basicReply('「' + card.title + '」' + card.minutes + '。' + card.goal, [{ label: '打开活动卡', to: '/courses/' + card.code }], 'course');
+      ? basicReply(
+          `可以试试「${card.title}」。`,
+          [{ label: '打开活动', to: '/child-space/activity/' + card.code }],
+          'course',
+        )
+      : basicReply(
+          '「' + card.title + '」' + card.minutes + '。' + card.goal,
+          [{ label: '打开活动卡', to: '/courses/' + card.code }],
+          'course',
+        );
   }
   if (child) {
     return unit || (isLookup && question.includes('活动'))
@@ -309,10 +352,16 @@ function courseLookup(question: string, isLookup: boolean, ctx: DialogContext): 
     return question === title || (isLookup && question.includes(title));
   });
   if (line) return basicReply('「' + line.name + '」这条课程线里，' + line.need, [COURSES], 'course');
-  const courseQuestion = /^(?:星伴(?:里面|里)?(?:有)?|课程库里的?)?(?:都有|有)?(?:什么|哪些|啥)?(?:课程库|课程|活动|亲子活动)(?:有哪些|有什么|在哪|在哪里|入口)?$/;
-  const siteCourse = /(?:星伴|站内|平台|课程库).{0,12}(?:课程|活动)|(?:课程|活动).{0,12}(?:星伴|站内|平台|课程库)/;
+  const courseQuestion =
+    /^(?:星伴(?:里面|里)?(?:有)?|课程库里的?)?(?:都有|有)?(?:什么|哪些|啥)?(?:课程库|课程|活动|亲子活动)(?:有哪些|有什么|在哪|在哪里|入口)?$/;
+  const siteCourse =
+    /(?:星伴|站内|平台|课程库).{0,12}(?:课程|活动)|(?:课程|活动).{0,12}(?:星伴|站内|平台|课程库)/;
   if (courseQuestion.test(question) || (isLookup && siteCourse.test(question))) {
-    return basicReply('课程库里有 ' + CHILD_COURSE_CARDS.length + ' 张可以打开的完整活动卡。', [COURSES, ACT.play], 'course');
+    return basicReply(
+      '课程库里有 ' + CHILD_COURSE_CARDS.length + ' 张可以打开的完整活动卡。',
+      [COURSES, ACT.play],
+      'course',
+    );
   }
   return null;
 }
@@ -323,27 +372,47 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
   const calendar = calendarReply(question, now);
   if (calendar) return calendar;
   const child = inChildSpace(ctx);
-  if (/^(?:点点|你|星伴)?(?:都|还)?(?:有什么(?:功能|用处)|能做什么|能干什么|会做什么|可以做什么|功能介绍|怎么用)$/.test(question)) {
-    if (child) return basicReply('你可以跟我说话、一起玩，或者问我这一步怎么做。', [ACT.play], 'capabilities');
-    return basicReply('你可以问我日期、找星伴里的活动或报告，也可以和我聊天。想查新消息的话，可以直接说「帮我联网查」。', [COURSES, ACT.play], 'capabilities');
+  if (
+    /^(?:点点|你|星伴)?(?:都|还)?(?:有什么(?:功能|用处)|能做什么|能干什么|会做什么|可以做什么|功能介绍|怎么用)$/.test(
+      question,
+    )
+  ) {
+    if (child)
+      return basicReply('你可以跟我说话、一起玩，或者问我这一步怎么做。', [ACT.play], 'capabilities');
+    return basicReply(
+      '你可以问我日期、找星伴里的活动或报告，也可以和我聊天。想查新消息的话，可以直接说「帮我联网查」。',
+      [COURSES, ACT.play],
+      'capabilities',
+    );
   }
   const isSiteQuestion = /星伴|站内|平台里/.test(question);
-  const externalSearch = /(?:联网|上网|网上|百度).{0,6}(?:查|搜|找|核实|看看)|(?:帮我|请|给我)(?:再)?联网|搜索网页/;
+  const externalSearch =
+    /(?:联网|上网|网上|百度).{0,6}(?:查|搜|找|核实|看看)|(?:帮我|请|给我)(?:再)?联网|搜索网页/;
   if (!isSiteQuestion && externalSearch.test(question)) return null;
 
-  const stepQuestion = /^(?:(?:请问|点点|我|我们)?(?:现在|接着|接下来)?(?:做什么|该做什么)|(?:现在)?(?:到哪一步|第几步)|(?:我)?(?:忘了|忘记|不知道)?下一步(?:做什么|干什么)?|这一步(?:做什么|怎么做))$/;
+  const stepQuestion =
+    /^(?:(?:请问|点点|我|我们)?(?:现在|接着|接下来)?(?:做什么|该做什么)|(?:现在)?(?:到哪一步|第几步)|(?:我)?(?:忘了|忘记|不知道)?下一步(?:做什么|干什么)?|这一步(?:做什么|怎么做))$/;
   if (stepQuestion.test(question) && (ctx.currentActivityPath || child)) {
     const step = ctx.stepIndex == null ? undefined : ctx.stepLabels?.[ctx.stepIndex];
     const text = child
-      ? (step ? `这一步是「${step}」。` : '打开活动，我们一起看要做哪一步。')
+      ? step
+        ? `这一步是「${step}」。`
+        : '打开活动，我们一起看要做哪一步。'
       : currentStepText(ctx).text;
     return basicReply(text, [activityLink(ctx)], 'next-step');
   }
-  const lookup = /在哪|哪里|怎么(?:去|找|看|做|用|打开|进|调|改|设置)|(?:帮我|请|给我)(?:看|查|找|打开)|有什么|有没有|有(?:哪些|什么)|入口|找(?:个|一下)?|打开|我想(?:看|找|做|用|打开|问)|多久|几分钟|多少分钟/.test(question);
+  const lookup =
+    /在哪|哪里|怎么(?:去|找|看|做|用|打开|进|调|改|设置)|(?:帮我|请|给我)(?:看|查|找|打开)|有什么|有没有|有(?:哪些|什么)|入口|找(?:个|一下)?|打开|我想(?:看|找|做|用|打开|问)|多久|几分钟|多少分钟/.test(
+      question,
+    );
   const family = parentSupportLookup(question, lookup, ctx);
   if (family) return family;
   if (child) {
-    if (/^(?:点点|我)?(?:想|要|可以|先)?(?:一起玩|玩一会儿|玩个游戏|玩|休息|歇一会儿|歇一下|停一下|暂停|帮帮我|需要帮助)$/.test(question)) {
+    if (
+      /^(?:点点|我)?(?:想|要|可以|先)?(?:一起玩|玩一会儿|玩个游戏|玩|休息|歇一会儿|歇一下|停一下|暂停|帮帮我|需要帮助)$/.test(
+        question,
+      )
+    ) {
       return localReply(input, ctx);
     }
     if (/支持计划|观察记录|孩子档案|评估报告/.test(question) && (lookup || isSiteQuestion)) {
@@ -352,28 +421,54 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
     return courseLookup(question, lookup, ctx);
   }
 
-  const countRequest = /(?:记录|观察).{0,7}(?:有|多少|几条|几次)|(?:有|记了|记录了|做了)(?:多少|几条|几次|没有).{0,10}(?:记录|观察)|今天.{0,6}(?:有|做过|记过|记了|记录了).{0,6}(?:记录|观察)/;
+  const countRequest =
+    /(?:记录|观察).{0,7}(?:有|多少|几条|几次)|(?:有|记了|记录了|做了)(?:多少|几条|几次|没有).{0,10}(?:记录|观察)|今天.{0,6}(?:有|做过|记过|记了|记录了).{0,6}(?:记录|观察)/;
   if (ctx.observationDates && countRequest.test(question)) {
-    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0'),
+    ].join('-');
     const todayOnly = question.includes('今天');
-    const count = todayOnly ? ctx.observationDates.filter((day) => day.startsWith(today)).length : ctx.observationDates.length;
+    const count = todayOnly
+      ? ctx.observationDates.filter((day) => day.startsWith(today)).length
+      : ctx.observationDates.length;
     const detail = todayOnly ? '今天有 ' : '星伴里共有 ';
     return basicReply(detail + count + ' 条生活观察记录。', [ACT.records], 'records-count');
   }
 
   const course = courseLookup(question, lookup, ctx);
   if (course) return course;
-  if (/^(?:星伴|点点)?(?:设置|调整点点|显示点点|恢复点点)$/.test(question) || (lookup && /设置|点点.{0,8}(?:大小|位置|停靠|减少动作)|(?:隐藏|显示|恢复)点点/.test(question))) {
+  if (
+    /^(?:星伴|点点)?(?:设置|调整点点|显示点点|恢复点点)$/.test(question) ||
+    (lookup && /设置|点点.{0,8}(?:大小|位置|停靠|减少动作)|(?:隐藏|显示|恢复)点点/.test(question))
+  ) {
     return basicReply('到设置里的「点点」就能调整大小、停靠位置，也可以重新显示点点。', [SETTINGS]);
   }
-  if (/^(?:报告|评估报告|支持计划报告|阶段回顾|评估结果)$/.test(question) || (lookup && /报告|阶段回顾|评估结果/.test(question))) {
-    const report = /阶段|成长|回顾|报告三/.test(question) ? REPORTS[2]
-      : /计划|报告二/.test(question) ? REPORTS[1]
-        : /评估|报告一/.test(question) ? REPORTS[0] : null;
-    return basicReply(report ? '可以从这里打开这份报告。' : '星伴里可以查看评估、支持计划和阶段回顾。', report ? [report] : REPORTS);
+  if (
+    /^(?:报告|评估报告|支持计划报告|阶段回顾|评估结果)$/.test(question) ||
+    (lookup && /报告|阶段回顾|评估结果/.test(question))
+  ) {
+    const report = /阶段|成长|回顾|报告三/.test(question)
+      ? REPORTS[2]
+      : /计划|报告二/.test(question)
+        ? REPORTS[1]
+        : /评估|报告一/.test(question)
+          ? REPORTS[0]
+          : null;
+    return basicReply(
+      report ? '可以从这里打开这份报告。' : '星伴里可以查看评估、支持计划和阶段回顾。',
+      report ? [report] : REPORTS,
+    );
   }
-  if (/^(?:生活记录|生活观察|观察记录|记一次观察)$/.test(question) || (lookup && /生活记录|生活观察|观察记录|记一次|观察|记录/.test(question))) {
-    return basicReply('在「生活记录」可以查看已有的观察，也可以记下一次新观察。', [ACT.records, ACT.newRecord]);
+  if (
+    /^(?:生活记录|生活观察|观察记录|记一次观察)$/.test(question) ||
+    (lookup && /生活记录|生活观察|观察记录|记一次|观察|记录/.test(question))
+  ) {
+    return basicReply('在「生活记录」可以查看已有的观察，也可以记下一次新观察。', [
+      ACT.records,
+      ACT.newRecord,
+    ]);
   }
   if (/^(?:评估工具|评估工具库)$/.test(question) || (lookup && /评估工具|工具库|量表/.test(question))) {
     return basicReply('星伴的评估工具都在评估工具库里，可以按你关心的方面找。', [ACT.tools]);
@@ -383,7 +478,8 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
   }
   if (lookup && /儿童空间|儿童活动空间|和点点一起玩|一起玩/.test(question)) {
     return basicReply('可以直接玩轮流小游戏，或到儿童活动空间挑一个活动。', [
-      ACT.play, { label: '打开儿童活动空间', to: '/child-space' },
+      ACT.play,
+      { label: '打开儿童活动空间', to: '/child-space' },
     ]);
   }
   return null;
@@ -442,7 +538,12 @@ export function localReply(input: string, ctx: DialogContext = {}): Reply {
     if (!rule.any.some((k) => text.includes(k))) continue;
     if (inChildSpace(ctx)) {
       if (rule.key === 'choose-activity' || rule.key === 'play') {
-        return { text: '我们来轮流玩。我先做一个动作，再到你。', actions: [ACT.play], understood: true, intent: 'play' };
+        return {
+          text: '我们来轮流玩。我先做一个动作，再到你。',
+          actions: [ACT.play],
+          understood: true,
+          intent: 'play',
+        };
       }
       if (!['rest', 'help', 'next-step'].includes(rule.key)) break;
     }

@@ -5,15 +5,24 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  LAST_PATH_KEY, clearLastPath, isEntryLocation, normalizePath, readLastPath, writeLastPath,
+  LAST_PATH_KEY,
+  clearLastPath,
+  isEntryLocation,
+  normalizePath,
+  readLastPath,
+  writeLastPath,
 } from '../src/lib/lastVisit';
 
 function makeStorage(initial: Record<string, string> = {}) {
   const map = new Map(Object.entries(initial));
   return {
     getItem: (key: string) => (map.has(key) ? map.get(key)! : null),
-    setItem: (key: string, value: string) => { map.set(key, value); },
-    removeItem: (key: string) => { map.delete(key); },
+    setItem: (key: string, value: string) => {
+      map.set(key, value);
+    },
+    removeItem: (key: string) => {
+      map.delete(key);
+    },
     raw: map,
   };
 }
@@ -33,8 +42,8 @@ describe('记住上次停留的页面', () => {
   });
 
   it('拒绝未知、无关和超长路径', () => {
-    expect(normalizePath('/about-demo')).toBeNull();      // 说明页不必记住
-    expect(normalizePath('/settings')).toBeNull();        // 设置页自己不记
+    expect(normalizePath('/about-demo')).toBeNull(); // 说明页不必记住
+    expect(normalizePath('/settings')).toBeNull(); // 设置页自己不记
     expect(normalizePath('https://evil.example/home')).toBeNull();
     expect(normalizePath('')).toBeNull();
     expect(normalizePath(null)).toBeNull();
@@ -59,9 +68,15 @@ describe('记住上次停留的页面', () => {
 
   it('存储抛异常时不崩，读回 null', () => {
     const broken = {
-      getItem: () => { throw new Error('denied'); },
-      setItem: () => { throw new Error('denied'); },
-      removeItem: () => { throw new Error('denied'); },
+      getItem: () => {
+        throw new Error('denied');
+      },
+      setItem: () => {
+        throw new Error('denied');
+      },
+      removeItem: () => {
+        throw new Error('denied');
+      },
     };
     expect(readLastPath(broken)).toBeNull();
     expect(() => writeLastPath(broken, '/home')).not.toThrow();

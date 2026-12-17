@@ -14,15 +14,18 @@ interface Option {
   hint?: string;
 }
 
-const props = withDefaults(defineProps<{
-  label: string;
-  description?: string;
-  options: Option[];
-  modelValue: string;
-  hint?: string;
-  /** 与 label 关联的 DOM id，供设置页内搜索跳转使用 */
-  anchor?: string;
-}>(), { description: '', hint: '', anchor: '' });
+const props = withDefaults(
+  defineProps<{
+    label: string;
+    description?: string;
+    options: Option[];
+    modelValue: string;
+    hint?: string;
+    /** 与 label 关联的 DOM id，供设置页内搜索跳转使用 */
+    anchor?: string;
+  }>(),
+  { description: '', hint: '', anchor: '' },
+);
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
@@ -39,7 +42,12 @@ function choose(value: string) {
   <div :id="fieldId" class="field choice-field" tabindex="-1">
     <div :id="labelId" class="choice-label">{{ label }}</div>
     <p v-if="description" class="muted small choice-desc">{{ description }}</p>
-    <div class="chip-row" role="group" :aria-labelledby="labelId" :aria-describedby="hint ? hintId : undefined">
+    <div
+      class="chip-row"
+      role="group"
+      :aria-labelledby="labelId"
+      :aria-describedby="hint ? hintId : undefined"
+    >
       <button
         v-for="option in options"
         :key="option.value"
@@ -47,20 +55,35 @@ function choose(value: string) {
         class="chip"
         :aria-pressed="modelValue === option.value"
         @click="choose(option.value)"
-      >{{ option.label }}</button>
+      >
+        {{ option.label }}
+      </button>
     </div>
     <p v-if="hint" :id="hintId" class="hint">{{ hint }}</p>
   </div>
 </template>
 
 <style scoped>
-.choice-field { scroll-margin-top: 24px; }
-.choice-field:focus { outline: none; }
-.choice-field:focus-visible { box-shadow: var(--focus); border-radius: var(--r-sm); }
-.choice-label { font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--sp-1); }
-.choice-desc { margin-bottom: var(--sp-2); }
-.chip[aria-pressed="true"]::before {
-  content: "✓";
+.choice-field {
+  scroll-margin-top: 24px;
+}
+.choice-field:focus {
+  outline: none;
+}
+.choice-field:focus-visible {
+  box-shadow: var(--focus);
+  border-radius: var(--r-sm);
+}
+.choice-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin-bottom: var(--sp-1);
+}
+.choice-desc {
+  margin-bottom: var(--sp-2);
+}
+.chip[aria-pressed='true']::before {
+  content: '✓';
   margin-inline-end: 6px;
   font-weight: 700;
 }

@@ -1,7 +1,16 @@
 import {
-  DEMO_ASSESSMENT, DEMO_CHILD, DEMO_COLLAB_MEMBERS, DEMO_PLAN_V1,
-  type Assessment, type CollabFeedback, type CollabMember, type Observation,
-  type PlanAdjustment, type PlanVersion, type ReportSnapshot, type ActivitySession,
+  DEMO_ASSESSMENT,
+  DEMO_CHILD,
+  DEMO_COLLAB_MEMBERS,
+  DEMO_PLAN_V1,
+  type Assessment,
+  type CollabFeedback,
+  type CollabMember,
+  type Observation,
+  type PlanAdjustment,
+  type PlanVersion,
+  type ReportSnapshot,
+  type ActivitySession,
 } from '../data/demo';
 import { DEFAULT_SETTINGS, normalizeSettings, type SettingsPrefs } from '../lib/settings';
 import { emptyTown, type TownState } from '../data/town';
@@ -86,7 +95,12 @@ export function load(): LoadResult {
   try {
     raw = localStorage.getItem(NS);
   } catch (e) {
-    return { state: emptyState(), corrupt: false, corruptRaw: null, error: '浏览器不允许读取本地存储：' + (e as Error).message };
+    return {
+      state: emptyState(),
+      corrupt: false,
+      corruptRaw: null,
+      error: '浏览器不允许读取本地存储：' + (e as Error).message,
+    };
   }
   if (!raw) return { state: emptyState(), corrupt: false, corruptRaw: null, error: null };
 
@@ -105,10 +119,17 @@ export function load(): LoadResult {
         caregiver: { ...base.caregiver, ...parsed.caregiver },
         visited: { ...(parsed.visited || {}) },
       },
-      corrupt: false, corruptRaw: null, error: null,
+      corrupt: false,
+      corruptRaw: null,
+      error: null,
     };
   } catch (e) {
-    return { state: emptyState(), corrupt: true, corruptRaw: raw, error: '本地演示数据无法解析：' + (e as Error).message };
+    return {
+      state: emptyState(),
+      corrupt: true,
+      corruptRaw: raw,
+      error: '本地演示数据无法解析：' + (e as Error).message,
+    };
   }
 }
 

@@ -1,18 +1,38 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { adultPassword, backupPassword, evidence, fresh, home, prepareOffline, publicBase, saveEvidence, setupAdult, shot, unlock, wordsToCard } from './helpers';
+import {
+  adultPassword,
+  backupPassword,
+  evidence,
+  fresh,
+  home,
+  prepareOffline,
+  publicBase,
+  saveEvidence,
+  setupAdult,
+  shot,
+  unlock,
+  wordsToCard,
+} from './helpers';
 
-test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 生产包主链离线复用与独立恢复', async ({ page: first, context, browser }, info) => {
+test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 生产包主链离线复用与独立恢复', async ({
+  page: first,
+  context,
+  browser,
+}, info) => {
   let page = first;
   const pageErrors: string[] = [];
   const external: string[] = [];
   const requestErrors: string[] = [];
   function monitor() {
-    page.on('pageerror', failure => pageErrors.push(failure.message));
-    page.on('request', req => {
+    page.on('pageerror', (failure) => pageErrors.push(failure.message));
+    page.on('request', (req) => {
       if (!req.url().startsWith(publicBase + '/') || req.url().includes('/api/')) external.push(req.url());
     });
-    page.on('response', res => { if (res.status() >= 400 && res.url().startsWith(publicBase)) requestErrors.push(`${res.status()} ${new URL(res.url()).pathname}`); });
+    page.on('response', (res) => {
+      if (res.status() >= 400 && res.url().startsWith(publicBase))
+        requestErrors.push(`${res.status()} ${new URL(res.url()).pathname}`);
+    });
   }
   async function reopenOffline() {
     await page.close();
@@ -23,7 +43,13 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
     await expect(page.getByRole('link', { name: '查看离线和版本状态' })).toHaveText(/正在离线使用/);
     const images = page.locator('.ty-welcome img');
     await expect(images.first()).toBeVisible();
-    await expect.poll(() => images.evaluateAll(nodes => Math.min(...nodes.map(img => (img as HTMLImageElement).naturalWidth)))).toBeGreaterThan(0);
+    await expect
+      .poll(() =>
+        images.evaluateAll((nodes) =>
+          Math.min(...nodes.map((img) => (img as HTMLImageElement).naturalWidth)),
+        ),
+      )
+      .toBeGreaterThan(0);
   }
   monitor();
   await fresh(page);
@@ -61,14 +87,28 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
   const sessionVersion = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration('/');
     const keys = await caches.keys();
-    const manifest = await (await fetch('/manifest.webmanifest')).json() as { icons: { src: string; sizes: string }[]; name: string };
-    const resources = await Promise.all(manifest.icons.map(async icon => ({ size: icon.sizes, status: (await fetch(icon.src)).status })));
-    return { controlled: Boolean(navigator.serviceWorker.controller), active: registration?.active?.scriptURL,
-      cacheNames: keys, manifest: document.querySelector<HTMLLinkElement>('link[rel=manifest]')?.href, name: manifest.name, resources };
+    const manifest = (await (await fetch('/manifest.webmanifest')).json()) as {
+      icons: { src: string; sizes: string }[];
+      name: string;
+    };
+    const resources = await Promise.all(
+      manifest.icons.map(async (icon) => ({ size: icon.sizes, status: (await fetch(icon.src)).status })),
+    );
+    return {
+      controlled: Boolean(navigator.serviceWorker.controller),
+      active: registration?.active?.scriptURL,
+      cacheNames: keys,
+      manifest: document.querySelector<HTMLLinkElement>('link[rel=manifest]')?.href,
+      name: manifest.name,
+      resources,
+    };
   });
   expect(sessionVersion.controlled).toBe(true);
-  expect(sessionVersion.cacheNames.some(name => name.startsWith('tongyu-shell-1.0.0+'))).toBe(true);
-  expect(sessionVersion.resources).toEqual([{ size: '192x192', status: 200 }, { size: '512x512', status: 200 }]);
+  expect(sessionVersion.cacheNames.some((name) => name.startsWith('tongyu-shell-1.0.0+'))).toBe(true);
+  expect(sessionVersion.resources).toEqual([
+    { size: '192x192', status: 200 },
+    { size: '512x512', status: 200 },
+  ]);
   expect(sessionVersion.name).toBe('童屿同行');
   saveEvidence(info, 'T33-pwa.json', sessionVersion);
 
@@ -99,10 +139,15 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
   await page.getByRole('button', { name: '下载接收者内容' }).click();
   const sharedFile = await shared;
   await sharedFile.saveAs(evidence(info, 'T30-offline-recipient.json'));
-  const handoff = JSON.parse(readFileSync(evidence(info, 'T30-offline-recipient.json'), 'utf8')) as { message: string[]; response: string };
+  const handoff = JSON.parse(readFileSync(evidence(info, 'T30-offline-recipient.json'), 'utf8')) as {
+    message: string[];
+    response: string;
+  };
   expect(handoff.message).toEqual(['图书馆今天不开。', '下一步还没定。']);
   expect(handoff.response).toBe('');
-  expect(JSON.parse(readFileSync(evidence(info, 'T32-offline-copy-before-withdraw.json'), 'utf8')).response).not.toBe('');
+  expect(
+    JSON.parse(readFileSync(evidence(info, 'T32-offline-copy-before-withdraw.json'), 'utf8')).response,
+  ).not.toBe('');
   await shot(page, info, 'T34-cold-offline-handoff');
 
   await home(page);
@@ -143,7 +188,11 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
   await page.getByRole('button', { name: '打印家庭摘要' }).click();
   await expect(page.getByRole('article', { name: '家庭摘要' })).toContainText('后续结果：未知');
   if (info.project.name === 'chromium') {
-    await page.pdf({ path: evidence(info, 'T29-family-summary.pdf'), preferCSSPageSize: true, printBackground: true });
+    await page.pdf({
+      path: evidence(info, 'T29-family-summary.pdf'),
+      preferCSSPageSize: true,
+      printBackground: true,
+    });
   }
   await page.getByRole('link', { name: '更多', exact: true }).click();
   await page.getByRole('link', { name: '家庭资料与备份' }).click();
@@ -158,7 +207,11 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
   expect(JSON.parse(exported)).toMatchObject({ format: 'tongyu-encrypted', use: 'backup', version: 1 });
 
   await context.setOffline(false);
-  const clean = await browser.newContext({ baseURL: publicBase, locale: 'zh-CN', timezoneId: 'Asia/Shanghai' });
+  const clean = await browser.newContext({
+    baseURL: publicBase,
+    locale: 'zh-CN',
+    timezoneId: 'Asia/Shanghai',
+  });
   try {
     const restore = await clean.newPage();
     await restore.goto('/#/family/privacy');
@@ -176,7 +229,13 @@ test('T01 T03 T09 T10 T12 T17 T18 T21 T23 T24 T29 T30 T32 T33 T34 T36 T38 T47 �
   } finally {
     await clean.close();
   }
-  saveEvidence(info, 'T36-journey-network.json', { external, pageErrors, requestErrors, engine: browser.version(), adultPasswordLength: adultPassword.length });
+  saveEvidence(info, 'T36-journey-network.json', {
+    external,
+    pageErrors,
+    requestErrors,
+    engine: browser.version(),
+    adultPasswordLength: adultPassword.length,
+  });
   expect(pageErrors).toEqual([]);
   expect(external).toEqual([]);
   expect(requestErrors).toEqual([]);

@@ -14,11 +14,17 @@ function makeStorage() {
   const map = new Map<string, string>();
   return {
     getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
-    setItem: (k: string, v: string) => { map.set(k, v); },
-    removeItem: (k: string) => { map.delete(k); },
+    setItem: (k: string, v: string) => {
+      map.set(k, v);
+    },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
+    get length() {
+      return map.size;
+    },
     raw: map,
   };
 }
@@ -26,7 +32,10 @@ function makeStorage() {
 async function freshStore() {
   vi.stubGlobal('localStorage', makeStorage());
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
     addEventListener: () => {},
     removeEventListener: () => {},
@@ -37,18 +46,54 @@ async function freshStore() {
 }
 
 const obs = (over: Partial<Observation> = {}): Observation => ({
-  id: 'obs-A', childId: 'child-demo-01', goalId: 'goal-g01',
-  planId: 'plan-demo-01', planVersion: 1, activityCode: 'C02-A01',
-  sessionId: null, observedAt: '2026-11-18', observer: '测试',
-  scene: '家里', materials: 'm', visualSupport: 'v', adultResponse: 'a',
+  id: 'obs-A',
+  childId: 'child-demo-01',
+  goalId: 'goal-g01',
+  planId: 'plan-demo-01',
+  planVersion: 1,
+  activityCode: 'C02-A01',
+  sessionId: null,
+  observedAt: '2026-11-18',
+  observer: '测试',
+  scene: '家里',
+  materials: 'm',
+  visualSupport: 'v',
+  adultResponse: 'a',
   steps: [
-    { stepIndex: 0, stepLabel: '选好要带的物品', opportunity: 'happened', outcome: 'completed', support: 'none', supportNote: '' },
-    { stepIndex: 1, stepLabel: '把物品放进包', opportunity: 'happened', outcome: 'not-completed', support: 'verbal', supportNote: '口头提示' },
-    { stepIndex: 2, stepLabel: '一起检查是否都在', opportunity: 'unknown', outcome: 'unknown', support: null, supportNote: '' },
+    {
+      stepIndex: 0,
+      stepLabel: '选好要带的物品',
+      opportunity: 'happened',
+      outcome: 'completed',
+      support: 'none',
+      supportNote: '',
+    },
+    {
+      stepIndex: 1,
+      stepLabel: '把物品放进包',
+      opportunity: 'happened',
+      outcome: 'not-completed',
+      support: 'verbal',
+      supportNote: '口头提示',
+    },
+    {
+      stepIndex: 2,
+      stepLabel: '一起检查是否都在',
+      opportunity: 'unknown',
+      outcome: 'unknown',
+      support: null,
+      supportNote: '',
+    },
   ],
-  childExperience: 'unknown', experienceSource: 'observation',
-  childExpression: '', familyBurden: 'unknown', burdenNote: '', note: '',
-  rushed: false, conditionsKey: 'k', savedAt: new Date().toISOString(),
+  childExperience: 'unknown',
+  experienceSource: 'observation',
+  childExpression: '',
+  familyBurden: 'unknown',
+  burdenNote: '',
+  note: '',
+  rushed: false,
+  conditionsKey: 'k',
+  savedAt: new Date().toISOString(),
   ...over,
 });
 
@@ -62,8 +107,13 @@ describe('复核06-3 R3 证据快照只读报告冻结内容', () => {
       id: 'R3-v1',
       goalCode: 'G01',
       evidenceSnapshot: s.observations.map((o) => ({
-        id: o.id, goalId: o.goalId, activityCode: o.activityCode, planVersion: o.planVersion,
-        observedAt: o.observedAt, scene: o.scene, note: o.note,
+        id: o.id,
+        goalId: o.goalId,
+        activityCode: o.activityCode,
+        planVersion: o.planVersion,
+        observedAt: o.observedAt,
+        scene: o.scene,
+        note: o.note,
         steps: o.steps.map((st) => ({ ...st })),
       })),
     };
@@ -98,24 +148,42 @@ describe('复核06-3 R3 证据快照只读报告冻结内容', () => {
 describe('复核06-4 调整依据按目标/活动/版本匹配', () => {
   it('只有 G02 轮流观察时，G01 的拆小动作没有匹配证据', async () => {
     const s = await freshStore();
-    s.saveObservation(obs({
-      id: 'obs-g02', goalId: 'goal-g02', activityCode: 'C03-A02',
-      steps: [
-        { stepIndex: 0, stepLabel: '选择玩法', opportunity: 'happened', outcome: 'completed', support: 'none', supportNote: '' },
-        { stepIndex: 1, stepLabel: '本轮谁先来', opportunity: 'happened', outcome: 'completed', support: 'none', supportNote: '' },
-      ],
-    }));
+    s.saveObservation(
+      obs({
+        id: 'obs-g02',
+        goalId: 'goal-g02',
+        activityCode: 'C03-A02',
+        steps: [
+          {
+            stepIndex: 0,
+            stepLabel: '选择玩法',
+            opportunity: 'happened',
+            outcome: 'completed',
+            support: 'none',
+            supportNote: '',
+          },
+          {
+            stepIndex: 1,
+            stepLabel: '本轮谁先来',
+            opportunity: 'happened',
+            outcome: 'completed',
+            support: 'none',
+            supportNote: '',
+          },
+        ],
+      }),
+    );
 
     // 与 AdjustPreview 相同的筛选逻辑
     const RELEVANT_GOAL = 'goal-g01';
     const RELEVANT_ACTIVITY = 'C02-A01';
     const baseVersion = 1;
-    const matched = s.observations.filter((o) =>
-      o.goalId === RELEVANT_GOAL
-      && o.activityCode === RELEVANT_ACTIVITY
-      && o.planVersion === baseVersion);
+    const matched = s.observations.filter(
+      (o) =>
+        o.goalId === RELEVANT_GOAL && o.activityCode === RELEVANT_ACTIVITY && o.planVersion === baseVersion,
+    );
 
-    expect(matched.length).toBe(0);   // 不拿 G02 顶上
+    expect(matched.length).toBe(0); // 不拿 G02 顶上
   });
 
   it('同一目标同一活动但版本不同 → 也不算匹配', async () => {
@@ -126,16 +194,15 @@ describe('复核06-4 调整依据按目标/活动/版本匹配', () => {
     const RELEVANT_ACTIVITY = 'C02-A01';
     const baseVersion = 1;
 
-    const matched = s.observations.filter((o) =>
-      o.goalId === RELEVANT_GOAL
-      && o.activityCode === RELEVANT_ACTIVITY
-      && o.planVersion === baseVersion);
+    const matched = s.observations.filter(
+      (o) =>
+        o.goalId === RELEVANT_GOAL && o.activityCode === RELEVANT_ACTIVITY && o.planVersion === baseVersion,
+    );
     expect(matched.length).toBe(0);
 
-    const matchedV2 = s.observations.filter((o) =>
-      o.goalId === RELEVANT_GOAL
-      && o.activityCode === RELEVANT_ACTIVITY
-      && o.planVersion === 2);
+    const matchedV2 = s.observations.filter(
+      (o) => o.goalId === RELEVANT_GOAL && o.activityCode === RELEVANT_ACTIVITY && o.planVersion === 2,
+    );
     expect(matchedV2.length).toBe(1);
   });
 
@@ -143,8 +210,9 @@ describe('复核06-4 调整依据按目标/活动/版本匹配', () => {
     const s = await freshStore();
     s.saveObservation(obs({ id: 'obs-match', planVersion: 1 }));
 
-    const matched = s.observations.filter((o) =>
-      o.goalId === 'goal-g01' && o.activityCode === 'C02-A01' && o.planVersion === 1);
+    const matched = s.observations.filter(
+      (o) => o.goalId === 'goal-g01' && o.activityCode === 'C02-A01' && o.planVersion === 1,
+    );
     expect(matched.length).toBe(1);
   });
 });
@@ -152,7 +220,14 @@ describe('复核06-4 调整依据按目标/活动/版本匹配', () => {
 describe('复核06-2 保存校验不能被重试绕过', () => {
   it('有机会但结果未记录 → 校验不通过', () => {
     const steps: ObservationStepRecord[] = [
-      { stepIndex: 0, stepLabel: '甲', opportunity: 'happened' as const, outcome: 'unknown' as const, support: null, supportNote: '' },
+      {
+        stepIndex: 0,
+        stepLabel: '甲',
+        opportunity: 'happened' as const,
+        outcome: 'unknown' as const,
+        support: null,
+        supportNote: '',
+      },
     ];
     const invalid = steps.some((x) => x.opportunity === 'happened' && x.outcome === 'unknown');
     expect(invalid).toBe(true);
@@ -160,7 +235,14 @@ describe('复核06-2 保存校验不能被重试绕过', () => {
 
   it('多种支持未写具体方式 → 校验不通过', () => {
     const steps: ObservationStepRecord[] = [
-      { stepIndex: 0, stepLabel: '甲', opportunity: 'happened' as const, outcome: 'completed' as const, support: 'mixed' as const, supportNote: '' },
+      {
+        stepIndex: 0,
+        stepLabel: '甲',
+        opportunity: 'happened' as const,
+        outcome: 'completed' as const,
+        support: 'mixed' as const,
+        supportNote: '',
+      },
     ];
     const invalid = steps.some((x) => x.support === 'mixed' && !x.supportNote.trim());
     expect(invalid).toBe(true);
@@ -168,10 +250,18 @@ describe('复核06-2 保存校验不能被重试绕过', () => {
 
   it('校验通过后才允许写入（同一份校验供三个入口使用）', () => {
     const steps: ObservationStepRecord[] = [
-      { stepIndex: 0, stepLabel: '甲', opportunity: 'happened' as const, outcome: 'completed' as const, support: 'none' as const, supportNote: '' },
+      {
+        stepIndex: 0,
+        stepLabel: '甲',
+        opportunity: 'happened' as const,
+        outcome: 'completed' as const,
+        support: 'none' as const,
+        supportNote: '',
+      },
     ];
-    const invalid = steps.some((x) => x.opportunity === 'happened' && x.outcome === 'unknown')
-      || steps.some((x) => x.support === 'mixed' && !x.supportNote.trim());
+    const invalid =
+      steps.some((x) => x.opportunity === 'happened' && x.outcome === 'unknown') ||
+      steps.some((x) => x.support === 'mixed' && !x.supportNote.trim());
     expect(invalid).toBe(false);
   });
 });
@@ -196,17 +286,20 @@ describe('复核06追加 点点一次激活只切换一次', () => {
     // 复刻组件里的判定顺序
     let open = false;
     let suppressNextClick = false;
-    const toggle = () => { open = !open; };
+    const toggle = () => {
+      open = !open;
+    };
 
     // pointerup 短按
     toggle();
     suppressNextClick = true;
-    expect(open).toBe(true);   // 打开
+    expect(open).toBe(true); // 打开
 
     // 浏览器补发 click
-    if (suppressNextClick) { suppressNextClick = false; /* consumed */ }
-    else toggle();
-    expect(open).toBe(true);   // 仍保持打开，没有被第二次切换关掉
+    if (suppressNextClick) {
+      suppressNextClick = false; /* consumed */
+    } else toggle();
+    expect(open).toBe(true); // 仍保持打开，没有被第二次切换关掉
   });
 
   it('拖动：pointerup 不切换，click 被消费 → 面板保持关闭', () => {
@@ -215,23 +308,29 @@ describe('复核06追加 点点一次激活只切换一次', () => {
 
     // 拖动结束：不切换，只置标记
     suppressNextClick = true;
-    if (suppressNextClick) { suppressNextClick = false; }
+    if (suppressNextClick) {
+      suppressNextClick = false;
+    }
     expect(open).toBe(false);
   });
 
   it('无指针序列（键盘/辅助技术）：click 正常切换', () => {
     let open = false;
     let suppressNextClick = false;
-    const toggle = () => { open = !open; };
+    const toggle = () => {
+      open = !open;
+    };
 
     // 没有 pointerup 设置标记
-    if (suppressNextClick) { suppressNextClick = false; }
-    else toggle();
+    if (suppressNextClick) {
+      suppressNextClick = false;
+    } else toggle();
     expect(open).toBe(true);
 
     // 再来一次应关闭
-    if (suppressNextClick) { suppressNextClick = false; }
-    else toggle();
+    if (suppressNextClick) {
+      suppressNextClick = false;
+    } else toggle();
     expect(open).toBe(false);
   });
 });

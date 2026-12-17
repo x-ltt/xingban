@@ -19,7 +19,11 @@ describe('点点浮窗', () => {
   it('空间不够时会缩小到可用范围，尺寸和底部边界对齐', () => {
     const panel = placePetPanel({ x: 120, y: 116, size: 92 }, 320, 375, 72);
     expect(panel).toEqual({ x: 8, y: 8, width: 300, height: 295 });
-    expect(placePetPanel({ x: 120, y: 116, size: 92 }, 280, 375, 72))
-      .toEqual({ x: 8, y: 8, width: 264, height: 295 });
+    expect(placePetPanel({ x: 120, y: 116, size: 92 }, 280, 375, 72)).toEqual({
+      x: 8,
+      y: 8,
+      width: 264,
+      height: 295,
+    });
   });
 });

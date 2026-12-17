@@ -9,11 +9,17 @@ function makeStorage() {
   const map = new Map<string, string>();
   return {
     getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
-    setItem: (k: string, v: string) => { map.set(k, v); },
-    removeItem: (k: string) => { map.delete(k); },
+    setItem: (k: string, v: string) => {
+      map.set(k, v);
+    },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
+    get length() {
+      return map.size;
+    },
     raw: map,
   };
 }
@@ -21,7 +27,10 @@ function makeStorage() {
 async function freshStore(storage = makeStorage()) {
   vi.stubGlobal('localStorage', storage);
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
     addEventListener: () => {},
     removeEventListener: () => {},
@@ -52,9 +61,10 @@ describe('复核01-1 尺寸随视口响应式重算', () => {
   });
 
   it('大档位在 390 视口内不越界', () => {
-    const size = 104;           // large / mobile
+    const size = 104; // large / mobile
     const EDGE = 12;
-    const w = 390, h = 844;
+    const w = 390,
+      h = 844;
     const x = Math.min(Math.max(EDGE, 9999), Math.max(EDGE, w - size - EDGE));
     const y = Math.min(Math.max(EDGE, 9999), Math.max(EDGE, h - size - EDGE));
     expect(x + size).toBeLessThanOrEqual(w);
@@ -161,7 +171,7 @@ describe('复核01-4 游戏真实点点回合', () => {
     const { initialState, start, childResponds } = await import('../src/lib/turnGame');
     const g = start(initialState('sound'));
     const after = childResponds(g, '拍一下');
-    expect(after).toBe(g);          // 原样返回
+    expect(after).toBe(g); // 原样返回
     expect(after.rounds).toBe(0);
   });
 
@@ -181,28 +191,30 @@ describe('复核01-4 游戏真实点点回合', () => {
   it('拍两下会带 beats=2，用于两次动作与两次声音', async () => {
     const { initialState, start, petTurnDone, childResponds, beatsOf } = await import('../src/lib/turnGame');
     let g = start(initialState('sound'));
-    expect(beatsOf(g)).toBe(1);      // 第一动是拍一下
+    expect(beatsOf(g)).toBe(1); // 第一动是拍一下
     g = petTurnDone(g);
-    g = childResponds(g, '拍一下');  // rounds=1 → 下一个动作是拍两下
+    g = childResponds(g, '拍一下'); // rounds=1 → 下一个动作是拍两下
     expect(beatsOf(g)).toBe(2);
   });
 
   it('只有 pet-turn 且未静音时才允许播放声音', async () => {
     const { initialState, start, petTurnDone, shouldPlaySound } = await import('../src/lib/turnGame');
     let g = start(initialState('sound'));
-    expect(shouldPlaySound(g)).toBe(true);   // pet-turn
+    expect(shouldPlaySound(g)).toBe(true); // pet-turn
     g = petTurnDone(g);
-    expect(shouldPlaySound(g)).toBe(false);  // child-turn 不播
+    expect(shouldPlaySound(g)).toBe(false); // child-turn 不播
 
     const quiet = start(initialState('quiet'));
     expect(shouldPlaySound(quiet)).toBe(false);
   });
 
   it('暂停后继续仍回到一致阶段，回合不丢', async () => {
-    const { initialState, start, petTurnDone, childResponds, pause, resume } = await import('../src/lib/turnGame');
+    const { initialState, start, petTurnDone, childResponds, pause, resume } = await import(
+      '../src/lib/turnGame'
+    );
     let g = start(initialState('sound'));
     g = petTurnDone(g);
-    g = childResponds(g, '拍一下');   // → pet-turn, rounds=1
+    g = childResponds(g, '拍一下'); // → pet-turn, rounds=1
     const rounds = g.rounds;
 
     g = pause(g);
@@ -254,9 +266,16 @@ describe('复核01-6 选择与报告快照', () => {
   it('加入/移出选择不影响既有结果与旧报告', async () => {
     const { store } = await freshStore();
     store.addReport({
-      id: 'R1-old', kind: 'R1', version: 1, childId: store.child.id,
-      formedAt: '2026-11-18', dataCutoff: '2026-11-18', preparedBy: 't',
-      status: 'formed', refs: [], payload: { toolSelectionSnapshot: { tools: [] } },
+      id: 'R1-old',
+      kind: 'R1',
+      version: 1,
+      childId: store.child.id,
+      formedAt: '2026-11-18',
+      dataCutoff: '2026-11-18',
+      preparedBy: 't',
+      status: 'formed',
+      refs: [],
+      payload: { toolSelectionSnapshot: { tools: [] } },
     });
     const before = JSON.stringify(store.reports);
 

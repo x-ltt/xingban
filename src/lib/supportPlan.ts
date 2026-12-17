@@ -1,6 +1,10 @@
 import type { Assessment, AssessmentFinding, Goal } from '../data/demo';
 import { CHILD_COURSE_CARDS } from '../data/courses';
-import { FAMILY_FINDING_PREFIX, FAMILY_OBSERVATIONS, familyObservationById } from '../data/familyObservations';
+import {
+  FAMILY_FINDING_PREFIX,
+  FAMILY_OBSERVATIONS,
+  familyObservationById,
+} from '../data/familyObservations';
 
 export interface SupportGoalEdits {
   title: string;
@@ -48,11 +52,14 @@ function observedAnswers(finding: AssessmentFinding) {
   if (!finding.id.startsWith(FAMILY_FINDING_PREFIX)) return [];
   const form = familyObservationById(finding.id.slice(FAMILY_FINDING_PREFIX.length));
   if (!form) return [];
-  return finding.statement.split(/\r?\n/).map((line) => {
-    const question = form.questions.find((item) => line.startsWith(item.label + ' '));
-    const text = (question ? line.slice(question.label.length) : line).trim();
-    return { id: question?.id, option: question?.options.indexOf(text) ?? -1, text };
-  }).filter((answer) => answer.text);
+  return finding.statement
+    .split(/\r?\n/)
+    .map((line) => {
+      const question = form.questions.find((item) => line.startsWith(item.label + ' '));
+      const text = (question ? line.slice(question.label.length) : line).trim();
+      return { id: question?.id, option: question?.options.indexOf(text) ?? -1, text };
+    })
+    .filter((answer) => answer.text);
 }
 
 export function familyFindingAnswers(finding: AssessmentFinding): string[] {
@@ -72,18 +79,27 @@ const preparationSteps = {
   },
 };
 
-function planPattern(finding: AssessmentFinding, formId: string, pattern: NonNullable<ReturnType<typeof patternFor>>) {
+function planPattern(
+  finding: AssessmentFinding,
+  formId: string,
+  pattern: NonNullable<ReturnType<typeof patternFor>>,
+) {
   const answers = observedAnswers(finding);
   if (formId === 'getting-ready') {
     const steps = ['pack', 'check', 'start'];
-    const focus = steps.find((id) => answers.some((a) => a.id === id && a.option > 0 && a.option < 4))
-      ?? steps.find((id) => answers.some((a) => a.id === id));
+    const focus =
+      steps.find((id) => answers.some((a) => a.id === id && a.option > 0 && a.option < 4)) ??
+      steps.find((id) => answers.some((a) => a.id === id));
     return focus === 'start' || focus === 'check' ? { ...pattern, ...preparationSteps[focus] } : pattern;
   }
   if (formId === 'asking-for-help') {
     const ways = ['说话或用声音', '指一指或做动作', '递东西或带家长过去', '使用图卡或沟通设备'];
     const signal = ways[answers.find((a) => a.id === 'signal')?.option ?? -1];
-    if (signal) return { ...pattern, observable: '遇到难处时，孩子可以用已经熟悉的方式求助，例如' + signal + '，家长及时回应。' };
+    if (signal)
+      return {
+        ...pattern,
+        observable: '遇到难处时，孩子可以用已经熟悉的方式求助，例如' + signal + '，家长及时回应。',
+      };
   }
   return pattern;
 }
@@ -91,20 +107,35 @@ function planPattern(finding: AssessmentFinding, formId: string, pattern: NonNul
 export function assessmentGoalChoices(assessment: Assessment) {
   return FAMILY_OBSERVATIONS.flatMap((form) => {
     const pattern = patternFor(form.id);
-    const finding = assessment.findings.find((entry) => entry.id === FAMILY_FINDING_PREFIX + form.id
-      && entry.status !== 'gap' && entry.statement.trim());
+    const finding = assessment.findings.find(
+      (entry) =>
+        entry.id === FAMILY_FINDING_PREFIX + form.id && entry.status !== 'gap' && entry.statement.trim(),
+    );
     if (!pattern || !finding) return [];
     const draft = planPattern(finding, form.id, pattern);
-    return [{ form, finding, pattern: { ...draft, activities: availableActivities(draft.activities) }, answers: familyFindingAnswers(finding) }];
+    return [
+      {
+        form,
+        finding,
+        pattern: { ...draft, activities: availableActivities(draft.activities) },
+        answers: familyFindingAnswers(finding),
+      },
+    ];
   });
 }
 
 export function validSupportGoal(edits: SupportGoalEdits, activityCodes: readonly string[]) {
-  return !!edits.title.trim() && !!edits.observable.trim() && !!edits.adultResponse.trim()
-    && activityCodes.includes(edits.activityCode);
+  return (
+    !!edits.title.trim() &&
+    !!edits.observable.trim() &&
+    !!edits.adultResponse.trim() &&
+    activityCodes.includes(edits.activityCode)
+  );
 }
 
-export function goalEdits(goal: Pick<Goal, 'title' | 'observable' | 'adultResponse' | 'activityCodes' | 'wish'>): SupportGoalEdits {
+export function goalEdits(
+  goal: Pick<Goal, 'title' | 'observable' | 'adultResponse' | 'activityCodes' | 'wish'>,
+): SupportGoalEdits {
   return {
     title: goal.title,
     observable: goal.observable,
@@ -129,6 +160,9 @@ export function updatedSupportGoal(goal: Goal, edits: SupportGoalEdits): Goal {
     observable: edits.observable.trim(),
     adultResponse: edits.adultResponse.trim(),
     wish: edits.wish.trim(),
-    activityCodes: [edits.activityCode, ...goal.activityCodes.slice(1).filter((code) => code !== edits.activityCode)],
+    activityCodes: [
+      edits.activityCode,
+      ...goal.activityCodes.slice(1).filter((code) => code !== edits.activityCode),
+    ],
   };
 }

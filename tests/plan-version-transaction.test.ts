@@ -21,11 +21,17 @@ function makeStorage(opts: { failWrites?: boolean } = {}) {
       }
       map.set(k, v);
     },
-    removeItem: (k: string) => { map.delete(k); },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
-    setFail(v: boolean) { fail = v; },
+    get length() {
+      return map.size;
+    },
+    setFail(v: boolean) {
+      fail = v;
+    },
     raw: map,
   };
 }
@@ -33,7 +39,10 @@ function makeStorage(opts: { failWrites?: boolean } = {}) {
 async function freshStore(storage = makeStorage()) {
   vi.stubGlobal('localStorage', storage);
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
   });
   const { useDemo } = await import('../src/stores/demo');
@@ -46,12 +55,14 @@ const splitAdj = (over: Partial<PlanAdjustment> = {}): PlanAdjustment => ({
   fromPlanVersion: 1,
   toPlanVersion: 0,
   rationale: '把放物步骤拆小',
-  changes: [{
-    action: 'split-packing-step',
-    what: '把放进包拆小',
-    detail: '拆成四步',
-    evidence: '第 2 步常停在半途',
-  }],
+  changes: [
+    {
+      action: 'split-packing-step',
+      what: '把放进包拆小',
+      detail: '拆成四步',
+      evidence: '第 2 步常停在半途',
+    },
+  ],
   basedOnReportId: '（测试用）',
   appliedAt: new Date().toISOString(),
   applied: false,
@@ -75,16 +86,18 @@ const report = (over: Partial<ReportSnapshot> = {}): ReportSnapshot => ({
 const assessmentPlanInput = (assessmentVersion: number, planVersion = 1) => ({
   assessmentVersion,
   planVersion,
-  goals: [{
-    findingId: 'family-getting-ready',
-    edits: {
-      title: '早晨一起装书包',
-      observable: '孩子看实物卡，把水壶放进包。',
-      adultResponse: '先给孩子看水壶，等一会儿再问。',
-      wish: '早晨少一些来回提醒。',
-      activityCode: 'C02-A01',
+  goals: [
+    {
+      findingId: 'family-getting-ready',
+      edits: {
+        title: '早晨一起装书包',
+        observable: '孩子看实物卡，把水壶放进包。',
+        adultResponse: '先给孩子看水壶，等一会儿再问。',
+        wish: '早晨少一些来回提醒。',
+        activityCode: 'C02-A01',
+      },
     },
-  }],
+  ],
 });
 
 describe('从家庭观察制定和调整计划', () => {
@@ -103,7 +116,9 @@ describe('从家庭观察制定和调整计划', () => {
     expect(store.completeFamilyObservation('getting-ready', { pack: 0 })).toBe(true);
     const { store: reopened } = await freshStore(storage);
     expect(reopened.plan.assessmentBasis?.findings[0].statement).toContain('大人说一步，孩子做一步');
-    expect(reopened.assessment.findings.find((entry) => entry.id === 'family-getting-ready')?.statement).toContain('自己能放好');
+    expect(
+      reopened.assessment.findings.find((entry) => entry.id === 'family-getting-ready')?.statement,
+    ).toContain('自己能放好');
   });
 
   it('依据实际观察到的步骤和表达方式生成可编辑的草稿', async () => {
@@ -113,7 +128,9 @@ describe('从家庭观察制定和调整计划', () => {
     store.completeFamilyObservation('asking-for-help', { signal: 3 });
     const choices = assessmentGoalChoices(store.assessment);
     expect(choices.find((choice) => choice.form.id === 'getting-ready')?.pattern.title).toContain('检查');
-    expect(choices.find((choice) => choice.form.id === 'asking-for-help')?.pattern.observable).toContain('使用图卡或沟通设备');
+    expect(choices.find((choice) => choice.form.id === 'asking-for-help')?.pattern.observable).toContain(
+      '使用图卡或沟通设备',
+    );
   });
 
   it('资料更新或写入失败时保留原计划', async () => {
@@ -186,15 +203,19 @@ describe('R09 计划版本与步骤联动', () => {
   it('非拆分动作不改变步骤', async () => {
     const { store } = await freshStore();
     const before = [...store.plan.packingSteps];
-    store.applyAdjustment(splitAdj({
-      id: 'adj-freq',
-      changes: [{
-        action: 'reduce-frequency',
-        what: '把这一步拆小（文案含拆字）',
-        detail: '减频次',
-        evidence: '测试',
-      }],
-    }));
+    store.applyAdjustment(
+      splitAdj({
+        id: 'adj-freq',
+        changes: [
+          {
+            action: 'reduce-frequency',
+            what: '把这一步拆小（文案含拆字）',
+            detail: '减频次',
+            evidence: '测试',
+          },
+        ],
+      }),
+    );
     expect(store.plan.packingSteps).toEqual(before);
   });
 });

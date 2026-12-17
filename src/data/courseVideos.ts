@@ -5,7 +5,7 @@ export const COURSE_VIDEO_TOPICS = [
   { id: 'feelings', label: '情绪与感受' },
 ] as const;
 
-export type CourseVideoTopic = typeof COURSE_VIDEO_TOPICS[number]['id'];
+export type CourseVideoTopic = (typeof COURSE_VIDEO_TOPICS)[number]['id'];
 
 interface CourseVideo {
   id: string;

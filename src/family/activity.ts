@@ -7,7 +7,7 @@ export function islandLink(path: string) {
   if (activity === 'story' || activity === 'builder') query.story = parts[3];
   else query.game = activity === 'activity' ? 'play' : activity;
   const options = new URLSearchParams(search);
-  for (const key of ['scene','mode','echo']) {
+  for (const key of ['scene', 'mode', 'echo']) {
     const value = options.get(key);
     if (value && /^[a-z-]+$/.test(value)) query[key] = value;
   }

@@ -10,11 +10,17 @@ function makeStorage() {
   const map = new Map<string, string>();
   return {
     getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
-    setItem: (k: string, v: string) => { map.set(k, v); },
-    removeItem: (k: string) => { map.delete(k); },
+    setItem: (k: string, v: string) => {
+      map.set(k, v);
+    },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
+    get length() {
+      return map.size;
+    },
     raw: map,
   };
 }
@@ -22,7 +28,10 @@ function makeStorage() {
 async function freshStore() {
   vi.stubGlobal('localStorage', makeStorage());
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
   });
   const { useDemo } = await import('../src/stores/demo');
@@ -35,10 +44,14 @@ const adj = (over: Partial<PlanAdjustment> = {}): PlanAdjustment => ({
   fromPlanVersion: 1,
   toPlanVersion: 0,
   rationale: '测试',
-  changes: [{
-    action: 'split-packing-step',
-    what: '把放进包拆小', detail: '四步', evidence: '测试依据',
-  }],
+  changes: [
+    {
+      action: 'split-packing-step',
+      what: '把放进包拆小',
+      detail: '四步',
+      evidence: '测试依据',
+    },
+  ],
   basedOnReportId: '（无已保存依据）',
   appliedAt: new Date().toISOString(),
   applied: false,
@@ -46,16 +59,38 @@ const adj = (over: Partial<PlanAdjustment> = {}): PlanAdjustment => ({
 });
 
 const obs = (over: Partial<Observation> = {}): Observation => ({
-  id: 'obs-1', childId: 'child-demo-01', goalId: 'goal-g02',
-  planId: 'plan-demo-01', planVersion: 1, activityCode: 'C03-A02',
-  sessionId: null, observedAt: '2026-11-17', observer: '测试',
-  scene: '家里', materials: 'm', visualSupport: 'v', adultResponse: 'a',
+  id: 'obs-1',
+  childId: 'child-demo-01',
+  goalId: 'goal-g02',
+  planId: 'plan-demo-01',
+  planVersion: 1,
+  activityCode: 'C03-A02',
+  sessionId: null,
+  observedAt: '2026-11-17',
+  observer: '测试',
+  scene: '家里',
+  materials: 'm',
+  visualSupport: 'v',
+  adultResponse: 'a',
   steps: [
-    { stepIndex: 0, stepLabel: '选择玩法（声音或安静）', opportunity: 'happened', outcome: 'completed', support: 'none', supportNote: '' },
+    {
+      stepIndex: 0,
+      stepLabel: '选择玩法（声音或安静）',
+      opportunity: 'happened',
+      outcome: 'completed',
+      support: 'none',
+      supportNote: '',
+    },
   ],
-  childExperience: 'unknown', experienceSource: 'observation',
-  childExpression: '', familyBurden: 'unknown', burdenNote: '', note: '',
-  rushed: false, conditionsKey: 'k', savedAt: new Date().toISOString(),
+  childExperience: 'unknown',
+  experienceSource: 'observation',
+  childExpression: '',
+  familyBurden: 'unknown',
+  burdenNote: '',
+  note: '',
+  rushed: false,
+  conditionsKey: 'k',
+  savedAt: new Date().toISOString(),
   ...over,
 });
 
@@ -144,7 +179,7 @@ describe('R17 打印辅助函数', () => {
   it('展开与恢复 details 状态', async () => {
     const { openAllDetails, restoreDetails } = await import('../src/lib/printPrep');
     // 用最小替身模拟 details
-    const mk = (open: boolean) => ({ open, isConnected: true } as unknown as HTMLDetailsElement);
+    const mk = (open: boolean) => ({ open, isConnected: true }) as unknown as HTMLDetailsElement;
     const d1 = mk(false);
     const d2 = mk(true);
     const root = {
@@ -156,7 +191,7 @@ describe('R17 打印辅助函数', () => {
     expect(d2.open).toBe(true);
 
     restoreDetails();
-    expect(d1.open).toBe(false);   // 原本折叠的恢复折叠
-    expect(d2.open).toBe(true);    // 原本展开的保持展开
+    expect(d1.open).toBe(false); // 原本折叠的恢复折叠
+    expect(d2.open).toBe(true); // 原本展开的保持展开
   });
 });

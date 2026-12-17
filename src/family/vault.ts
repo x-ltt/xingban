@@ -10,7 +10,8 @@ type Mutation = (next: FamilyData) => void;
 export function persistenceMessage(error: unknown) {
   if (error instanceof DOMException) {
     if (error.name === 'QuotaExceededError') return '本机空间不足，未保存。草稿仍在，可以腾出空间后重试。';
-    if (error.name === 'SecurityError' || error.name === 'NotAllowedError') return '浏览器拒绝访问本机资料，未保存。草稿仍在。';
+    if (error.name === 'SecurityError' || error.name === 'NotAllowedError')
+      return '浏览器拒绝访问本机资料，未保存。草稿仍在。';
     return '写入中止，未保存。草稿仍在，可以重试。';
   }
   return error instanceof Error ? error.message : '操作未完成，草稿仍在。';
@@ -75,9 +76,14 @@ export function useVault(repository: Repository = createRepository()) {
     if (document.hidden && status.value === 'open') lock();
   }
 
-  function onPageHide() { lock(); }
+  function onPageHide() {
+    lock();
+  }
   function onPageShow(event: PageTransitionEvent) {
-    if (event.persisted) { lock(); void refresh(); }
+    if (event.persisted) {
+      lock();
+      void refresh();
+    }
   }
 
   onMounted(() => {
@@ -106,8 +112,11 @@ export function useVault(repository: Repository = createRepository()) {
   async function run<T>(job: (epoch: number) => Promise<T>) {
     if (busy.value) throw new Error('上一项操作还在处理，请稍等。');
     busy.value = true;
-    try { return await job(generation.value); }
-    finally { busy.value = false; }
+    try {
+      return await job(generation.value);
+    } finally {
+      busy.value = false;
+    }
   }
 
   function assertActive(epoch: number) {
@@ -115,10 +124,14 @@ export function useVault(repository: Repository = createRepository()) {
   }
 
   async function unlock(passphrase: string) {
-    return run(async epoch => {
+    return run(async (epoch) => {
       const envelope = await repository.read();
       assertActive(epoch);
-      if (!envelope) { current = null; status.value = 'empty'; throw new Error('这台设备还没有家庭资料。'); }
+      if (!envelope) {
+        current = null;
+        status.value = 'empty';
+        throw new Error('这台设备还没有家庭资料。');
+      }
       const candidate = await deriveVaultKey(passphrase, envelope.salt);
       const parsed = parseFamily(await unseal(candidate, envelope));
       assertActive(epoch);
@@ -130,7 +143,13 @@ export function useVault(repository: Repository = createRepository()) {
     });
   }
 
-  async function commit(next: FamilyData, activeKey: VaultKey, revision: string | null, epoch: number, repair = false) {
+  async function commit(
+    next: FamilyData,
+    activeKey: VaultKey,
+    revision: string | null,
+    epoch: number,
+    repair = false,
+  ) {
     const validated = parseFamily(next);
     const envelope = await seal(activeKey, 'vault', validated);
     assertActive(epoch);
@@ -147,7 +166,7 @@ export function useVault(repository: Repository = createRepository()) {
   }
 
   async function create(passphrase: string, change: Mutation = () => {}, restored?: FamilyData) {
-    return run(async epoch => {
+    return run(async (epoch) => {
       const repair = status.value === 'unavailable' && damaged.value && Boolean(restored);
       if (status.value !== 'empty' && !repair) throw new Error('这台设备已有资料，请解锁后再操作。');
       const candidate = await deriveVaultKey(passphrase);
@@ -158,7 +177,7 @@ export function useVault(repository: Repository = createRepository()) {
   }
 
   async function save(change: Mutation) {
-    return run(async epoch => {
+    return run(async (epoch) => {
       if (!key || !current || !data.value) throw new Error('请先解锁家庭资料。');
       const next = cloneData(data.value);
       change(next);
@@ -167,7 +186,7 @@ export function useVault(repository: Repository = createRepository()) {
   }
 
   async function backup(passphrase: string) {
-    return run(async epoch => {
+    return run(async (epoch) => {
       if (!data.value) throw new Error('请先解锁家庭资料。');
       const family = data.value;
       const backupKey = await deriveVaultKey(passphrase);
@@ -178,12 +197,16 @@ export function useVault(repository: Repository = createRepository()) {
   }
 
   async function previewImport(file: File, passphrase: string): Promise<ImportPreview> {
-    return run(async epoch => {
-      if (status.value === 'locked' || status.value === 'loading') throw new Error('请先解锁或等待读取本机资料。');
+    return run(async (epoch) => {
+      if (status.value === 'locked' || status.value === 'loading')
+        throw new Error('请先解锁或等待读取本机资料。');
       if (file.size > 24_010_000) throw new Error('备份文件超过本机支持的大小。');
       let raw: unknown;
-      try { raw = JSON.parse(await file.text()); }
-      catch { throw new Error('备份文件不完整，无法读取。原有资料未改动。'); }
+      try {
+        raw = JSON.parse(await file.text());
+      } catch {
+        throw new Error('备份文件不完整，无法读取。原有资料未改动。');
+      }
       const envelope = readEnvelope(raw, 'backup');
       const backupKey = await deriveVaultKey(passphrase, envelope.salt);
       const family = parseFamily(await unseal(backupKey, envelope));
@@ -193,7 +216,7 @@ export function useVault(repository: Repository = createRepository()) {
   }
 
   async function clear(passphrase: string) {
-    return run(async epoch => {
+    return run(async (epoch) => {
       if (!data.value || !current) throw new Error('请先解锁家庭资料。');
       const envelope = current;
       await unseal(await deriveVaultKey(passphrase, envelope.salt), envelope);
@@ -208,23 +231,36 @@ export function useVault(repository: Repository = createRepository()) {
   // Ephemeral only. The caller keeps ciphertext in memory until the adult returns.
   async function wrapDraft(payload: unknown) {
     if (!key || !data.value) throw new Error('家庭资料已锁定。');
-    const epoch=generation.value;
-    const encrypted=await seal(key,'vault',{familyId:data.value.familyId,payload});
+    const epoch = generation.value;
+    const encrypted = await seal(key, 'vault', { familyId: data.value.familyId, payload });
     assertActive(epoch);
     return encrypted;
   }
-  async function unwrapDraft<T>(encrypted:Envelope) {
+  async function unwrapDraft<T>(encrypted: Envelope) {
     if (!key || !data.value) throw new Error('请先解锁家庭资料。');
-    const epoch=generation.value;
-    const draft=await unseal(key,encrypted) as {familyId:string;payload:T};
+    const epoch = generation.value;
+    const draft = (await unseal(key, encrypted)) as { familyId: string; payload: T };
     assertActive(epoch);
-    if (draft.familyId!==data.value.familyId) throw new Error('草稿来自另一个家庭。');
+    if (draft.familyId !== data.value.familyId) throw new Error('草稿来自另一个家庭。');
     return draft.payload;
   }
   return {
-    wrapDraft, unwrapDraft,
-    data, status, busy, problem, generation, damaged,
+    wrapDraft,
+    unwrapDraft,
+    data,
+    status,
+    busy,
+    problem,
+    generation,
+    damaged,
     isOpen: computed(() => status.value === 'open' && data.value !== null),
-    refresh, lock, unlock, create, save, backup, previewImport, clear,
+    refresh,
+    lock,
+    unlock,
+    create,
+    save,
+    backup,
+    previewImport,
+    clear,
   };
 }

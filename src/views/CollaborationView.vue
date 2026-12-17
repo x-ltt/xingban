@@ -8,17 +8,27 @@ const store = useDemo();
 const plan = computed(() => store.plan);
 const goals = computed(() => plan.value.goals);
 const selectedId = ref('');
-const selectedGoal = computed(() => goals.value.find((goal) => goal.id === selectedId.value)
-  ?? goals.value.find((goal) => goal.state === 'active')
-  ?? goals.value[0]);
+const selectedGoal = computed(
+  () =>
+    goals.value.find((goal) => goal.id === selectedId.value) ??
+    goals.value.find((goal) => goal.state === 'active') ??
+    goals.value[0],
+);
 const latestObservation = computed(() => {
   const goal = selectedGoal.value;
   if (!goal) return;
 
-  return store.observationsForGoal(goal.id)
-    .filter((observation) => observation.childId === store.child.id
-      && observation.planId === plan.value.planId && observation.planVersion === plan.value.version)
-    .sort((a, b) => b.observedAt.localeCompare(a.observedAt) || (b.savedAt ?? '').localeCompare(a.savedAt ?? ''))[0];
+  return store
+    .observationsForGoal(goal.id)
+    .filter(
+      (observation) =>
+        observation.childId === store.child.id &&
+        observation.planId === plan.value.planId &&
+        observation.planVersion === plan.value.version,
+    )
+    .sort(
+      (a, b) => b.observedAt.localeCompare(a.observedAt) || (b.savedAt ?? '').localeCompare(a.savedAt ?? ''),
+    )[0];
 });
 </script>
 
@@ -29,7 +39,7 @@ const latestObservation = computed(() => {
         <h1>家校社协作</h1>
         <p>从一个支持目标开始，商量在不同地方怎么帮孩子。</p>
       </div>
-      <img src="/knowledge/scene-teacher.webp" alt="" width="1448" height="1086">
+      <img src="/knowledge/scene-teacher.webp" alt="" width="1448" height="1086" />
     </header>
 
     <div class="collab-board">
@@ -43,13 +53,18 @@ const latestObservation = computed(() => {
         <div v-if="goals.length" class="collab-goals" role="radiogroup" aria-labelledby="collab-goals-title">
           <label v-for="goal in goals" :key="goal.id" class="collab-goal" data-pet-avoid>
             <input
-              type="radio" name="collab-goal" :value="goal.id"
-              :checked="selectedGoal?.id === goal.id" @change="selectedId = goal.id"
-            >
+              type="radio"
+              name="collab-goal"
+              :value="goal.id"
+              :checked="selectedGoal?.id === goal.id"
+              @change="selectedId = goal.id"
+            />
             <span>
               <span class="collab-goal-title">
                 <strong>{{ goal.title }}</strong>
-                <span v-if="goal.state !== 'active'" class="collab-goal-state">{{ goal.state === 'paused' ? '暂停中' : '已结束' }}</span>
+                <span v-if="goal.state !== 'active'" class="collab-goal-state">{{
+                  goal.state === 'paused' ? '暂停中' : '已结束'
+                }}</span>
               </span>
               <span v-if="goal.observable" class="collab-goal-detail">{{ goal.observable }}</span>
             </span>
@@ -70,7 +85,13 @@ const latestObservation = computed(() => {
             <span class="collab-scene-icon"><Icon name="home" :size="19" /></span>
             <div>
               <h3>家庭 · 计划里的做法</h3>
-              <p aria-live="polite">{{ selectedGoal?.adultResponse || selectedGoal?.supports || '从孩子熟悉的小事开始，记下当时哪种帮助用得上。' }}</p>
+              <p aria-live="polite">
+                {{
+                  selectedGoal?.adultResponse ||
+                  selectedGoal?.supports ||
+                  '从孩子熟悉的小事开始，记下当时哪种帮助用得上。'
+                }}
+              </p>
             </div>
           </li>
           <li class="collab-scene scene-school">
@@ -101,7 +122,9 @@ const latestObservation = computed(() => {
         </div>
         <div v-if="selectedGoal" class="collab-example">
           <h3>开口示例</h3>
-          <blockquote>您好，想跟您聊聊孩子的「{{ selectedGoal.title }}」这个目标。能一起选个合适的场合试一次吗？</blockquote>
+          <blockquote>
+            您好，想跟您聊聊孩子的「{{ selectedGoal.title }}」这个目标。能一起选个合适的场合试一次吗？
+          </blockquote>
         </div>
         <p v-else class="collab-help">选好目标后，可以带着家里做过的一次尝试，和老师或活动伙伴约个时间聊。</p>
         <details v-if="store.collabMembers.length" class="collab-examples">
@@ -132,7 +155,10 @@ const latestObservation = computed(() => {
           <div v-if="latestObservation">
             <dt>最近一次观察</dt>
             <dd>
-              <RouterLink :to="{ name: 'record-detail', params: { id: latestObservation.id } }" data-pet-avoid>
+              <RouterLink
+                :to="{ name: 'record-detail', params: { id: latestObservation.id } }"
+                data-pet-avoid
+              >
                 <time :datetime="latestObservation.observedAt">{{ latestObservation.observedAt }}</time>
                 <span v-if="latestObservation.scene"> · {{ latestObservation.scene }}</span>
               </RouterLink>
@@ -164,8 +190,15 @@ const latestObservation = computed(() => {
   border-radius: var(--r-md);
   background: var(--primary-tint);
 }
-.collab-intro h1 { font-size: clamp(23px, 2.3vw, 30px); }
-.collab-intro p { margin: 4px 0 0; color: var(--fg-soft); font-size: var(--fs-sm); line-height: 1.5; }
+.collab-intro h1 {
+  font-size: clamp(23px, 2.3vw, 30px);
+}
+.collab-intro p {
+  margin: 4px 0 0;
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
 .collab-intro img {
   display: block;
   width: 100%;
@@ -176,7 +209,7 @@ const latestObservation = computed(() => {
 }
 .collab-board {
   display: grid;
-  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
   align-items: start;
   gap: var(--sp-4);
 }
@@ -196,8 +229,11 @@ const latestObservation = computed(() => {
   gap: 4px 12px;
   margin-bottom: var(--sp-2);
 }
-.collab-section h2 { font-size: clamp(20px, 2.05vw, 24px); }
-.collab-link, .collab-report {
+.collab-section h2 {
+  font-size: clamp(20px, 2.05vw, 24px);
+}
+.collab-link,
+.collab-report {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -208,8 +244,12 @@ const latestObservation = computed(() => {
   font-size: var(--fs-sm);
   font-weight: 650;
 }
-.collab-link svg, .collab-report svg { flex: none; }
-.collab-goals, .collab-scenes {
+.collab-link svg,
+.collab-report svg {
+  flex: none;
+}
+.collab-goals,
+.collab-scenes {
   display: grid;
   gap: var(--sp-2);
 }
@@ -223,18 +263,37 @@ const latestObservation = computed(() => {
   border-radius: var(--r-sm);
   cursor: pointer;
 }
-.collab-goal:hover { background: var(--bg-sunk); }
-.collab-goal:has(input:checked) { border-color: var(--primary-line); background: var(--primary-tint); }
-.collab-goal:focus-within { outline: 2px solid var(--primary-line); outline-offset: 2px; }
+.collab-goal:hover {
+  background: var(--bg-sunk);
+}
+.collab-goal:has(input:checked) {
+  border-color: var(--primary-line);
+  background: var(--primary-tint);
+}
+.collab-goal:focus-within {
+  outline: 2px solid var(--primary-line);
+  outline-offset: 2px;
+}
 .collab-goal input {
   inline-size: 17px;
   block-size: 17px;
   margin: 4px 0 0;
   accent-color: var(--primary);
 }
-.collab-goal-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; line-height: 1.4; }
-.collab-goal-state, .collab-status { color: var(--fg-soft); font-size: var(--fs-xs); }
-.collab-goal-detail, .collab-help {
+.collab-goal-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  line-height: 1.4;
+}
+.collab-goal-state,
+.collab-status {
+  color: var(--fg-soft);
+  font-size: var(--fs-xs);
+}
+.collab-goal-detail,
+.collab-help {
   display: block;
   margin-top: 4px;
   color: var(--fg-soft);
@@ -242,7 +301,11 @@ const latestObservation = computed(() => {
   font-weight: 400;
   line-height: 1.55;
 }
-.collab-scenes { margin: 0; padding: 0; list-style: none; }
+.collab-scenes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .collab-scene {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -251,9 +314,15 @@ const latestObservation = computed(() => {
   padding: var(--density-row, 10px) var(--sp-3);
   border-radius: var(--r-sm);
 }
-.scene-family { background: var(--primary-tint); }
-.scene-school { background: color-mix(in srgb, var(--accent) 58%, var(--card)); }
-.scene-community { background: color-mix(in srgb, var(--info-tint) 70%, var(--card)); }
+.scene-family {
+  background: var(--primary-tint);
+}
+.scene-school {
+  background: color-mix(in srgb, var(--accent) 58%, var(--card));
+}
+.scene-community {
+  background: color-mix(in srgb, var(--info-tint) 70%, var(--card));
+}
 .collab-scene-icon {
   display: grid;
   place-items: center;
@@ -263,8 +332,16 @@ const latestObservation = computed(() => {
   background: var(--card);
   color: var(--primary-strong);
 }
-.collab-scene h3, .collab-example h3 { font-size: var(--fs-body); }
-.collab-scene p { margin: 3px 0 0; color: var(--fg-soft); font-size: var(--fs-sm); line-height: 1.55; }
+.collab-scene h3,
+.collab-example h3 {
+  font-size: var(--fs-body);
+}
+.collab-scene p {
+  margin: 3px 0 0;
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
 .collab-observe-note {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -276,17 +353,32 @@ const latestObservation = computed(() => {
   font-size: var(--fs-sm);
   line-height: 1.5;
 }
-.collab-observe-note svg { margin-top: 2px; color: var(--primary); }
-.collab-observe-note strong { margin-inline-end: 6px; color: var(--primary-strong); }
-.collab-invite { background: color-mix(in srgb, var(--accent) 32%, var(--card)); }
+.collab-observe-note svg {
+  margin-top: 2px;
+  color: var(--primary);
+}
+.collab-observe-note strong {
+  margin-inline-end: 6px;
+  color: var(--primary-strong);
+}
+.collab-invite {
+  background: color-mix(in srgb, var(--accent) 32%, var(--card));
+}
 .collab-example {
   margin-top: var(--sp-3);
   padding: var(--sp-3);
   border-radius: var(--r-sm);
   background: var(--card);
 }
-.collab-example blockquote { margin: 4px 0 0; color: var(--fg-soft); font-size: var(--fs-sm); line-height: 1.6; }
-.collab-examples { margin-top: var(--sp-2); }
+.collab-example blockquote {
+  margin: 4px 0 0;
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.collab-examples {
+  margin-top: var(--sp-2);
+}
 .collab-examples summary {
   min-height: 44px;
   padding-block: 10px;
@@ -295,8 +387,17 @@ const latestObservation = computed(() => {
   font-weight: 650;
   cursor: pointer;
 }
-.collab-examples summary:focus-visible { outline: 2px solid var(--primary-line); outline-offset: 2px; }
-.collab-examples ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.collab-examples summary:focus-visible {
+  outline: 2px solid var(--primary-line);
+  outline-offset: 2px;
+}
+.collab-examples ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .collab-examples li {
   display: grid;
   gap: 2px;
@@ -304,9 +405,15 @@ const latestObservation = computed(() => {
   border-top: 1px solid var(--border);
   font-size: var(--fs-sm);
 }
-.collab-examples li span { color: var(--fg-soft); }
-.collab-share { background: color-mix(in srgb, var(--primary-tint) 44%, var(--card)); }
-.collab-scope { margin: var(--sp-2) 0 var(--sp-3); }
+.collab-examples li span {
+  color: var(--fg-soft);
+}
+.collab-share {
+  background: color-mix(in srgb, var(--primary-tint) 44%, var(--card));
+}
+.collab-scope {
+  margin: var(--sp-2) 0 var(--sp-3);
+}
 .collab-scope > div {
   display: grid;
   grid-template-columns: minmax(5em, max-content) minmax(0, 1fr);
@@ -316,17 +423,38 @@ const latestObservation = computed(() => {
   font-size: var(--fs-sm);
   line-height: 1.5;
 }
-.collab-scope dt { font-weight: 650; color: var(--primary-strong); }
-.collab-scope dd { margin: 0; color: var(--fg-soft); }
-.collab-scope dd a { text-decoration: underline; text-underline-offset: 3px; }
+.collab-scope dt {
+  font-weight: 650;
+  color: var(--primary-strong);
+}
+.collab-scope dd {
+  margin: 0;
+  color: var(--fg-soft);
+}
+.collab-scope dd a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 @container collaboration (max-width: 760px) {
-  .collab-board { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .collab-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
 }
 @container collaboration (max-width: 410px) {
-  .collab-intro { margin-bottom: var(--sp-3); padding-inline: var(--sp-3); }
-  .collab-intro img { height: 70px; }
-  .collab-section-head { align-items: baseline; }
-  .collab-scope > div { grid-template-columns: minmax(0, 1fr); }
+  .collab-intro {
+    margin-bottom: var(--sp-3);
+    padding-inline: var(--sp-3);
+  }
+  .collab-intro img {
+    height: 70px;
+  }
+  .collab-section-head {
+    align-items: baseline;
+  }
+  .collab-scope > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

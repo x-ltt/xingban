@@ -50,11 +50,11 @@
 
 在项目目录使用 Node.js 24 和 npm。
 
-~~~powershell
+```powershell
 npm ci
 npm run build
 npm run start
-~~~
+```
 
 - [家庭入口](http://127.0.0.1:5178/#/family)。初次打开即为空白家庭，可先制卡与出示。保存私密资料时再设置成人口令。
 - [合成演示](http://127.0.0.1:5178/#/demo)。保留原 SERA·星伴的示例档案、课程、量表、报告、游戏、家长支持、科普和本机讨论。请填写合成内容。
@@ -62,9 +62,9 @@ npm run start
 
 Windows 兼容入口是“打开星伴.ps1”。端口被占用时，可运行下面的命令。脚本使用正式包。主机名、端口或浏览器资料不同，使用各自的本地存储，可通过加密备份迁移。
 
-~~~powershell
+```powershell
 ./打开星伴.ps1 -Port 5182
-~~~
+```
 
 编辑源码时运行 npm run dev，打开 [开发入口](http://127.0.0.1:5179/#/family)。开发端口与正式离线包隔离。沿用原工程文件监听策略，改动后重启开发服务。
 
@@ -79,7 +79,7 @@ Windows 兼容入口是“打开星伴.ps1”。端口被占用时，可运行�
 
 ## 验证
 
-~~~powershell
+```powershell
 npx playwright install --only-shell chromium
 npx playwright install webkit
 npm test
@@ -90,6 +90,6 @@ npm run test:notes
 npm run test:scene
 npm run test:e2e
 npm run verify
-~~~
+```
 
 verify 串行执行全部检查。浏览器测试使用正式包、独立浏览器资料及合成内容，演示讨论目录使用临时目录。运行报告写入本地 docs/acceptance/evidence 目录。公开仓库只保留复验所需的合成数据、测试脚本和验收摘要。真机、真人使用耗时和长期家庭效果仍待验证。

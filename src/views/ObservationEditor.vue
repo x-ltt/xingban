@@ -19,10 +19,18 @@ import { useDemo } from '../stores/demo';
 import { petObservationDraft } from '../lib/petObservationDraft';
 import { cardByCode, CHILD_COURSE_CARDS } from '../data/courses';
 import {
-  SUPPORT_LABEL, OUTCOME_LABEL, EXPERIENCE_LABEL, isCompleted, isIndependentComplete,
-  type ChildExperience, type ExperienceSource,
-  type Observation, type ObservationStepRecord, type OpportunityState,
-  type StepOutcome, type SupportLevel,
+  SUPPORT_LABEL,
+  OUTCOME_LABEL,
+  EXPERIENCE_LABEL,
+  isCompleted,
+  isIndependentComplete,
+  type ChildExperience,
+  type ExperienceSource,
+  type Observation,
+  type ObservationStepRecord,
+  type OpportunityState,
+  type StepOutcome,
+  type SupportLevel,
 } from '../data/demo';
 import { conditionsKeyOf, unknownFieldsOf } from '../lib/charts';
 import { localDay } from '../family/dates';
@@ -118,7 +126,7 @@ const effectiveVersion = computed<number | null>(() => {
 
 const planForSteps = computed(() => {
   const v = effectiveVersion.value;
-  return v === null ? store.plan : (store.planForVersion(v) || null);
+  return v === null ? store.plan : store.planForVersion(v) || null;
 });
 
 /**
@@ -289,7 +297,13 @@ watch(existing, (v) => {
 
 // 路由参数变化：编辑页之间切换，或新建页换了 query
 watch(
-  () => [route.params.id, route.query.goalId, route.query.activity, route.query.planVersion, route.query.session],
+  () => [
+    route.params.id,
+    route.query.goalId,
+    route.query.activity,
+    route.query.planVersion,
+    route.query.session,
+  ],
   () => {
     dirty.value = false;
     leaveConfirm.value = false;
@@ -323,33 +337,61 @@ watch(selectedActivity, (now, before) => {
 
 // 表单改动 → dirty（hydrate 期间不标）
 watch(
-  [observedAt, observer, scene, materials, visualSupport, adultResponse, rushed,
-    childExpression, experience, experienceSource, familyBurden, burdenNote, note, steps],
-  () => { if (!hydrating.value) dirty.value = true; },
+  [
+    observedAt,
+    observer,
+    scene,
+    materials,
+    visualSupport,
+    adultResponse,
+    rushed,
+    childExpression,
+    experience,
+    experienceSource,
+    familyBurden,
+    burdenNote,
+    note,
+    steps,
+  ],
+  () => {
+    if (!hydrating.value) dirty.value = true;
+  },
   { deep: true, flush: 'post' },
 );
 
-watch(petObservationDraft, (draft) => {
-  if (!draft || route.name !== 'record-new') return;
-  petObservationDraft.value = null;
-  void nextTick(() => {
-    if (route.name !== 'record-new') return;
-    const existingNote = note.value.trim();
-    if (existingNote !== draft.note && !existingNote.endsWith('\n\n' + draft.note)) {
-      note.value = existingNote ? existingNote + '\n\n' + draft.note : draft.note;
-    }
-    dirty.value = true;
-    if (moreDetails.value) moreDetails.value.open = true;
-    document.getElementById('note')?.focus();
-  });
-}, { immediate: true, flush: 'post' });
+watch(
+  petObservationDraft,
+  (draft) => {
+    if (!draft || route.name !== 'record-new') return;
+    petObservationDraft.value = null;
+    void nextTick(() => {
+      if (route.name !== 'record-new') return;
+      const existingNote = note.value.trim();
+      if (existingNote !== draft.note && !existingNote.endsWith('\n\n' + draft.note)) {
+        note.value = existingNote ? existingNote + '\n\n' + draft.note : draft.note;
+      }
+      dirty.value = true;
+      if (moreDetails.value) moreDetails.value.open = true;
+      document.getElementById('note')?.focus();
+    });
+  },
+  { immediate: true, flush: 'post' },
+);
 
-watch(saveError, (error) => {
-  if (error) saveErrorMessage.value?.focus();
-}, { flush: 'post' });
-watch(leaveConfirm, (confirm) => {
-  if (confirm) leaveMessage.value?.focus();
-}, { flush: 'post' });
+watch(
+  saveError,
+  (error) => {
+    if (error) saveErrorMessage.value?.focus();
+  },
+  { flush: 'post' },
+);
+watch(
+  leaveConfirm,
+  (confirm) => {
+    if (confirm) leaveMessage.value?.focus();
+  },
+  { flush: 'post' },
+);
 
 // ---------------------------------------------------------------------------
 // 5. 离开保护
@@ -386,8 +428,14 @@ function navigateToPending() {
   pendingTarget.value = null;
   leaveConfirm.value = false;
   allowLeave.value = true;
-  if (target) router.push(target).catch(() => { /* 重复导航忽略 */ });
-  else router.push(CANCEL_TARGET).catch(() => { /* ignore */ });
+  if (target)
+    router.push(target).catch(() => {
+      /* 重复导航忽略 */
+    });
+  else
+    router.push(CANCEL_TARGET).catch(() => {
+      /* ignore */
+    });
 }
 
 /** 留下继续编辑：取消这次导航，目标作废 */
@@ -423,7 +471,9 @@ function onCancel() {
     return;
   }
   allowLeave.value = true;
-  router.push(CANCEL_TARGET).catch(() => { /* ignore */ });
+  router.push(CANCEL_TARGET).catch(() => {
+    /* ignore */
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -448,17 +498,25 @@ function setSupport(i: number, v: SupportLevel) {
 
 const completedCount = computed(() => steps.value.filter((s) => isCompleted(s)).length);
 const independentCount = computed(() => steps.value.filter((s) => isIndependentComplete(s)).length);
-const notCompletedCount = computed(() => steps.value.filter((s) => s.opportunity === 'happened' && s.outcome === 'not-completed').length);
-const pausedCount = computed(() => steps.value.filter((s) => s.opportunity === 'happened' && s.outcome === 'paused').length);
-const happenedNoOutcome = computed(() => steps.value.filter((s) => s.opportunity === 'happened' && s.outcome === 'unknown').length);
-const noOpportunityCount = computed(() => steps.value.filter((s) => s.opportunity === 'no-opportunity').length);
+const notCompletedCount = computed(
+  () => steps.value.filter((s) => s.opportunity === 'happened' && s.outcome === 'not-completed').length,
+);
+const pausedCount = computed(
+  () => steps.value.filter((s) => s.opportunity === 'happened' && s.outcome === 'paused').length,
+);
+const happenedNoOutcome = computed(
+  () => steps.value.filter((s) => s.opportunity === 'happened' && s.outcome === 'unknown').length,
+);
+const noOpportunityCount = computed(
+  () => steps.value.filter((s) => s.opportunity === 'no-opportunity').length,
+);
 const unknownCount = computed(() => steps.value.filter((s) => s.opportunity === 'unknown').length);
 
-const mixedMissing = computed(() =>
-  steps.value.some((s) => s.support === 'mixed' && !s.supportNote.trim()));
+const mixedMissing = computed(() => steps.value.some((s) => s.support === 'mixed' && !s.supportNote.trim()));
 
 const outcomeMissing = computed(() =>
-  steps.value.some((s) => s.opportunity === 'happened' && s.outcome === 'unknown'));
+  steps.value.some((s) => s.opportunity === 'happened' && s.outcome === 'unknown'),
+);
 
 const saveVersion = computed(() => effectiveVersion.value ?? store.currentPlanVersion);
 
@@ -474,7 +532,8 @@ const conditionsKey = computed(() =>
     rushed: rushed.value,
     stepsVersion: (observeKind.value === 'packing'
       ? packingStepsOf(effectiveVersion.value)
-      : steps.value.map((s) => s.stepLabel)).join('>'),
+      : steps.value.map((s) => s.stepLabel)
+    ).join('>'),
   }),
 );
 
@@ -558,16 +617,21 @@ function submitObservation(opts: { navigate?: boolean; notice?: string } = {}): 
   }
 
   dirty.value = false;
-  savedNotice.value = notice || ('已保存这一条观察（' + obs.observedAt + '）。');
-  setTimeout(() => { savedNotice.value = ''; }, 3600);
+  savedNotice.value = notice || '已保存这一条观察（' + obs.observedAt + '）。';
+  setTimeout(() => {
+    savedNotice.value = '';
+  }, 3600);
 
   // 只有普通保存路径才就地跳到记录地址；
   // 保存后离开时不在这里导航，避免与调用方的 push 竞态（复核 06 · 1）。
   if (navigate && !existing.value) {
-    const destination = route.query.returnTo === 'family-plan'
-      ? { name: 'family-plan', query: { goalId: obs.goalId, planVersion: String(obs.planVersion) } }
-      : '/records/' + obs.id;
-    router.replace(destination).catch(() => { /* ignore */ });
+    const destination =
+      route.query.returnTo === 'family-plan'
+        ? { name: 'family-plan', query: { goalId: obs.goalId, planVersion: String(obs.planVersion) } }
+        : '/records/' + obs.id;
+    router.replace(destination).catch(() => {
+      /* ignore */
+    });
   }
   return true;
 }
@@ -648,7 +712,8 @@ function exportDraft() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = '童屿同行-演示观察草稿-未保存-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '') + '.json';
+  a.download =
+    '童屿同行-演示观察草稿-未保存-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '') + '.json';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -657,286 +722,449 @@ function exportDraft() {
 </script>
 
 <template>
-<div class="page-head">
-  <BackButton @click="onCancel">回生活记录</BackButton>
-  <h1>{{ existing ? '编辑观察记录' : '记一次生活观察' }}</h1>
-</div>
-
-<div v-if="existing && dirty" class="alert warn">
-  <strong>有未保存的修改。</strong>
-</div>
-<div v-else-if="existing" class="alert ok">
-  上次保存于 {{ existing.savedAt.slice(0, 16).replace('T', ' ') }}。
-</div>
-<p v-if="savedNotice" class="alert ok" role="status">{{ savedNotice }}</p>
-
-<!-- 只有"给了但无效"才是错误；未指定由下方选择解决 -->
-<div v-if="contextError" class="alert danger">
-  <strong>这条观察的来源无法确认。</strong>
-  <p class="small" style="margin:4px 0 0">{{ contextError }}</p>
-  <div class="row" style="margin-top:8px">
-    <RouterLink to="/courses" class="btn small" style="text-decoration:none">去课程库</RouterLink>
-    <RouterLink to="/plan" class="btn small" style="text-decoration:none">去支持计划</RouterLink>
+  <div class="page-head">
+    <BackButton @click="onCancel">回生活记录</BackButton>
+    <h1>{{ existing ? '编辑观察记录' : '记一次生活观察' }}</h1>
   </div>
-</div>
 
-<!-- 离开确认：三条路径语义一致 -->
-<div v-if="leaveConfirm" ref="leaveMessage" class="alert warn observation-message" tabindex="-1">
-  <strong>这条观察还有未保存的修改。</strong>
-  <p class="small" style="margin:4px 0 0">
-    保存成功后会回到原来的位置；保存失败会留在本页并显示原因，不会丢掉你填的内容。
-  </p>
-  <div class="row" style="margin-top:8px">
-    <button type="button" class="primary small" @click="saveThenLeave">保存后再离开</button>
-    <button type="button" class="small" @click="leaveDiscard">放弃修改并离开</button>
-    <button type="button" class="small" @click="stayHere">留在这页</button>
+  <div v-if="existing && dirty" class="alert warn">
+    <strong>有未保存的修改。</strong>
   </div>
-</div>
-
-<div v-if="saveError" ref="saveErrorMessage" class="alert danger observation-message" tabindex="-1" role="alert">
-  <strong>这次没有保存成功，你的输入还在本页。</strong>
-  <p class="small" style="margin:4px 0 0">{{ saveError }}</p>
-  <div class="row" style="margin-top:8px">
-    <button type="button" class="small" @click="retrySaveCurrentForm">重试保存</button>
-    <button type="button" class="small" @click="exportDraft">导出当前草稿</button>
+  <div v-else-if="existing" class="alert ok">
+    上次保存于 {{ existing.savedAt.slice(0, 16).replace('T', ' ') }}。
   </div>
-  <p class="small" style="margin:6px 0 0">
-    保存成功后，这条观察才会进入回顾和调整。
-  </p>
-</div>
+  <p v-if="savedNotice" class="alert ok" role="status">{{ savedNotice }}</p>
 
-<Panel title="选择目标与活动">
-  <div class="field-row">
-    <div class="field">
-      <label for="goal">关联目标</label>
-      <select id="goal" v-model="selectedGoalId" :disabled="!!existing">
-        <option value="" disabled>请选择这条观察属于哪个目标</option>
-        <option v-for="g in goals" :key="g.id" :value="g.id">{{ g.code }} · {{ g.title }}</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="activity">这次观察的活动</label>
-      <select id="activity" v-model="selectedActivity" :disabled="!!existing">
-        <option value="" disabled>请选择活动</option>
-        <option v-for="a in activityOptions" :key="a.code" :value="a.code">{{ a.title }}（{{ a.code }}）</option>
-        <optgroup v-if="otherActivities.length" label="其他可观察活动">
-          <option v-for="a in otherActivities" :key="'o-' + a.code" :value="a.code">{{ a.title }}（{{ a.code }}）</option>
-        </optgroup>
-      </select>
-    </div>
-    <div class="field">
-      <label for="date">观察日期</label>
-      <input id="date" type="date" v-model="observedAt">
-    </div>
-    <div class="field">
-      <label for="observer">记录人</label>
-      <input id="observer" type="text" v-model="observer">
+  <!-- 只有"给了但无效"才是错误；未指定由下方选择解决 -->
+  <div v-if="contextError" class="alert danger">
+    <strong>这条观察的来源无法确认。</strong>
+    <p class="small" style="margin: 4px 0 0">{{ contextError }}</p>
+    <div class="row" style="margin-top: 8px">
+      <RouterLink to="/courses" class="btn small" style="text-decoration: none">去课程库</RouterLink>
+      <RouterLink to="/plan" class="btn small" style="text-decoration: none">去支持计划</RouterLink>
     </div>
   </div>
-  <p v-if="planForSteps || sessionId" class="hint">
-    <span v-if="planForSteps">关联计划 V{{ planForSteps.version }}</span>
-    <span v-if="sessionId"> · 来自活动会话，下面只记录实际观察。</span>
-  </p>
-</Panel>
 
-<Panel title="当时的场景与支持" description="记得多少填多少，留空的条件会在回顾时标为未知。">
-  <div v-if="prefilled" class="alert warn" style="margin-bottom:12px">
-    当前条件是<strong>演示预填</strong>，不是你实际记录的内容。请按真实情况修改。
-    <div class="row" style="margin-top:8px">
-      <button type="button" class="small" @click="clearPrefill">清空为未知</button>
+  <!-- 离开确认：三条路径语义一致 -->
+  <div v-if="leaveConfirm" ref="leaveMessage" class="alert warn observation-message" tabindex="-1">
+    <strong>这条观察还有未保存的修改。</strong>
+    <p class="small" style="margin: 4px 0 0">
+      保存成功后会回到原来的位置；保存失败会留在本页并显示原因，不会丢掉你填的内容。
+    </p>
+    <div class="row" style="margin-top: 8px">
+      <button type="button" class="primary small" @click="saveThenLeave">保存后再离开</button>
+      <button type="button" class="small" @click="leaveDiscard">放弃修改并离开</button>
+      <button type="button" class="small" @click="stayHere">留在这页</button>
     </div>
   </div>
-  <div class="field-row">
-    <div class="field">
-      <label for="scene">场景</label>
-      <input id="scene" type="text" v-model="scene" placeholder="例如：家里 / 早晨出门">
+
+  <div
+    v-if="saveError"
+    ref="saveErrorMessage"
+    class="alert danger observation-message"
+    tabindex="-1"
+    role="alert"
+  >
+    <strong>这次没有保存成功，你的输入还在本页。</strong>
+    <p class="small" style="margin: 4px 0 0">{{ saveError }}</p>
+    <div class="row" style="margin-top: 8px">
+      <button type="button" class="small" @click="retrySaveCurrentForm">重试保存</button>
+      <button type="button" class="small" @click="exportDraft">导出当前草稿</button>
     </div>
-    <div class="field">
-      <label for="materials">材料</label>
-      <input id="materials" type="text" v-model="materials" placeholder="这次实际用了什么">
-    </div>
-    <div class="field">
-      <label for="visual">视觉支持</label>
-      <input id="visual" type="text" v-model="visualSupport" placeholder="这次实际提供了什么">
-    </div>
+    <p class="small" style="margin: 6px 0 0">保存成功后，这条观察才会进入回顾和调整。</p>
   </div>
-  <div class="field-row">
-    <div class="field">
-      <label for="adult">成人当时怎样回应</label>
-      <input id="adult" type="text" v-model="adultResponse" placeholder="例如：收到图卡后 5 秒内停止要求">
-    </div>
-    <div class="field">
-      <label>成人当时是否赶时间</label>
-      <div class="chip-row">
-        <button type="button" class="chip" :aria-pressed="rushed === null" @click="rushed = null">未知</button>
-        <button type="button" class="chip" :aria-pressed="rushed === false" @click="rushed = false">不赶时间</button>
-        <button type="button" class="chip" :aria-pressed="rushed === true" @click="rushed = true">赶时间</button>
+
+  <Panel title="选择目标与活动">
+    <div class="field-row">
+      <div class="field">
+        <label for="goal">关联目标</label>
+        <select id="goal" v-model="selectedGoalId" :disabled="!!existing">
+          <option value="" disabled>请选择这条观察属于哪个目标</option>
+          <option v-for="g in goals" :key="g.id" :value="g.id">{{ g.code }} · {{ g.title }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="activity">这次观察的活动</label>
+        <select id="activity" v-model="selectedActivity" :disabled="!!existing">
+          <option value="" disabled>请选择活动</option>
+          <option v-for="a in activityOptions" :key="a.code" :value="a.code">
+            {{ a.title }}（{{ a.code }}）
+          </option>
+          <optgroup v-if="otherActivities.length" label="其他可观察活动">
+            <option v-for="a in otherActivities" :key="'o-' + a.code" :value="a.code">
+              {{ a.title }}（{{ a.code }}）
+            </option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">观察日期</label>
+        <input id="date" type="date" v-model="observedAt" />
+      </div>
+      <div class="field">
+        <label for="observer">记录人</label>
+        <input id="observer" type="text" v-model="observer" />
       </div>
     </div>
-  </div>
-  <button v-if="!prefilled && unknownConditions.length" type="button" class="ghost small" @click="fillDemoPrefill">填入演示示例</button>
-</Panel>
+    <p v-if="planForSteps || sessionId" class="hint">
+      <span v-if="planForSteps">关联计划 V{{ planForSteps.version }}</span>
+      <span v-if="sessionId"> · 来自活动会话，下面只记录实际观察。</span>
+    </p>
+  </Panel>
 
-<Panel title="每一步实际发生了什么" description="记下有没有机会尝试、做到哪里，以及用上了什么帮助。">
-  <p v-if="!steps.length" class="alert info">
-    选好目标和活动后，这里会显示对应的步骤。
-  </p>
-  <ul v-else class="step-list">
-    <li v-for="(s, i) in steps" :key="s.stepIndex + '-' + s.stepLabel">
-      <div class="step-head">
-        <strong>第 {{ s.stepIndex + 1 }} 步 · {{ s.stepLabel }}</strong>
-        <span v-if="s.opportunity === 'unknown'" class="badge">未观察</span>
-        <span v-else-if="s.opportunity === 'no-opportunity'" class="badge warn">没发生机会</span>
-        <span v-else-if="isIndependentComplete(s)" class="badge ok">完成 · 无额外提示</span>
-        <span v-else-if="isCompleted(s)" class="badge info">完成 · 有支持</span>
-        <span v-else-if="s.outcome === 'not-completed'" class="badge gap">没做完</span>
-        <span v-else-if="s.outcome === 'paused'" class="badge warn">中途暂停</span>
-        <span v-else class="badge warn">有机会 · 结果未记录</span>
+  <Panel title="当时的场景与支持" description="记得多少填多少，留空的条件会在回顾时标为未知。">
+    <div v-if="prefilled" class="alert warn" style="margin-bottom: 12px">
+      当前条件是<strong>演示预填</strong>，不是你实际记录的内容。请按真实情况修改。
+      <div class="row" style="margin-top: 8px">
+        <button type="button" class="small" @click="clearPrefill">清空为未知</button>
       </div>
-
-      <div class="sub-block">
-        <span class="sub-label">① 这次机会发生了吗</span>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="scene">场景</label>
+        <input id="scene" type="text" v-model="scene" placeholder="例如：家里 / 早晨出门" />
+      </div>
+      <div class="field">
+        <label for="materials">材料</label>
+        <input id="materials" type="text" v-model="materials" placeholder="这次实际用了什么" />
+      </div>
+      <div class="field">
+        <label for="visual">视觉支持</label>
+        <input id="visual" type="text" v-model="visualSupport" placeholder="这次实际提供了什么" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="adult">成人当时怎样回应</label>
+        <input id="adult" type="text" v-model="adultResponse" placeholder="例如：收到图卡后 5 秒内停止要求" />
+      </div>
+      <div class="field">
+        <label>成人当时是否赶时间</label>
         <div class="chip-row">
-          <button type="button" class="chip" :aria-pressed="s.opportunity === 'unknown'" @click="setOpportunity(i, 'unknown')">未观察</button>
-          <button type="button" class="chip" :aria-pressed="s.opportunity === 'no-opportunity'" @click="setOpportunity(i, 'no-opportunity')">没发生这个机会</button>
-          <button type="button" class="chip" :aria-pressed="s.opportunity === 'happened'" @click="setOpportunity(i, 'happened')">发生了</button>
+          <button type="button" class="chip" :aria-pressed="rushed === null" @click="rushed = null">
+            未知
+          </button>
+          <button type="button" class="chip" :aria-pressed="rushed === false" @click="rushed = false">
+            不赶时间
+          </button>
+          <button type="button" class="chip" :aria-pressed="rushed === true" @click="rushed = true">
+            赶时间
+          </button>
         </div>
       </div>
+    </div>
+    <button
+      v-if="!prefilled && unknownConditions.length"
+      type="button"
+      class="ghost small"
+      @click="fillDemoPrefill"
+    >
+      填入演示示例
+    </button>
+  </Panel>
 
-      <template v-if="s.opportunity === 'happened'">
+  <Panel title="每一步实际发生了什么" description="记下有没有机会尝试、做到哪里，以及用上了什么帮助。">
+    <p v-if="!steps.length" class="alert info">选好目标和活动后，这里会显示对应的步骤。</p>
+    <ul v-else class="step-list">
+      <li v-for="(s, i) in steps" :key="s.stepIndex + '-' + s.stepLabel">
+        <div class="step-head">
+          <strong>第 {{ s.stepIndex + 1 }} 步 · {{ s.stepLabel }}</strong>
+          <span v-if="s.opportunity === 'unknown'" class="badge">未观察</span>
+          <span v-else-if="s.opportunity === 'no-opportunity'" class="badge warn">没发生机会</span>
+          <span v-else-if="isIndependentComplete(s)" class="badge ok">完成 · 无额外提示</span>
+          <span v-else-if="isCompleted(s)" class="badge info">完成 · 有支持</span>
+          <span v-else-if="s.outcome === 'not-completed'" class="badge gap">没做完</span>
+          <span v-else-if="s.outcome === 'paused'" class="badge warn">中途暂停</span>
+          <span v-else class="badge warn">有机会 · 结果未记录</span>
+        </div>
+
         <div class="sub-block">
-          <span class="sub-label">② 这一步的结果</span>
+          <span class="sub-label">① 这次机会发生了吗</span>
           <div class="chip-row">
             <button
-              v-for="(label, key) in OUTCOME_LABEL"
+              type="button"
+              class="chip"
+              :aria-pressed="s.opportunity === 'unknown'"
+              @click="setOpportunity(i, 'unknown')"
+            >
+              未观察
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="s.opportunity === 'no-opportunity'"
+              @click="setOpportunity(i, 'no-opportunity')"
+            >
+              没发生这个机会
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="s.opportunity === 'happened'"
+              @click="setOpportunity(i, 'happened')"
+            >
+              发生了
+            </button>
+          </div>
+        </div>
+
+        <template v-if="s.opportunity === 'happened'">
+          <div class="sub-block">
+            <span class="sub-label">② 这一步的结果</span>
+            <div class="chip-row">
+              <button
+                v-for="(label, key) in OUTCOME_LABEL"
+                :key="key"
+                type="button"
+                class="chip"
+                :aria-pressed="s.outcome === key"
+                @click="setOutcome(i, key as StepOutcome)"
+              >
+                {{ label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <span class="sub-label">③ 实际得到的帮助</span>
+            <div class="chip-row">
+              <button
+                v-for="(label, key) in SUPPORT_LABEL"
+                :key="key"
+                type="button"
+                class="chip small"
+                :aria-pressed="s.support === key"
+                @click="setSupport(i, key as SupportLevel)"
+              >
+                {{ label }}
+              </button>
+            </div>
+            <div v-if="s.support === 'mixed'" class="field" style="margin-top: 8px">
+              <label :for="'note-' + i">请补充具体是哪些支持组合（必填）</label>
+              <input
+                :id="'note-' + i"
+                type="text"
+                v-model="s.supportNote"
+                placeholder="例如：口头提示 + 手势指照片"
+              />
+            </div>
+          </div>
+        </template>
+      </li>
+    </ul>
+
+    <details v-if="steps.length" class="observation-summary">
+      <summary>本次汇总 · 明确完成 {{ completedCount }} 步</summary>
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="k">明确完成</div>
+          <div class="v">{{ completedCount }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">其中无额外提示</div>
+          <div class="v">{{ independentCount }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">有机会但没做完</div>
+          <div class="v">{{ notCompletedCount }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">中途暂停</div>
+          <div class="v">{{ pausedCount }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">机会出现但未记录结果</div>
+          <div class="v">{{ happenedNoOutcome }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">没发生机会</div>
+          <div class="v">{{ noOpportunityCount }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">未观察</div>
+          <div class="v">{{ unknownCount }}</div>
+        </div>
+      </div>
+    </details>
+  </Panel>
+
+  <details ref="moreDetails" class="panel observation-extra">
+    <summary data-pet-avoid>补充孩子体验、家庭负担或备注（选填）</summary>
+    <section class="observation-extra-section">
+      <h2>孩子表达与体验</h2>
+      <div class="field">
+        <label for="expr">孩子表达（原话或方式）</label>
+        <textarea
+          id="expr"
+          v-model="childExpression"
+          placeholder="例如：递了「停一下」卡；或说「不要了」；或没有表达"
+        ></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>孩子体验</label>
+          <div class="chip-row">
+            <button
+              v-for="(label, key) in EXPERIENCE_LABEL"
               :key="key"
               type="button"
               class="chip"
-              :aria-pressed="s.outcome === key"
-              @click="setOutcome(i, key as StepOutcome)"
-            >{{ label }}</button>
+              :aria-pressed="experience === key"
+              @click="experience = key as ChildExperience"
+            >
+              {{ label }}
+            </button>
           </div>
         </div>
-
-        <div class="sub-block">
-          <span class="sub-label">③ 实际得到的帮助</span>
+        <div class="field">
+          <label>体验来源</label>
           <div class="chip-row">
             <button
-              v-for="(label, key) in SUPPORT_LABEL"
-              :key="key"
               type="button"
-              class="chip small"
-              :aria-pressed="s.support === key"
-              @click="setSupport(i, key as SupportLevel)"
-            >{{ label }}</button>
-          </div>
-          <div v-if="s.support === 'mixed'" class="field" style="margin-top:8px">
-            <label :for="'note-' + i">请补充具体是哪些支持组合（必填）</label>
-            <input :id="'note-' + i" type="text" v-model="s.supportNote" placeholder="例如：口头提示 + 手势指照片">
+              class="chip"
+              :aria-pressed="experienceSource === 'child'"
+              @click="experienceSource = 'child'"
+            >
+              孩子自己说
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="experienceSource === 'adult'"
+              @click="experienceSource = 'adult'"
+            >
+              成人转述
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="experienceSource === 'observation'"
+              @click="experienceSource = 'observation'"
+            >
+              观察推测
+            </button>
           </div>
         </div>
-      </template>
-    </li>
-  </ul>
+      </div>
+    </section>
 
-  <details v-if="steps.length" class="observation-summary">
-    <summary>本次汇总 · 明确完成 {{ completedCount }} 步</summary>
-    <div class="stat-strip">
-    <div class="stat"><div class="k">明确完成</div><div class="v">{{ completedCount }}</div></div>
-    <div class="stat"><div class="k">其中无额外提示</div><div class="v">{{ independentCount }}</div></div>
-    <div class="stat"><div class="k">有机会但没做完</div><div class="v">{{ notCompletedCount }}</div></div>
-    <div class="stat"><div class="k">中途暂停</div><div class="v">{{ pausedCount }}</div></div>
-    <div class="stat"><div class="k">机会出现但未记录结果</div><div class="v">{{ happenedNoOutcome }}</div></div>
-    <div class="stat"><div class="k">没发生机会</div><div class="v">{{ noOpportunityCount }}</div></div>
-    <div class="stat"><div class="k">未观察</div><div class="v">{{ unknownCount }}</div></div>
-    </div>
+    <section class="observation-extra-section">
+      <h2>家庭负担与备注</h2>
+      <div class="field-row">
+        <div class="field">
+          <label>这次的家庭负担</label>
+          <div class="chip-row">
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="familyBurden === 'unknown'"
+              @click="familyBurden = 'unknown'"
+            >
+              未评估
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="familyBurden === 'none'"
+              @click="familyBurden = 'none'"
+            >
+              没有额外负担
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="familyBurden === 'light'"
+              @click="familyBurden = 'light'"
+            >
+              有一点
+            </button>
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="familyBurden === 'heavy'"
+              @click="familyBurden = 'heavy'"
+            >
+              负担明显
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="burden">负担说明</label>
+        <input id="burden" type="text" v-model="burdenNote" placeholder="例如：准备和记录共花了约 15 分钟" />
+      </div>
+      <div class="field">
+        <label for="note">其他备注</label>
+        <textarea id="note" v-model="note"></textarea>
+      </div>
+    </section>
   </details>
-</Panel>
 
-<details ref="moreDetails" class="panel observation-extra">
-  <summary data-pet-avoid>补充孩子体验、家庭负担或备注（选填）</summary>
-  <section class="observation-extra-section">
-  <h2>孩子表达与体验</h2>
-  <div class="field">
-    <label for="expr">孩子表达（原话或方式）</label>
-    <textarea id="expr" v-model="childExpression" placeholder="例如：递了「停一下」卡；或说「不要了」；或没有表达"></textarea>
-  </div>
-  <div class="field-row">
-    <div class="field">
-      <label>孩子体验</label>
-      <div class="chip-row">
-        <button
-          v-for="(label, key) in EXPERIENCE_LABEL"
-          :key="key"
-          type="button"
-          class="chip"
-          :aria-pressed="experience === key"
-          @click="experience = key as ChildExperience"
-        >{{ label }}</button>
-      </div>
+  <footer class="observation-actions no-print">
+    <div class="observation-action-buttons">
+      <button type="button" class="primary" :disabled="!canSave" data-pet-avoid @click="save">
+        保存这条观察
+      </button>
+      <button type="button" class="ghost" data-pet-avoid @click="onCancel">取消</button>
     </div>
-    <div class="field">
-      <label>体验来源</label>
-      <div class="chip-row">
-        <button type="button" class="chip" :aria-pressed="experienceSource === 'child'" @click="experienceSource = 'child'">孩子自己说</button>
-        <button type="button" class="chip" :aria-pressed="experienceSource === 'adult'" @click="experienceSource = 'adult'">成人转述</button>
-        <button type="button" class="chip" :aria-pressed="experienceSource === 'observation'" @click="experienceSource = 'observation'">观察推测</button>
-      </div>
-    </div>
-  </div>
-  </section>
-
-  <section class="observation-extra-section">
-  <h2>家庭负担与备注</h2>
-  <div class="field-row">
-    <div class="field">
-      <label>这次的家庭负担</label>
-      <div class="chip-row">
-        <button type="button" class="chip" :aria-pressed="familyBurden === 'unknown'" @click="familyBurden = 'unknown'">未评估</button>
-        <button type="button" class="chip" :aria-pressed="familyBurden === 'none'" @click="familyBurden = 'none'">没有额外负担</button>
-        <button type="button" class="chip" :aria-pressed="familyBurden === 'light'" @click="familyBurden = 'light'">有一点</button>
-        <button type="button" class="chip" :aria-pressed="familyBurden === 'heavy'" @click="familyBurden = 'heavy'">负担明显</button>
-      </div>
-    </div>
-  </div>
-  <div class="field">
-    <label for="burden">负担说明</label>
-    <input id="burden" type="text" v-model="burdenNote" placeholder="例如：准备和记录共花了约 15 分钟">
-  </div>
-  <div class="field">
-    <label for="note">其他备注</label>
-    <textarea id="note" v-model="note"></textarea>
-  </div>
-  </section>
-</details>
-
-<footer class="observation-actions no-print">
-  <div class="observation-action-buttons">
-    <button type="button" class="primary" :disabled="!canSave" data-pet-avoid @click="save">保存这条观察</button>
-    <button type="button" class="ghost" data-pet-avoid @click="onCancel">取消</button>
-  </div>
-  <p v-if="!canSave" class="observation-action-hint">{{ validationMessage() }}</p>
-</footer>
+    <p v-if="!canSave" class="observation-action-hint">{{ validationMessage() }}</p>
+  </footer>
 </template>
 
 <style scoped>
-.step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
-.step-list > li { border: 1px solid var(--border); border-radius: var(--r-sm); padding: var(--sp-3); }
-.step-head { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
-.sub-block { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
-.sub-label { display: block; font-size: var(--fs-xs); color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-.observation-summary { margin-top: var(--sp-3); }
-.observation-summary summary, .observation-extra > summary {
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.step-list > li {
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-3);
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.sub-block {
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.sub-label {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.observation-summary {
+  margin-top: var(--sp-3);
+}
+.observation-summary summary,
+.observation-extra > summary {
   min-height: 44px;
   padding-block: var(--sp-2);
   color: var(--primary-strong);
   font-weight: 600;
   cursor: pointer;
 }
-.observation-extra-section { padding-top: var(--sp-4); }
-.observation-extra-section + .observation-extra-section { border-top: 1px solid var(--border); }
-.observation-extra-section h2 { margin-bottom: var(--sp-3); }
-.observation-message { scroll-margin-top: 112px; }
+.observation-extra-section {
+  padding-top: var(--sp-4);
+}
+.observation-extra-section + .observation-extra-section {
+  border-top: 1px solid var(--border);
+}
+.observation-extra-section h2 {
+  margin-bottom: var(--sp-3);
+}
+.observation-message {
+  scroll-margin-top: 112px;
+}
 .observation-actions {
   display: flex;
   flex-wrap: wrap;
@@ -946,11 +1174,27 @@ function exportDraft() {
   padding-top: 10px;
   border-top: 1px solid var(--border);
 }
-.observation-action-buttons { display: flex; align-items: center; gap: 5px; }
-.observation-action-buttons button { min-height: 38px; padding: 6px 11px; }
-.observation-action-hint { flex: 1 1 180px; margin: 0; color: var(--muted); font-size: var(--fs-xs); }
+.observation-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.observation-action-buttons button {
+  min-height: 38px;
+  padding: 6px 11px;
+}
+.observation-action-hint {
+  flex: 1 1 180px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
 @media (max-width: 600px) {
-  .observation-action-buttons button { min-height: 44px; }
-  .observation-action-hint { flex-basis: 100%; }
+  .observation-action-buttons button {
+    min-height: 44px;
+  }
+  .observation-action-hint {
+    flex-basis: 100%;
+  }
 }
 </style>

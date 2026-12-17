@@ -32,12 +32,12 @@ Linux 上缺少系统依赖时可使用 `npx playwright install --with-deps chro
 
 ## 如何复验
 
-| 检查 | 命令 |
-| --- | --- |
-| 逻辑与类型 | `npm test`、`npm run typecheck` |
+| 检查           | 命令                                                                             |
+| -------------- | -------------------------------------------------------------------------------- |
+| 逻辑与类型     | `npm test`、`npm run typecheck`                                                  |
 | 生产资源及算法 | `npm run build`、`npm run test:eval`、`npm run test:notes`、`npm run test:scene` |
-| 横屏专项 | 构建后运行 `npx playwright test e2e/landscape.spec.ts` |
-| 完整复验 | `npm run verify` |
+| 横屏专项       | 构建后运行 `npx playwright test e2e/landscape.spec.ts`                           |
+| 完整复验       | `npm run verify`                                                                 |
 
 算法回放对源码和产物执行摘要校验。遇到差异先找出具体变化，保留失败结果。若确实修改算法，另立版本、重新冻结和独立评测。不要覆盖旧协议、改答案或仅更新哈希来消除报错。
 

@@ -4,11 +4,21 @@ import { emptyTown, type TownState } from '../data/town';
 
 function newSession() {
   const town = reactive(emptyTown());
-  const prefs = reactive({ reduceMotion: document.documentElement.classList.contains('reduce-motion'), volume: .5, sound: false });
+  const prefs = reactive({
+    reduceMotion: document.documentElement.classList.contains('reduce-motion'),
+    volume: 0.5,
+    sound: false,
+  });
   return {
-    prefs, town,
-    setPref(_key: 'sound', value: boolean) { prefs.sound = value; },
-    saveTown(patch: Partial<TownState>) { Object.assign(town, patch); return true; },
+    prefs,
+    town,
+    setPref(_key: 'sound', value: boolean) {
+      prefs.sound = value;
+    },
+    saveTown(patch: Partial<TownState>) {
+      Object.assign(town, patch);
+      return true;
+    },
   };
 }
 const key: InjectionKey<ReturnType<typeof newSession>> = Symbol('island');

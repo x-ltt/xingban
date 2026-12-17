@@ -14,9 +14,17 @@ export const workbench = [
   { name: 'more', label: '更多与设置', short: '更多', icon: 'gear' },
 ];
 export const phoneTabs = ['today', 'methods', 'records', 'more'];
-export const sections = [...workbench.map(item => item.name), 'child', 'quick', 'review', 'paper', 'legacy','studio'];
+export const sections = [
+  ...workbench.map((item) => item.name),
+  'child',
+  'quick',
+  'review',
+  'paper',
+  'legacy',
+  'studio',
+];
 export function currentNav(section: string, mobile = false) {
   if (section === 'quick' || section === 'review') return 'records';
   if (mobile && section === 'card') return 'today';
-  return (mobile && !phoneTabs.includes(section)) || ['legacy','paper'].includes(section) ? 'more' : section;
+  return (mobile && !phoneTabs.includes(section)) || ['legacy', 'paper'].includes(section) ? 'more' : section;
 }

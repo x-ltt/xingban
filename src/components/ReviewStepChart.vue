@@ -24,24 +24,31 @@ type Cell = {
 const captionId = useId();
 const notesId = useId();
 const visits = computed(() => {
-  const dates = props.records.map(record => record.observedAt.slice(0, 10));
+  const dates = props.records.map((record) => record.observedAt.slice(0, 10));
   return props.records.map((record, index) => ({
     ...record,
-    ordinal: dates.filter(date => date === dates[index]).length > 1
-      ? (index === 0 ? 1 : props.totalCount - props.records.length + index + 1)
-      : null,
+    ordinal:
+      dates.filter((date) => date === dates[index]).length > 1
+        ? index === 0
+          ? 1
+          : props.totalCount - props.records.length + index + 1
+        : null,
   }));
 });
 const notes = computed(() => {
   const support = visits.value[0]?.visualSupport;
-  const sharedChecklist = support?.includes('同一张') && support.includes('照片清单')
-    && !/[没未不无]/.test(support)
-    && visits.value.every(record => record.visualSupport === support);
+  const sharedChecklist =
+    support?.includes('同一张') &&
+    support.includes('照片清单') &&
+    !/[没未不无]/.test(support) &&
+    visits.value.every((record) => record.visualSupport === support);
   return [
     sharedChecklist && '每次都备有同一张照片清单。',
     !props.comparable && '图中逐次呈现当时的支持。',
     props.totalCount > visits.value.length && `共 ${props.totalCount} 次，图中展示第 1 次和最近 2 次。`,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 });
 
 const methods = {
@@ -62,13 +69,16 @@ function dateLabel(value: string, compact = false) {
 }
 
 function noteDescribes(note: string, pattern: RegExp): boolean {
-  return note.split(/[，。；;！!]/).some(clause => !/(?:没|未|不曾|不用|不需要|无需)/.test(clause) && pattern.test(clause));
+  return note
+    .split(/[，。；;！!]/)
+    .some((clause) => !/(?:没|未|不曾|不用|不需要|无需)/.test(clause) && pattern.test(clause));
 }
 
 function stepStatus(step?: Step): Cell {
   if (step?.opportunity === 'no-opportunity') return { text: '没有机会', tone: 'quiet' };
   if (step?.opportunity !== 'happened') return { text: '未观察', tone: 'quiet' };
-  const support = step.support && Object.hasOwn(methods, step.support) ? step.support as SupportLevel : undefined;
+  const support =
+    step.support && Object.hasOwn(methods, step.support) ? (step.support as SupportLevel) : undefined;
   const method = support ? methods[support] : undefined;
   const outcome = step.outcome;
   if (outcome === 'paused' || outcome === 'not-completed') {
@@ -82,8 +92,10 @@ function stepStatus(step?: Step): Cell {
   const verbal = noteDescribes(note, /(?:口头提醒|口头提示|再说|再提醒)/);
 
   if (support === 'none' && usedPhoto) return { text: '看图自己做', tone: 'own', outcome, support };
-  if (support === 'gesture' && pointedAtPhoto) return { text: '指图后完成', tone: 'pointed', outcome, support };
-  if (support === 'mixed' && pointedAtPhoto && verbal) return { text: '指图＋口头提醒', tone: 'prompt', outcome, support };
+  if (support === 'gesture' && pointedAtPhoto)
+    return { text: '指图后完成', tone: 'pointed', outcome, support };
+  if (support === 'mixed' && pointedAtPhoto && verbal)
+    return { text: '指图＋口头提醒', tone: 'prompt', outcome, support };
   if (!method) return { text: '已完成', detail: '方式未记录', tone: 'quiet', outcome };
   return { text: method.text, tone: method.tone, outcome, support };
 }
@@ -93,17 +105,26 @@ const rows = computed(() => {
   for (const record of visits.value) {
     for (const step of record.steps) stepLabels.set(step.stepIndex, step.stepLabel);
   }
-  return Array.from(stepLabels).sort(([a], [b]) => a - b).map(([index, label]) => {
-    const cells = visits.value.map(record => stepStatus(record.steps.find(
-      step => step.stepIndex === index && step.stepLabel === label,
-    )));
-    const observed = cells.filter(cell => cell.outcome);
-    const latest = observed.at(-1);
-    const changed = props.comparable && !!latest && observed.slice(0, -1).some(cell =>
-      cell.outcome !== latest.outcome || (cell.support && latest.support && cell.support !== latest.support),
-    );
-    return { index, label, cells, changed };
-  });
+  return Array.from(stepLabels)
+    .sort(([a], [b]) => a - b)
+    .map(([index, label]) => {
+      const cells = visits.value.map((record) =>
+        stepStatus(record.steps.find((step) => step.stepIndex === index && step.stepLabel === label)),
+      );
+      const observed = cells.filter((cell) => cell.outcome);
+      const latest = observed.at(-1);
+      const changed =
+        props.comparable &&
+        !!latest &&
+        observed
+          .slice(0, -1)
+          .some(
+            (cell) =>
+              cell.outcome !== latest.outcome ||
+              (cell.support && latest.support && cell.support !== latest.support),
+          );
+      return { index, label, cells, changed };
+    });
 });
 </script>
 
@@ -154,9 +175,9 @@ const rows = computed(() => {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0 .35rem;
+  gap: 0 0.35rem;
   color: var(--fg);
-  margin-bottom: .35rem;
+  margin-bottom: 0.35rem;
   line-height: 1.45;
 }
 
@@ -183,7 +204,7 @@ const rows = computed(() => {
 
 .review-step-chart th,
 .review-step-chart td {
-  padding: .4rem .22rem;
+  padding: 0.4rem 0.22rem;
   text-align: center;
   vertical-align: middle;
   overflow-wrap: anywhere;
@@ -194,11 +215,15 @@ const rows = computed(() => {
   font-variant-numeric: tabular-nums;
 }
 
-.review-step-chart time { white-space: nowrap; }
-.step-date-compact { display: none; }
+.review-step-chart time {
+  white-space: nowrap;
+}
+.step-date-compact {
+  display: none;
+}
 .step-chart-detail {
   display: block;
-  margin-top: .1rem;
+  margin-top: 0.1rem;
   font-size: var(--fs-xs);
   font-weight: 400;
   line-height: 1.35;
@@ -206,7 +231,7 @@ const rows = computed(() => {
 
 .review-step-chart th:first-child {
   text-align: left;
-  padding-inline-start: .4rem;
+  padding-inline-start: 0.4rem;
   width: 28%;
   text-wrap: balance;
 }
@@ -221,44 +246,56 @@ const rows = computed(() => {
 
 .review-step-chart .step-chart-status {
   background: #eee7db;
-  border-radius: .35rem;
+  border-radius: 0.35rem;
   color: #493c32;
   display: inline-block;
   max-width: 100%;
-  padding: .2rem .35rem;
+  padding: 0.2rem 0.35rem;
   line-height: 1.35;
   text-wrap: balance;
 }
 
-.review-step-chart [data-tone="own"] { background: #e7eee2; }
-.review-step-chart [data-tone="pointed"] { background: #f5e9c9; }
-.review-step-chart [data-tone="prompt"] { background: #f3e0d2; }
-.review-step-chart [data-tone="paused"] { background: #f4e4df; }
+.review-step-chart [data-tone='own'] {
+  background: #e7eee2;
+}
+.review-step-chart [data-tone='pointed'] {
+  background: #f5e9c9;
+}
+.review-step-chart [data-tone='prompt'] {
+  background: #f3e0d2;
+}
+.review-step-chart [data-tone='paused'] {
+  background: #f4e4df;
+}
 
 .review-step-chart .review-step-changed .step-chart-status {
   font-weight: 650;
 }
 
 .review-step-chart .step-chart-note {
-  margin: .45rem 0 0;
+  margin: 0.45rem 0 0;
 }
 
 @media (max-width: 430px) {
-  .step-date-full { display: none; }
-  .step-date-compact { display: inline; }
+  .step-date-full {
+    display: none;
+  }
+  .step-date-compact {
+    display: inline;
+  }
 
   .review-step-chart th,
   .review-step-chart td {
-    padding-inline: .14rem;
+    padding-inline: 0.14rem;
   }
 
   .review-step-chart th:first-child {
-    padding-inline-start: .25rem;
+    padding-inline-start: 0.25rem;
     width: 30%;
   }
 
   .review-step-chart .step-chart-status {
-    padding-inline: .15rem;
+    padding-inline: 0.15rem;
   }
 }
 </style>

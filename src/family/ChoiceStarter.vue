@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 
-
 import { initialChoice, type QuickChoice } from './choicePrompt';
 const props = defineProps<{ busy: boolean }>();
 const emit = defineEmits<{ show: [prompt: QuickChoice] }>();
@@ -55,9 +54,7 @@ function show() {
         <p v-if="error" role="status">{{ error }}</p>
       </div>
       <div class="start-actions">
-        <button class="primary" :disabled="busy || !!error" @click="show">
-          给孩子选
-        </button>
+        <button class="primary" :disabled="busy || !!error" @click="show">给孩子选</button>
         <button ref="changeButton" class="ghost" :aria-expanded="editing" @click="toggleEditor">
           {{ editing ? '取消修改' : '改问题和选项' }}
         </button>
@@ -68,28 +65,52 @@ function show() {
 </template>
 
 <style scoped>
-.starter { position:relative; min-width:0 }
+.starter {
+  position: relative;
+  min-width: 0;
+}
 .starter h1 {
-  font-size:clamp(1.35rem, 2.6vw, 2rem);
-  line-height:1.35;
-  margin:0;
-  letter-spacing:.01em;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: 0.01em;
 }
-.starter-copy > p { margin:7px 0 0; font-size:max(1.05rem, var(--fs-body)); line-height:1.55 }
-.start-actions { display:flex; align-items:center; gap:6px 16px; flex-wrap:wrap; margin:18px 0 0 }
+.starter-copy > p {
+  margin: 7px 0 0;
+  font-size: max(1.05rem, var(--fs-body));
+  line-height: 1.55;
+}
+.start-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+}
 .start-actions .primary {
-  background:#295941;
-  border-color:#295941;
-  color:white;
-  justify-content:center;
-  min-height:48px;
-  min-width:145px;
-  font-size:max(1rem,var(--fs-body));
+  background: #295941;
+  border-color: #295941;
+  color: white;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 145px;
+  font-size: max(1rem, var(--fs-body));
 }
-.start-actions .primary:hover { background:#204832 }
-.start-actions .ghost { padding:4px; font-weight:600 }
-.starter .hint { font-size:var(--fs-sm); color:var(--fg-soft); margin:10px 0 0 }
-.editing { max-width:580px }
+.start-actions .primary:hover {
+  background: #204832;
+}
+.start-actions .ghost {
+  padding: 4px;
+  font-weight: 600;
+}
+.starter .hint {
+  font-size: var(--fs-sm);
+  color: var(--fg-soft);
+  margin: 10px 0 0;
+}
+.editing {
+  max-width: 580px;
+}
 .edit-prompt {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -100,16 +121,37 @@ function show() {
 .edit-prompt p {
   grid-column: 1/-1;
 }
-@media (max-width:680px) {
-  .start-actions { margin-top:14px; gap:4px 12px }
-  .start-actions .primary { min-width:116px; font-size:1rem }
-  .starter-copy > p { font-size:var(--fs-body); margin-top:5px }
-  .starter-copy > p:not(.hint) { max-width:58%; text-wrap:balance }
-  .starter .hint { margin-top:5px; font-size:max(.875rem,var(--fs-xs)) }
+@media (max-width: 680px) {
+  .start-actions {
+    margin-top: 14px;
+    gap: 4px 12px;
+  }
+  .start-actions .primary {
+    min-width: 116px;
+    font-size: 1rem;
+  }
+  .starter-copy > p {
+    font-size: var(--fs-body);
+    margin-top: 5px;
+  }
+  .starter-copy > p:not(.hint) {
+    max-width: 58%;
+    text-wrap: balance;
+  }
+  .starter .hint {
+    margin-top: 5px;
+    font-size: max(0.875rem, var(--fs-xs));
+  }
 }
-@media (max-width:360px) {
-  .starter h1 { font-size:1.15rem }
-  .starter-copy > p:not(.hint) { font-size:.89rem }
-  .start-actions { margin-top:10px }
+@media (max-width: 360px) {
+  .starter h1 {
+    font-size: 1.15rem;
+  }
+  .starter-copy > p:not(.hint) {
+    font-size: 0.89rem;
+  }
+  .start-actions {
+    margin-top: 10px;
+  }
 }
 </style>

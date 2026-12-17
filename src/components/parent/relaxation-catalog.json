@@ -7,17 +7,11 @@
       "subtitle": "温和呼吸",
       "icon": "rest",
       "version": 1,
-      "durations": [
-        60,
-        180,
-        300
-      ],
+      "durations": [60, 180, 300],
       "default_duration": 300,
       "mode": "breathing",
       "overview": "心里急、想先慢下来时，可以坐稳，给自然呼吸留一点时间。",
-      "preparation": [
-        "找个有支撑的位置坐下，双脚踩地，肩和手放到舒服的位置。"
-      ],
+      "preparation": ["找个有支撑的位置坐下，双脚踩地，肩和手放到舒服的位置。"],
       "stages": [
         {
           "title": "先坐稳",
@@ -60,17 +54,11 @@
       "subtitle": "感官落地练习",
       "icon": "eye",
       "version": 1,
-      "durations": [
-        60,
-        180,
-        300
-      ],
+      "durations": [60, 180, 300],
       "default_duration": 180,
       "mode": "grounding",
       "overview": "脑子很忙时，看看、摸摸、听听身边的事物，把注意带回眼前。",
-      "preparation": [
-        "可以睁着眼坐着。从眼前的一样东西或脚底的触感开始。"
-      ],
+      "preparation": ["可以睁着眼坐着。从眼前的一样东西或脚底的触感开始。"],
       "stages": [
         {
           "title": "感觉脚下的支撑",
@@ -116,17 +104,11 @@
       "subtitle": "正念入门",
       "icon": "parent",
       "version": 1,
-      "durations": [
-        60,
-        180,
-        300
-      ],
+      "durations": [60, 180, 300],
       "default_duration": 180,
       "mode": "mindfulness",
       "overview": "正念是留意此刻的感觉。思绪走远时，轻轻把注意带回一个落脚点。",
-      "preparation": [
-        "挑一个舒服的注意点，比如脚底的触感、眼前的物品，或自然进出的呼吸。"
-      ],
+      "preparation": ["挑一个舒服的注意点，比如脚底的触感、眼前的物品，或自然进出的呼吸。"],
       "stages": [
         {
           "title": "选一个注意点",
@@ -172,17 +154,11 @@
       "subtitle": "温和肌肉放松",
       "icon": "training",
       "version": 1,
-      "durations": [
-        60,
-        180,
-        300
-      ],
+      "durations": [60, 180, 300],
       "default_duration": 180,
       "mode": "muscle",
       "overview": "手和肩膀紧绷时，试试轻轻用一点力，再慢慢松下来。",
-      "preparation": [
-        "让椅背托住身体，保持自然呼吸。选择舒服的部位练习。"
-      ],
+      "preparation": ["让椅背托住身体，保持自然呼吸。选择舒服的部位练习。"],
       "stages": [
         {
           "title": "让手有地方落下",

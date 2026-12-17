@@ -25,7 +25,17 @@ defineProps<{ items: string[] }>();
   margin: var(--sp-2) 0 var(--sp-3);
   list-style: none;
 }
-.town-routine-list li { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-.town-routine-step { display: block; color: var(--primary-strong); font-weight: 700; }
-.routine-picture { margin-block: var(--sp-1); }
+.town-routine-list li {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.town-routine-step {
+  display: block;
+  color: var(--primary-strong);
+  font-weight: 700;
+}
+.routine-picture {
+  margin-block: var(--sp-1);
+}
 </style>

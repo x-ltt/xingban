@@ -1,10 +1,19 @@
 // 演示数据先写入独立存储，成功后再更新界面。失败时保留待重试的快照。
 import { defineStore } from 'pinia';
 import {
-  DEMO_CHILD, DEMO_PLAN_ID,
-  PACKING_STEPS_V1, PACKING_STEPS_V2, type Assessment, type Child, type CollabFeedback,
-  type Observation, type PlanAdjustment, type PlanVersion, type ReportSnapshot,
-  type ActivitySession, type ToolResult,
+  DEMO_CHILD,
+  DEMO_PLAN_ID,
+  PACKING_STEPS_V1,
+  PACKING_STEPS_V2,
+  type Assessment,
+  type Child,
+  type CollabFeedback,
+  type Observation,
+  type PlanAdjustment,
+  type PlanVersion,
+  type ReportSnapshot,
+  type ActivitySession,
+  type ToolResult,
 } from '../data/demo';
 import { KINDL_TOOL_ID, canRecordToolResult, hasAssessmentResult, toolById } from '../data/tools';
 import { kindlFormForAge, scoreKindl } from '../data/kindl';
@@ -12,7 +21,14 @@ import { FAMILY_FINDING_PREFIX, familyObservationById } from '../data/familyObse
 import { buildRecentStatus } from '../lib/recentStatus';
 import { type TownState } from '../data/town';
 import { type CaregiverState } from '../data/caregiver';
-import { activitiesForGoal, assessmentGoalChoices, goalEdits, updatedSupportGoal, validSupportGoal, type SupportGoalEdits } from '../lib/supportPlan';
+import {
+  activitiesForGoal,
+  assessmentGoalChoices,
+  goalEdits,
+  updatedSupportGoal,
+  validSupportGoal,
+  type SupportGoalEdits,
+} from '../lib/supportPlan';
 
 import { NS, NS_CORRUPT, emptyState, load, pureOf, type SaveState, type Persisted } from './demoStorage';
 export type { SaveState, SaveStatus } from './demoStorage';
@@ -31,7 +47,11 @@ export const useDemo = defineStore('demo', {
     const r = load();
     let backupOk = true;
     if (r.corrupt && r.corruptRaw) {
-      try { localStorage.setItem(NS_CORRUPT, r.corruptRaw); } catch { backupOk = false; }
+      try {
+        localStorage.setItem(NS_CORRUPT, r.corruptRaw);
+      } catch {
+        backupOk = false;
+      }
     }
     return {
       ...r.state,
@@ -54,8 +74,10 @@ export const useDemo = defineStore('demo', {
       return state.saveState.status === 'failed';
     },
     plan(state): PlanVersion {
-      return state.planVersions.find((p) => p.version === state.currentPlanVersion)
-        || state.planVersions[state.planVersions.length - 1];
+      return (
+        state.planVersions.find((p) => p.version === state.currentPlanVersion) ||
+        state.planVersions[state.planVersions.length - 1]
+      );
     },
     planById(state) {
       return (version: number) => state.planVersions.find((p) => p.version === version) || null;
@@ -71,7 +93,8 @@ export const useDemo = defineStore('demo', {
       return (goalId: string, version?: number) => {
         const plan = version
           ? state.planVersions.find((p) => p.version === version)
-          : (state.planVersions.find((p) => p.version === state.currentPlanVersion) || state.planVersions[state.planVersions.length - 1]);
+          : state.planVersions.find((p) => p.version === state.currentPlanVersion) ||
+            state.planVersions[state.planVersions.length - 1];
         return plan?.goals.find((g) => g.id === goalId) || null;
       };
     },
@@ -88,11 +111,18 @@ export const useDemo = defineStore('demo', {
       return state.observations.length;
     },
     canViewAssessmentReport(state): boolean {
-      return state.assessment.toolResults.some(hasAssessmentResult)
-        || state.assessment.findings.some((finding) => finding.id.startsWith(FAMILY_FINDING_PREFIX)
-          && finding.status === 'known' && finding.statement.trim().length > 0)
-        || state.reports.some((report) =>
-          report.kind === 'R1' && report.childId === state.childId && report.status !== 'draft');
+      return (
+        state.assessment.toolResults.some(hasAssessmentResult) ||
+        state.assessment.findings.some(
+          (finding) =>
+            finding.id.startsWith(FAMILY_FINDING_PREFIX) &&
+            finding.status === 'known' &&
+            finding.statement.trim().length > 0,
+        ) ||
+        state.reports.some(
+          (report) => report.kind === 'R1' && report.childId === state.childId && report.status !== 'draft',
+        )
+      );
     },
     recentChildStatus(state) {
       return buildRecentStatus(DEMO_CHILD, state.observations, state.assessment.findings);
@@ -136,9 +166,10 @@ export const useDemo = defineStore('demo', {
         };
         return true;
       } catch (e) {
-        const msg = (e as Error).name === 'QuotaExceededError'
-          ? '浏览器本地存储空间不足，这次没有保存成功。'
-          : '本地存储写入失败：' + (e as Error).message;
+        const msg =
+          (e as Error).name === 'QuotaExceededError'
+            ? '浏览器本地存储空间不足，这次没有保存成功。'
+            : '本地存储写入失败：' + (e as Error).message;
         this.saveState = {
           status: 'failed',
           savedAt: this.saveState.savedAt,
@@ -167,7 +198,10 @@ export const useDemo = defineStore('demo', {
     },
 
     flush(): boolean {
-      if (saveTimer !== null) { window.clearTimeout(saveTimer); saveTimer = null; }
+      if (saveTimer !== null) {
+        window.clearTimeout(saveTimer);
+        saveTimer = null;
+      }
       return this.writeNow();
     },
 
@@ -195,17 +229,25 @@ export const useDemo = defineStore('demo', {
     },
 
     exportSnapshot(): string {
-      return JSON.stringify({
-        _说明: '童屿同行合成演示状态导出，包含体验档案及使用者在这台设备上填写的内容。',
-        _导出时间: new Date().toISOString(),
-        _保存状态: this.saveState.status,
-        _保存错误: this.saveState.error,
-        data: JSON.parse(this.serialize()),
-      }, null, 2);
+      return JSON.stringify(
+        {
+          _说明: '童屿同行合成演示状态导出，包含体验档案及使用者在这台设备上填写的内容。',
+          _导出时间: new Date().toISOString(),
+          _保存状态: this.saveState.status,
+          _保存错误: this.saveState.error,
+          data: JSON.parse(this.serialize()),
+        },
+        null,
+        2,
+      );
     },
 
     discardCorrupt() {
-      try { localStorage.removeItem(NS_CORRUPT); } catch { /* ignore */ }
+      try {
+        localStorage.removeItem(NS_CORRUPT);
+      } catch {
+        /* ignore */
+      }
       this.saveState = { ...this.saveState, corruptFound: false, corruptBackupFailed: false };
     },
 
@@ -213,11 +255,17 @@ export const useDemo = defineStore('demo', {
       const empty = emptyState();
       try {
         localStorage.setItem(NS, JSON.stringify(empty));
-      } catch { /* 失败时至少内存归位，并保留报错 */ }
+      } catch {
+        /* 失败时至少内存归位，并保留报错 */
+      }
       this.$patch(empty as never);
       this.saveState = {
-        status: 'idle', savedAt: null, error: null, pending: null,
-        corruptFound: false, corruptBackupFailed: false,
+        status: 'idle',
+        savedAt: null,
+        error: null,
+        pending: null,
+        corruptFound: false,
+        corruptBackupFailed: false,
       };
     },
 
@@ -287,7 +335,10 @@ export const useDemo = defineStore('demo', {
       assessmentVersion: number;
       goals: { findingId: string; edits: SupportGoalEdits }[];
     }): { ok: true; plan: PlanVersion } | { ok: false; reason: string } {
-      if (input.planVersion !== this.currentPlanVersion || input.assessmentVersion !== this.assessment.version) {
+      if (
+        input.planVersion !== this.currentPlanVersion ||
+        input.assessmentVersion !== this.assessment.version
+      ) {
         return { ok: false, reason: '评估或计划已经更新，请重新打开这一页再选。' };
       }
       const ids = new Set(input.goals.map((item) => item.findingId));
@@ -306,22 +357,27 @@ export const useDemo = defineStore('demo', {
           return { ok: false, reason: '请确认目标、家长的做法和关联活动。' };
         }
         const { pattern } = choice;
-        goals.push(updatedSupportGoal({
-          id: 'goal-' + version + '-' + choice.form.id,
-          code: pattern.code,
-          title: pattern.title,
-          baseline: choice.answers.join('。'),
-          wish: '',
-          observable: pattern.observable,
-          supports: pattern.supports,
-          adultResponse: pattern.adultResponse,
-          observeHow: pattern.observeHow,
-          reviewPlan: '在相近的生活情境记录三次后，回看孩子用过的提示、当时的感受和家长觉得是否顺手。',
-          activityCodes: [],
-          findingIds: [findingId],
-          gas: null,
-          state: 'active',
-        }, edits));
+        goals.push(
+          updatedSupportGoal(
+            {
+              id: 'goal-' + version + '-' + choice.form.id,
+              code: pattern.code,
+              title: pattern.title,
+              baseline: choice.answers.join('。'),
+              wish: '',
+              observable: pattern.observable,
+              supports: pattern.supports,
+              adultResponse: pattern.adultResponse,
+              observeHow: pattern.observeHow,
+              reviewPlan: '在相近的生活情境记录三次后，回看孩子用过的提示、当时的感受和家长觉得是否顺手。',
+              activityCodes: [],
+              findingIds: [findingId],
+              gas: null,
+              state: 'active',
+            },
+            edits,
+          ),
+        );
         findings.push(choice.finding);
       }
 
@@ -332,11 +388,16 @@ export const useDemo = defineStore('demo', {
         formedAt: new Date().toISOString().slice(0, 10),
         assessmentId: next.assessment.id,
         assessmentVersion: next.assessment.version,
-        assessmentBasis: { dataCutoff: next.assessment.dataCutoff, findings: JSON.parse(JSON.stringify(findings)) },
+        assessmentBasis: {
+          dataCutoff: next.assessment.dataCutoff,
+          findings: JSON.parse(JSON.stringify(findings)),
+        },
         reason: '根据家长选择的生活观察制定本阶段的支持目标。',
         fromReportId: null,
         goals,
-        packingSteps: goals.some((goal) => goal.activityCodes.includes('C02-A01')) ? [...PACKING_STEPS_V1] : [],
+        packingSteps: goals.some((goal) => goal.activityCodes.includes('C02-A01'))
+          ? [...PACKING_STEPS_V1]
+          : [],
         note: '',
       };
       next.planVersions.push(plan);
@@ -360,8 +421,15 @@ export const useDemo = defineStore('demo', {
       if (!validSupportGoal(input.edits, activitiesForGoal(goal))) {
         return { ok: false, reason: '请确认目标、家长的做法和关联活动。' };
       }
-      const observation = input.observationId && this.observations.find((item) => item.id === input.observationId
-        && item.goalId === goal.id && item.planId === base.planId && item.planVersion === base.version);
+      const observation =
+        input.observationId &&
+        this.observations.find(
+          (item) =>
+            item.id === input.observationId &&
+            item.goalId === goal.id &&
+            item.planId === base.planId &&
+            item.planVersion === base.version,
+        );
       if (input.observationId && !observation) {
         return { ok: false, reason: '这次回顾的观察已更新，请从目标回顾重新打开。' };
       }
@@ -369,22 +437,30 @@ export const useDemo = defineStore('demo', {
       if (JSON.stringify(goalEdits(goal)) === JSON.stringify(goalEdits(edited))) {
         return { ok: false, reason: '可以先改一项想试的新做法，再保存。' };
       }
-      if (edited.observable !== goal.observable || edited.activityCodes[0] !== goal.activityCodes[0]) edited.gas = null;
+      if (edited.observable !== goal.observable || edited.activityCodes[0] !== goal.activityCodes[0])
+        edited.gas = null;
 
       const next = pureOf(this.$state);
       const version = Math.max(...next.planVersions.map((plan) => plan.version)) + 1;
-      const goals = base.goals.map((item) => item.id === goal.id ? edited : item);
+      const goals = base.goals.map((item) => (item.id === goal.id ? edited : item));
       const usePackingSteps = goals.some((item) => item.activityCodes.includes('C02-A01'));
       const plan: PlanVersion = {
         ...base,
         id: 'planver-' + version + '-' + Date.now(),
         version,
         formedAt: new Date().toISOString().slice(0, 10),
-        reason: (observation ? '回看第 ' + base.version + ' 版的生活观察后，更新了「' : '调整了「') + edited.title + '」的支持安排。',
+        reason:
+          (observation ? '回看第 ' + base.version + ' 版的生活观察后，更新了「' : '调整了「') +
+          edited.title +
+          '」的支持安排。',
         fromReportId: null,
         fromObservationId: observation ? observation.id : undefined,
         goals,
-        packingSteps: usePackingSteps ? (base.packingSteps.length ? base.packingSteps : [...PACKING_STEPS_V1]) : [],
+        packingSteps: usePackingSteps
+          ? base.packingSteps.length
+            ? base.packingSteps
+            : [...PACKING_STEPS_V1]
+          : [],
       };
       next.planVersions.push(plan);
       next.currentPlanVersion = version;
@@ -400,9 +476,7 @@ export const useDemo = defineStore('demo', {
       const existing = this.adjustments.find((a) => a.id === adj.id);
       if (existing) {
         const p = this.planVersions.find((v) => v.version === existing.toPlanVersion);
-        return p
-          ? { ok: true, plan: p }
-          : { ok: false, reason: '这个调整曾应用过，但对应版本已不存在。' };
+        return p ? { ok: true, plan: p } : { ok: false, reason: '这个调整曾应用过，但对应版本已不存在。' };
       }
 
       if (adj.fromPlanVersion !== this.currentPlanVersion) {
@@ -425,8 +499,9 @@ export const useDemo = defineStore('demo', {
       }
 
       const next = pureOf(this.$state);
-      const base = next.planVersions.find((p) => p.version === next.currentPlanVersion)
-        || next.planVersions[next.planVersions.length - 1];
+      const base =
+        next.planVersions.find((p) => p.version === next.currentPlanVersion) ||
+        next.planVersions[next.planVersions.length - 1];
       const nextVersion = Math.max(...next.planVersions.map((p) => p.version)) + 1;
 
       const hasSplit = adj.changes.some((c) => c.action === 'split-packing-step');
@@ -532,7 +607,13 @@ export const useDemo = defineStore('demo', {
       const next = pureOf(this.$state);
       next.assessment.findings = [
         ...next.assessment.findings.filter((finding) => finding.id !== id),
-        { id, domain: form.domain, statement: notes.join('\n'), status: 'known', sources: ['家长日常观察 · ' + date] },
+        {
+          id,
+          domain: form.domain,
+          statement: notes.join('\n'),
+          status: 'known',
+          sources: ['家长日常观察 · ' + date],
+        },
       ];
       next.assessment.version += 1;
       next.assessment.dataCutoff = date;
@@ -545,12 +626,22 @@ export const useDemo = defineStore('demo', {
       const source = entry.source.trim();
       const summary = entry.summary.trim();
       const date = new Date(entry.date);
-      const values = entry.values.map(({ label, value, unit }) => ({
-        label: label.trim(), value: value.trim(), unit: unit.trim(),
-      })).filter(({ label, value, unit }) => label || value || unit);
-      if (!canRecordToolResult(tool) || !source || (!summary && !values.length)
-        || values.some(({ label, value }) => !label || !value)
-        || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry.date) return false;
+      const values = entry.values
+        .map(({ label, value, unit }) => ({
+          label: label.trim(),
+          value: value.trim(),
+          unit: unit.trim(),
+        }))
+        .filter(({ label, value, unit }) => label || value || unit);
+      if (
+        !canRecordToolResult(tool) ||
+        !source ||
+        (!summary && !values.length) ||
+        values.some(({ label, value }) => !label || !value) ||
+        !Number.isFinite(date.getTime()) ||
+        date.toISOString().slice(0, 10) !== entry.date
+      )
+        return false;
 
       const next = pureOf(this.$state);
       next.assessment.toolResults.push({

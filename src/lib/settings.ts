@@ -80,8 +80,18 @@ export const DEFAULT_SETTINGS: SettingsPrefs = {
 };
 
 export const PALETTES: { value: Palette; label: string; hint: string; swatches: string[] }[] = [
-  { value: 'cream', label: '柔光奶油（默认）', hint: '米白纸面与暖棕主色，界面最柔和。', swatches: ['#fff9ef', '#785c3e', '#f7e8cb'] },
-  { value: 'paper', label: '清透白', hint: '更接近白纸，文字与边框对比稍强。', swatches: ['#fbfbf8', '#6f5a3e', '#f5ead7'] },
+  {
+    value: 'cream',
+    label: '柔光奶油（默认）',
+    hint: '米白纸面与暖棕主色，界面最柔和。',
+    swatches: ['#fff9ef', '#785c3e', '#f7e8cb'],
+  },
+  {
+    value: 'paper',
+    label: '清透白',
+    hint: '更接近白纸，文字与边框对比稍强。',
+    swatches: ['#fbfbf8', '#6f5a3e', '#f5ead7'],
+  },
 ];
 
 export const CONTRASTS: { value: Contrast; label: string }[] = [
@@ -133,7 +143,9 @@ export const REMINDER_OPTIONS = REMINDER_MINUTES.map((value) => ({
 export const REMINDER_SNOOZE_MINUTES = 10;
 
 function pickEnum<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
-  return typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value)
+    ? (value as T)
+    : fallback;
 }
 
 function pickBool(value: unknown, fallback: boolean): boolean {
@@ -208,32 +220,53 @@ const PET_SIZE_TEXT: Record<PetSize, string> = { small: '小', medium: '适中',
 /** 把某项设置的当前值写成一句人话，用于摘要与诊断。 */
 export function describeSetting(key: PrefKey, prefs: SettingsPrefs): string {
   switch (key) {
-    case 'sound': return prefs.sound ? '开启' : '关闭';
-    case 'volume': return `${Math.round(prefs.volume * 100)}%`;
-    case 'reduceMotion': return prefs.reduceMotion ? '减少动作' : '保持默认';
-    case 'readingScale': return `${Math.round(prefs.readingScale * 100)}%`;
-    case 'petVisible': return prefs.petVisible ? '显示' : '隐藏';
-    case 'petDock': return DOCK_TEXT[prefs.petDock];
-    case 'petSize': return PET_SIZE_TEXT[prefs.petSize];
-    case 'palette': return prefs.palette === 'paper' ? '清透白' : '柔光奶油';
-    case 'contrast': return prefs.contrast === 'high' ? '高对比' : '标准对比';
-    case 'density': return prefs.density === 'compact' ? '紧凑' : prefs.density === 'comfortable' ? '宽松' : '标准';
-    case 'focusRing': return prefs.focusRing === 'always' ? '始终显示' : '跟随默认';
-    case 'touchTarget': return prefs.touchTarget === 'large' ? '放大' : '标准';
-    case 'startupPage': return prefs.startupPage === 'last' ? '上次停留的页面' : '首页';
-    case 'reminderMinutes': return prefs.reminderMinutes > 0 ? `${prefs.reminderMinutes} 分钟` : '关闭';
-    default: return '';
+    case 'sound':
+      return prefs.sound ? '开启' : '关闭';
+    case 'volume':
+      return `${Math.round(prefs.volume * 100)}%`;
+    case 'reduceMotion':
+      return prefs.reduceMotion ? '减少动作' : '保持默认';
+    case 'readingScale':
+      return `${Math.round(prefs.readingScale * 100)}%`;
+    case 'petVisible':
+      return prefs.petVisible ? '显示' : '隐藏';
+    case 'petDock':
+      return DOCK_TEXT[prefs.petDock];
+    case 'petSize':
+      return PET_SIZE_TEXT[prefs.petSize];
+    case 'palette':
+      return prefs.palette === 'paper' ? '清透白' : '柔光奶油';
+    case 'contrast':
+      return prefs.contrast === 'high' ? '高对比' : '标准对比';
+    case 'density':
+      return prefs.density === 'compact' ? '紧凑' : prefs.density === 'comfortable' ? '宽松' : '标准';
+    case 'focusRing':
+      return prefs.focusRing === 'always' ? '始终显示' : '跟随默认';
+    case 'touchTarget':
+      return prefs.touchTarget === 'large' ? '放大' : '标准';
+    case 'startupPage':
+      return prefs.startupPage === 'last' ? '上次停留的页面' : '首页';
+    case 'reminderMinutes':
+      return prefs.reminderMinutes > 0 ? `${prefs.reminderMinutes} 分钟` : '关闭';
+    default:
+      return '';
   }
 }
 
-export interface ChangedSetting { key: PrefKey; label: string; value: string }
+export interface ChangedSetting {
+  key: PrefKey;
+  label: string;
+  value: string;
+}
 
 /** 哪些设置已经不是默认值。恢复默认前给用户看清楚会改回什么。 */
 export function diffFromDefaults(prefs: SettingsPrefs): ChangedSetting[] {
   const safe = normalizeSettings(prefs);
-  return PREFERENCE_KEYS
-    .filter((key) => safe[key] !== DEFAULT_SETTINGS[key])
-    .map((key) => ({ key, label: SETTING_LABELS[key], value: describeSetting(key, safe) }));
+  return PREFERENCE_KEYS.filter((key) => safe[key] !== DEFAULT_SETTINGS[key]).map((key) => ({
+    key,
+    label: SETTING_LABELS[key],
+    value: describeSetting(key, safe),
+  }));
 }
 
 /* ------------------------------------------------------------------ *
@@ -269,20 +302,90 @@ export interface SettingsEntry {
  * 否则「搜索 → 跳转」会跳到一个不存在的位置。
  */
 export const SETTINGS_ENTRIES: SettingsEntry[] = [
-  { id: 'set-palette', section: 'appearance', label: SETTING_LABELS.palette, keywords: 'palette theme color 颜色 配色 主题 背景 奶油 白色 外观 深色' },
-  { id: 'set-density', section: 'appearance', label: SETTING_LABELS.density, keywords: 'density spacing 疏密 间距 紧凑 宽松 排版 布局' },
-  { id: 'set-reading-scale', section: 'appearance', label: SETTING_LABELS.readingScale, keywords: 'font size scale 字号 字体 大一点 小一点 缩放 阅读' },
-  { id: 'set-contrast', section: 'accessibility', label: SETTING_LABELS.contrast, keywords: 'contrast 对比 高对比 看得清 色弱 无障碍' },
-  { id: 'set-reduce-motion', section: 'accessibility', label: SETTING_LABELS.reduceMotion, keywords: 'motion animation 动效 动画 动态 减少 静止 眩晕 感觉' },
-  { id: 'set-focus-ring', section: 'accessibility', label: SETTING_LABELS.focusRing, keywords: 'focus keyboard 键盘 tab 焦点 光标 外框' },
-  { id: 'set-touch-target', section: 'accessibility', label: SETTING_LABELS.touchTarget, keywords: 'touch target 点击 按钮 大小 手指 触摸 够不着' },
-  { id: 'set-sound', section: 'sound', label: SETTING_LABELS.sound, keywords: 'sound audio mute 声音 静音 音效 关掉 开启' },
-  { id: 'set-volume', section: 'sound', label: SETTING_LABELS.volume, keywords: 'volume 音量 大声 小声 试听 朗读' },
-  { id: 'set-pet-size', section: 'pet', label: SETTING_LABELS.petSize, keywords: 'pet 点点 大小 尺寸 助手 浮窗' },
-  { id: 'set-pet-visible', section: 'pet', label: SETTING_LABELS.petVisible, keywords: 'pet hide show 点点 隐藏 显示 关掉 恢复' },
-  { id: 'set-pet-dock', section: 'pet', label: SETTING_LABELS.petDock, keywords: 'pet dock position 点点 位置 停靠 左 右 角' },
-  { id: 'set-reminder', section: 'rhythm', label: SETTING_LABELS.reminderMinutes, keywords: 'reminder break 提醒 用时 休息 久坐 时间 屏幕' },
-  { id: 'set-startup', section: 'rhythm', label: SETTING_LABELS.startupPage, keywords: 'startup entry 打开 启动 首页 上次 进入' },
+  {
+    id: 'set-palette',
+    section: 'appearance',
+    label: SETTING_LABELS.palette,
+    keywords: 'palette theme color 颜色 配色 主题 背景 奶油 白色 外观 深色',
+  },
+  {
+    id: 'set-density',
+    section: 'appearance',
+    label: SETTING_LABELS.density,
+    keywords: 'density spacing 疏密 间距 紧凑 宽松 排版 布局',
+  },
+  {
+    id: 'set-reading-scale',
+    section: 'appearance',
+    label: SETTING_LABELS.readingScale,
+    keywords: 'font size scale 字号 字体 大一点 小一点 缩放 阅读',
+  },
+  {
+    id: 'set-contrast',
+    section: 'accessibility',
+    label: SETTING_LABELS.contrast,
+    keywords: 'contrast 对比 高对比 看得清 色弱 无障碍',
+  },
+  {
+    id: 'set-reduce-motion',
+    section: 'accessibility',
+    label: SETTING_LABELS.reduceMotion,
+    keywords: 'motion animation 动效 动画 动态 减少 静止 眩晕 感觉',
+  },
+  {
+    id: 'set-focus-ring',
+    section: 'accessibility',
+    label: SETTING_LABELS.focusRing,
+    keywords: 'focus keyboard 键盘 tab 焦点 光标 外框',
+  },
+  {
+    id: 'set-touch-target',
+    section: 'accessibility',
+    label: SETTING_LABELS.touchTarget,
+    keywords: 'touch target 点击 按钮 大小 手指 触摸 够不着',
+  },
+  {
+    id: 'set-sound',
+    section: 'sound',
+    label: SETTING_LABELS.sound,
+    keywords: 'sound audio mute 声音 静音 音效 关掉 开启',
+  },
+  {
+    id: 'set-volume',
+    section: 'sound',
+    label: SETTING_LABELS.volume,
+    keywords: 'volume 音量 大声 小声 试听 朗读',
+  },
+  {
+    id: 'set-pet-size',
+    section: 'pet',
+    label: SETTING_LABELS.petSize,
+    keywords: 'pet 点点 大小 尺寸 助手 浮窗',
+  },
+  {
+    id: 'set-pet-visible',
+    section: 'pet',
+    label: SETTING_LABELS.petVisible,
+    keywords: 'pet hide show 点点 隐藏 显示 关掉 恢复',
+  },
+  {
+    id: 'set-pet-dock',
+    section: 'pet',
+    label: SETTING_LABELS.petDock,
+    keywords: 'pet dock position 点点 位置 停靠 左 右 角',
+  },
+  {
+    id: 'set-reminder',
+    section: 'rhythm',
+    label: SETTING_LABELS.reminderMinutes,
+    keywords: 'reminder break 提醒 用时 休息 久坐 时间 屏幕',
+  },
+  {
+    id: 'set-startup',
+    section: 'rhythm',
+    label: SETTING_LABELS.startupPage,
+    keywords: 'startup entry 打开 启动 首页 上次 进入',
+  },
 ];
 
 /** 按关键词过滤搜索结果；空串返回空数组，交给页面显示「全部」。 */

@@ -1,5 +1,10 @@
 import { assessComparability } from './charts';
-import { isObservedReviewStep, reviewContextKey, reviewEvidenceConditionKey, type ReviewEvidence } from './reviewHighlights';
+import {
+  isObservedReviewStep,
+  reviewContextKey,
+  reviewEvidenceConditionKey,
+  type ReviewEvidence,
+} from './reviewHighlights';
 
 export interface ReviewChartSeries {
   key: string;
@@ -13,9 +18,9 @@ export interface ReviewChartSeries {
 function hasRepeatedStep(records: readonly ReviewEvidence[]): boolean {
   const seenIndices = new Set<number>();
   for (const record of records) {
-    const indices = record.steps.filter(isObservedReviewStep).map(step => step.stepIndex);
-    if (indices.some(index => seenIndices.has(index))) return true;
-    indices.forEach(index => seenIndices.add(index));
+    const indices = record.steps.filter(isObservedReviewStep).map((step) => step.stepIndex);
+    if (indices.some((index) => seenIndices.has(index))) return true;
+    indices.forEach((index) => seenIndices.add(index));
   }
   return false;
 }
@@ -30,9 +35,8 @@ export function buildReviewChartSeries(
     const key = reviewContextKey(record);
     const group = groups.get(key);
     if (group) {
-      if (!group.some(previous => previous.id === record.id)) group.push(record);
-    }
-    else groups.set(key, [record]);
+      if (!group.some((previous) => previous.id === record.id)) group.push(record);
+    } else groups.set(key, [record]);
   }
 
   const series: ReviewChartSeries[] = [];

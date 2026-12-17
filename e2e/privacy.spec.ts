@@ -1,12 +1,34 @@
 import { expect, test } from '@playwright/test';
-import { adultPassword, backupPassword, evidence, fresh, home, prepareOffline, publicBase, saveEvidence, setupAdult, shot, unlock } from './helpers';
+import {
+  adultPassword,
+  backupPassword,
+  evidence,
+  fresh,
+  home,
+  prepareOffline,
+  publicBase,
+  saveEvidence,
+  setupAdult,
+  shot,
+  unlock,
+} from './helpers';
 import { readFileSync } from 'node:fs';
 
-test('T30 T36 T37 T40 T41 仓库密文、跨标签锁、回退防泄露、事务失败与删除', async ({ page, context }, info) => {
+test('T30 T36 T37 T40 T41 仓库密文、跨标签锁、回退防泄露、事务失败与删除', async ({
+  page,
+  context,
+}, info) => {
   const marker = 'FIXTURE_PRIVATE_手工记录';
   const prohibitedRequests: string[] = [];
-  page.on('request', request => { if (request.url().includes(encodeURIComponent(marker)) || request.postData()?.includes(marker)
-    || request.url().includes('/api/') || !request.url().startsWith(publicBase)) prohibitedRequests.push(request.url()); });
+  page.on('request', (request) => {
+    if (
+      request.url().includes(encodeURIComponent(marker)) ||
+      request.postData()?.includes(marker) ||
+      request.url().includes('/api/') ||
+      !request.url().startsWith(publicBase)
+    )
+      prohibitedRequests.push(request.url());
+  });
   await fresh(page);
   await prepareOffline(page);
   await page.evaluate(() => localStorage.setItem('xingban.candidate.v1.corrupt', 'SYNTHETIC_LEGACY_BACKUP'));
@@ -16,30 +38,50 @@ test('T30 T36 T37 T40 T41 仓库密文、跨标签锁、回退防泄露、事务
   await page.getByRole('button', { name: '确认并保存记录' }).click();
   await setupAdult(page);
   await expect(page.getByText(marker, { exact: true })).toBeVisible();
-  const inspectStore = () => page.evaluate(async () => {
-    const result = await new Promise<Record<string, string> | null>((resolve, reject) => {
-      const req = indexedDB.open('tongyu.family.private', 1);
-      req.onerror = () => reject(req.error);
-      req.onsuccess = () => {
-        const db = req.result;
-        const read = db.transaction('encrypted').objectStore('encrypted').get('family');
-        read.onsuccess = () => { resolve(read.result ?? null); db.close(); };
-        read.onerror = () => reject(read.error);
+  const inspectStore = () =>
+    page.evaluate(async () => {
+      const result = await new Promise<Record<string, string> | null>((resolve, reject) => {
+        const req = indexedDB.open('tongyu.family.private', 1);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const read = db.transaction('encrypted').objectStore('encrypted').get('family');
+          read.onsuccess = () => {
+            resolve(read.result ?? null);
+            db.close();
+          };
+          read.onerror = () => reject(read.error);
+        };
+      });
+      return {
+        encrypted: result,
+        url: location.href,
+        local: { ...localStorage },
+        session: { ...sessionStorage },
+        cachePaths: (
+          await Promise.all(
+            (await caches.keys()).map(async (name) =>
+              (await (await caches.open(name)).keys()).map((req) => req.url),
+            ),
+          )
+        ).flat(),
       };
     });
-    return { encrypted: result, url: location.href, local: { ...localStorage }, session: { ...sessionStorage },
-      cachePaths: (await Promise.all((await caches.keys()).map(async name => (await (await caches.open(name)).keys()).map(req => req.url)))).flat() };
-  });
   const storage = await inspectStore();
   expect(storage.encrypted?.format).toBe('tongyu-encrypted');
   expect(storage.encrypted?.encrypted).toBeTruthy();
   expect(JSON.stringify(storage)).not.toContain(marker);
-  expect(storage.cachePaths.some(url => url.includes('/api/'))).toBe(false);
+  expect(storage.cachePaths.some((url) => url.includes('/api/'))).toBe(false);
   expect(storage.local['xingban.candidate.v1.corrupt']).toBe('SYNTHETIC_LEGACY_BACKUP');
   saveEvidence(info, 'T36-vault-metadata.json', {
-    url: storage.url, keys: Object.keys(storage.encrypted ?? {}), cipherLength: storage.encrypted?.encrypted?.length,
-    localKeys: Object.keys(storage.local), sessionKeys: Object.keys(storage.session), cachePaths: storage.cachePaths,
-    exposedMarker: JSON.stringify(storage).includes(marker), prohibitedRequests,
+    url: storage.url,
+    keys: Object.keys(storage.encrypted ?? {}),
+    cipherLength: storage.encrypted?.encrypted?.length,
+    localKeys: Object.keys(storage.local),
+    sessionKeys: Object.keys(storage.session),
+    cachePaths: storage.cachePaths,
+    exposedMarker: JSON.stringify(storage).includes(marker),
+    prohibitedRequests,
   });
 
   await home(page);
@@ -79,7 +121,7 @@ test('T30 T36 T37 T40 T41 仓库密文、跨标签锁、回退防泄露、事务
   await page.getByRole('button', { name: '只保留原话' }).click();
   await page.evaluate(() => {
     const original = IDBObjectStore.prototype.put;
-    IDBObjectStore.prototype.put = function(...args) {
+    IDBObjectStore.prototype.put = function (...args) {
       if (this.name === 'encrypted') {
         IDBObjectStore.prototype.put = original;
         throw new DOMException('synthetic-quota', 'QuotaExceededError');
@@ -139,7 +181,10 @@ test('T14 T16 T38 T39 独立保存家庭办法、重启、备份错误不覆盖�
   await page.getByRole('button', { name: '生成加密备份' }).click();
   const original = readFileSync((await (await download).path())!, 'utf8');
   const parsed = JSON.parse(original);
-  const corrupt = { ...parsed, encrypted: (parsed.encrypted.startsWith('A') ? 'B' : 'A') + parsed.encrypted.slice(1) };
+  const corrupt = {
+    ...parsed,
+    encrypted: (parsed.encrypted.startsWith('A') ? 'B' : 'A') + parsed.encrypted.slice(1),
+  };
   const errors = [];
   for (const [bytes, password, message] of [
     [original, 'wrong-backup-password', '完整性校验'],
@@ -147,7 +192,9 @@ test('T14 T16 T38 T39 独立保存家庭办法、重启、备份错误不覆盖�
     [JSON.stringify({ ...parsed, version: 45 }), backupPassword, '版本暂不支持'],
     [original.slice(0, 100), backupPassword, '不完整'],
   ]) {
-    await page.getByLabel('选择备份文件').setInputFiles({ name: 'synthetic.json', mimeType: 'application/json', buffer: Buffer.from(bytes) });
+    await page
+      .getByLabel('选择备份文件')
+      .setInputFiles({ name: 'synthetic.json', mimeType: 'application/json', buffer: Buffer.from(bytes) });
     await page.getByLabel('备份文件的口令').fill(password);
     await page.getByRole('button', { name: '查看恢复预览' }).click();
     await expect(page.getByRole('alert')).toContainText(message);
@@ -157,7 +204,11 @@ test('T14 T16 T38 T39 独立保存家庭办法、重启、备份错误不覆盖�
   await shot(page, info, 'T39-tamper-rejected');
   await page.getByRole('link', { name: '办法', exact: true }).click();
   await expect(page.getByRole('button', { name: '沿用说法' })).toBeVisible();
-  saveEvidence(info, 'T39-backup-rejection.json', { errors, scopedMethodStillVisible: true, resultPath: evidence(info, 'T39-tamper-rejected.png') });
+  saveEvidence(info, 'T39-backup-rejection.json', {
+    errors,
+    scopedMethodStillVisible: true,
+    resultPath: evidence(info, 'T39-tamper-rejected.png'),
+  });
   await page.getByRole('button', { name: '下次不用' }).click();
   await expect(page.getByRole('button', { name: '沿用说法' })).toHaveCount(0);
   await page.getByRole('button', { name: '还想用' }).click();
@@ -171,16 +222,30 @@ test('T14 T16 T38 T39 独立保存家庭办法、重启、备份错误不覆盖�
   await expect(page.getByText(/还没有家庭办法/)).toBeVisible();
 });
 
-test('T30 手工撤销私密字段后，接收者辅助文本、打印和实际文件只留选中信息', async ({ page, browserName }, info) => {
+test('T30 手工撤销私密字段后，接收者辅助文本、打印和实际文件只留选中信息', async ({
+  page,
+  browserName,
+}, info) => {
   await fresh(page);
-  const markers = ['PRIVATE_NOTE_FIXTURE', 'PRIVATE_ASSESSMENT_FIXTURE', 'PRIVATE_CARE_FIXTURE',
-    'PRIVATE_CHAT_FIXTURE', 'PRIVATE_MEDICAL_FIXTURE'];
+  const markers = [
+    'PRIVATE_NOTE_FIXTURE',
+    'PRIVATE_ASSESSMENT_FIXTURE',
+    'PRIVATE_CARE_FIXTURE',
+    'PRIVATE_CHAT_FIXTURE',
+    'PRIVATE_MEDICAL_FIXTURE',
+  ];
   await page.evaluate(([note, assessment, care, chat]) => {
     // Historical demo storage is deliberately separate from the family vault.
-    localStorage.setItem('xingban.candidate.v1', JSON.stringify({
-      version: 1, observations: [{ note }], assessment: { toolResults: [{ note: assessment }] },
-      caregiver: { privateNote: care }, chat: [{ text: chat }],
-    }));
+    localStorage.setItem(
+      'xingban.candidate.v1',
+      JSON.stringify({
+        version: 1,
+        observations: [{ note }],
+        assessment: { toolResults: [{ note: assessment }] },
+        caregiver: { privateNote: care },
+        chat: [{ text: chat }],
+      }),
+    );
   }, markers);
   await page.getByRole('button', { name: '记一句', exact: true }).click();
   await page.getByLabel('一句话原文').fill(markers[0]);
@@ -189,7 +254,7 @@ test('T30 手工撤销私密字段后，接收者辅助文本、打印和实际�
   await setupAdult(page);
   await home(page);
   await page.getByRole('button', { name: '安排变了' }).click();
-  await page.getByRole('button',{name:'手动填写',exact:true}).click();
+  await page.getByRole('button', { name: '手动填写', exact: true }).click();
   await page.getByLabel('接下来的安排').fill('去东侧活动室');
   await page.getByLabel('原因', { exact: true }).fill(markers[4]);
   await page.getByText('给大人的回应提示', { exact: true }).click();
@@ -214,6 +279,11 @@ test('T30 手工撤销私密字段后，接收者辅助文本、打印和实际�
   expect(json).not.toMatch(/revision|eventId|childId|original/);
   await page.emulateMedia({ media: 'print' });
   await expect(recipient).not.toContainText('PRIVATE');
-  if (browserName === 'chromium') await page.pdf({ path: evidence(info, 'T30-allowlisted-recipient.pdf'), printBackground: true, preferCSSPageSize: true });
+  if (browserName === 'chromium')
+    await page.pdf({
+      path: evidence(info, 'T30-allowlisted-recipient.pdf'),
+      printBackground: true,
+      preferCSSPageSize: true,
+    });
   saveEvidence(info, 'T30-accessible-receiver.json', { snapshot, forbiddenMarkers: markers.length + 1 });
 });

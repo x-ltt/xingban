@@ -20,11 +20,17 @@ function makeStorage(opts: { failWrites?: boolean } = {}) {
       }
       map.set(k, v);
     },
-    removeItem: (k: string) => { map.delete(k); },
+    removeItem: (k: string) => {
+      map.delete(k);
+    },
     clear: () => map.clear(),
     key: (i: number) => Array.from(map.keys())[i] ?? null,
-    get length() { return map.size; },
-    setFail(v: boolean) { fail = v; },
+    get length() {
+      return map.size;
+    },
+    setFail(v: boolean) {
+      fail = v;
+    },
     raw: map,
   };
 }
@@ -32,7 +38,10 @@ function makeStorage(opts: { failWrites?: boolean } = {}) {
 async function freshStore(storage: ReturnType<typeof makeStorage>) {
   vi.stubGlobal('localStorage', storage);
   vi.stubGlobal('window', {
-    setTimeout: (fn: () => void) => { fn(); return 1; },
+    setTimeout: (fn: () => void) => {
+      fn();
+      return 1;
+    },
     clearTimeout: () => {},
     confirm: () => true,
   });
@@ -46,12 +55,14 @@ const baseAdj = (over: Partial<PlanAdjustment> = {}): PlanAdjustment => ({
   fromPlanVersion: 1,
   toPlanVersion: 0,
   rationale: '测试调整',
-  changes: [{
-    action: 'split-packing-step',
-    what: '把放进包拆小',
-    detail: '拆成四步',
-    evidence: '观察显示第 2 步常停在半途',
-  }],
+  changes: [
+    {
+      action: 'split-packing-step',
+      what: '把放进包拆小',
+      detail: '拆成四步',
+      evidence: '观察显示第 2 步常停在半途',
+    },
+  ],
   basedOnReportId: '（测试用，不引用报告）',
   appliedAt: new Date().toISOString(),
   applied: false,
@@ -62,13 +73,23 @@ describe('儿童综合评估报告入口', () => {
   it('已有评估摘要可独立打开报告，刷新后仍保留原来源与日期', async () => {
     const storage = makeStorage();
     const store = await freshStore(storage);
-    const entry = { date: '2026-10-12', source: '演示学校', summary: '用图片和实物时更容易参与。', values: [] };
+    const entry = {
+      date: '2026-10-12',
+      source: '演示学校',
+      summary: '用图片和实物时更容易参与。',
+      values: [],
+    };
     expect(store.recordToolResult('T02', entry)).toBe(true);
     expect(store.canViewAssessmentReport).toBe(true);
     expect(store.assessment.dataCutoff).toBe('2026-11-10');
     const reopened = await freshStore(storage);
     expect(reopened.assessment.toolResults.at(-1)).toMatchObject({
-      toolId: 'T02', origin: 'entered', sourceFile: entry.source, filledAt: entry.date, note: entry.summary, values: [],
+      toolId: 'T02',
+      origin: 'entered',
+      sourceFile: entry.source,
+      filledAt: entry.date,
+      note: entry.summary,
+      values: [],
     });
     expect(reopened.canViewAssessmentReport).toBe(true);
   });
@@ -76,8 +97,15 @@ describe('儿童综合评估报告入口', () => {
   it('不保存残缺条目，写入失败时不产生报告结果，重试后保留原单位', async () => {
     const storage = makeStorage();
     const store = await freshStore(storage);
-    const entry = { date: '2026-11-22', source: '原报告', summary: '', values: [{ label: '沟通', value: '75', unit: '标准分' }] };
-    expect(store.recordToolResult('T02', { ...entry, values: [{ label: '', value: '75', unit: '' }] })).toBe(false);
+    const entry = {
+      date: '2026-11-22',
+      source: '原报告',
+      summary: '',
+      values: [{ label: '沟通', value: '75', unit: '标准分' }],
+    };
+    expect(store.recordToolResult('T02', { ...entry, values: [{ label: '', value: '75', unit: '' }] })).toBe(
+      false,
+    );
     storage.setFail(true);
     expect(store.recordToolResult('T02', entry)).toBe(false);
     expect(store.canViewAssessmentReport).toBe(false);
@@ -156,13 +184,29 @@ describe('R01 保存失败不能静默', () => {
     const s = await freshStore(makeStorage({ failWrites: true }));
     const before = s.observations.length;
     const ok = s.saveObservation({
-      id: 'obs-x', childId: s.child.id, goalId: 'goal-g01',
-      planId: 'plan-demo-01', planVersion: 1, activityCode: 'C02-A01',
-      sessionId: null, observedAt: '2026-11-17', observer: '测试',
-      scene: '家里', materials: 'm', visualSupport: 'v', adultResponse: 'a',
-      steps: [], childExperience: 'unknown', experienceSource: 'observation',
-      childExpression: '', familyBurden: 'unknown', burdenNote: '', note: '',
-      rushed: false, conditionsKey: 'k', savedAt: new Date().toISOString(),
+      id: 'obs-x',
+      childId: s.child.id,
+      goalId: 'goal-g01',
+      planId: 'plan-demo-01',
+      planVersion: 1,
+      activityCode: 'C02-A01',
+      sessionId: null,
+      observedAt: '2026-11-17',
+      observer: '测试',
+      scene: '家里',
+      materials: 'm',
+      visualSupport: 'v',
+      adultResponse: 'a',
+      steps: [],
+      childExperience: 'unknown',
+      experienceSource: 'observation',
+      childExpression: '',
+      familyBurden: 'unknown',
+      burdenNote: '',
+      note: '',
+      rushed: false,
+      conditionsKey: 'k',
+      savedAt: new Date().toISOString(),
     });
     expect(ok).toBe(false);
     // R10 事务式：写入失败时内存完全不变，列表里不会多出一条未持久化的记录
@@ -174,9 +218,16 @@ describe('R01 保存失败不能静默', () => {
   it('报告形成失败时撤回，不留"看起来已形成"的历史', async () => {
     const s = await freshStore(makeStorage({ failWrites: true }));
     const ok = s.addReport({
-      id: 'R1-x', kind: 'R1', version: 1, childId: s.child.id,
-      formedAt: '2026-11-17', dataCutoff: '2026-11-17', preparedBy: 't',
-      status: 'formed', refs: [], payload: {},
+      id: 'R1-x',
+      kind: 'R1',
+      version: 1,
+      childId: s.child.id,
+      formedAt: '2026-11-17',
+      dataCutoff: '2026-11-17',
+      preparedBy: 't',
+      status: 'formed',
+      refs: [],
+      payload: {},
     });
     expect(ok).toBe(false);
     expect(s.reports).toHaveLength(0);
@@ -203,14 +254,18 @@ describe('R03 结构化调整', () => {
   it('文案里含"拆"但不带 split action → 步骤不变', async () => {
     const s = await freshStore(makeStorage());
     const before = [...s.plan.packingSteps];
-    const r = s.applyAdjustment(baseAdj({
-      changes: [{
-        action: 'reduce-frequency',
-        what: '把这一步拆小（文案里带拆字）',
-        detail: '只降低频次',
-        evidence: '测试',
-      }],
-    }));
+    const r = s.applyAdjustment(
+      baseAdj({
+        changes: [
+          {
+            action: 'reduce-frequency',
+            what: '把这一步拆小（文案里带拆字）',
+            detail: '只降低频次',
+            evidence: '测试',
+          },
+        ],
+      }),
+    );
     expect(r.ok).toBe(true);
     expect(s.plan.packingSteps).toEqual(before);
   });
@@ -230,7 +285,7 @@ describe('R03 结构化调整', () => {
 
   it('来源版本过期 → 拒绝并提示重新预览', async () => {
     const s = await freshStore(makeStorage());
-    s.applyAdjustment(baseAdj({ id: 'adj-a' }));   // 现在到 V2
+    s.applyAdjustment(baseAdj({ id: 'adj-a' })); // 现在到 V2
     const stale = baseAdj({ id: 'adj-b', fromPlanVersion: 1 }); // 仍声称基于 V1
     const r = s.applyAdjustment(stale);
     expect(r.ok).toBe(false);
@@ -256,13 +311,20 @@ describe('R03 结构化调整', () => {
 
   it('add-card 动作会写进目标支持条件', async () => {
     const s = await freshStore(makeStorage());
-    const r = s.applyAdjustment(baseAdj({
-      id: 'adj-card',
-      changes: [{
-        action: 'add-card', cardLabel: '停一下',
-        what: '增加停一下卡', detail: '放到桌面右侧', evidence: '测试',
-      }],
-    }));
+    const r = s.applyAdjustment(
+      baseAdj({
+        id: 'adj-card',
+        changes: [
+          {
+            action: 'add-card',
+            cardLabel: '停一下',
+            what: '增加停一下卡',
+            detail: '放到桌面右侧',
+            evidence: '测试',
+          },
+        ],
+      }),
+    );
     expect(r.ok).toBe(true);
     const g01 = s.plan.goals.find((g) => g.id === 'goal-g01');
     expect(g01?.supports).toContain('停一下');

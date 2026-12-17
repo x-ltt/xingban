@@ -16,7 +16,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <dialog ref="dialog" class="ty-dialog" aria-labelledby="ty-dialog-title" @cancel.prevent="!busy && emit('close')">
+  <dialog
+    ref="dialog"
+    class="ty-dialog"
+    aria-labelledby="ty-dialog-title"
+    @cancel.prevent="!busy && emit('close')"
+  >
     <h2 id="ty-dialog-title">{{ title }}</h2>
     <slot />
     <button type="button" class="ghost" :disabled="busy" @click="emit('close')">返回</button>

@@ -25,5 +25,7 @@ const routine = computed(() => TOWN_ROUTINES.find((item) => item.id === props.sc
   padding: clamp(6px, 1.2vw, 14px);
   background: #f9edd4;
 }
-.routine-picture { box-shadow: 0 1px 2px #8a622226; }
+.routine-picture {
+  box-shadow: 0 1px 2px #8a622226;
+}
 </style>

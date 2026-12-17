@@ -60,7 +60,10 @@ describe('相似情境家庭经验推荐（suggestSimilarMethods）', () => {
   });
 
   it('精确匹配命中时直接沿用精确结果，不重复降级推荐', () => {
-    const history = [makeMethod({ id: 'exact', scene: '带他剪头发' }), makeMethod({ id: 'sim', scene: '理发' })];
+    const history = [
+      makeMethod({ id: 'exact', scene: '带他剪头发' }),
+      makeMethod({ id: 'sim', scene: '理发' }),
+    ];
     const hit = suggestSimilarMethods(history, baseContext);
     expect(hit.status).toBe('suggestion');
     expect(hit.methods[0].id).toBe('exact');

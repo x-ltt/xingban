@@ -21,7 +21,11 @@ test('T01 T10 T34 T44 空白家庭断网，一次点按直接交给孩子，未�
   await expect(options.locator('img')).toHaveCount(2);
   await expect
     .poll(() =>
-      options.locator('img').evaluateAll((images) => images.every((image) => image instanceof HTMLImageElement && image.naturalWidth > 0)),
+      options
+        .locator('img')
+        .evaluateAll((images) =>
+          images.every((image) => image instanceof HTMLImageElement && image.naturalWidth > 0),
+        ),
     )
     .toBe(true);
   for (const name of ['一起玩', '休息一下', '都不选', '暂停', '求助']) {

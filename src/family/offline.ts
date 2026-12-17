@@ -2,13 +2,20 @@ import { onMounted, onUnmounted, ref } from 'vue';
 
 export const buildVersion = __TONGYU_BUILD__;
 
-interface ResourceStatus { version: string; ready: boolean; count: number }
+interface ResourceStatus {
+  version: string;
+  ready: boolean;
+  count: number;
+}
 
 function resourceStatus(worker: ServiceWorker): Promise<ResourceStatus> {
   return new Promise((resolve, reject) => {
     const channel = new MessageChannel();
-    const timer = window.setTimeout(() => { channel.port1.close(); reject(new Error('离线资源核对没有完成。')); }, 3200);
-    channel.port1.onmessage = event => {
+    const timer = window.setTimeout(() => {
+      channel.port1.close();
+      reject(new Error('离线资源核对没有完成。'));
+    }, 3200);
+    channel.port1.onmessage = (event) => {
       clearTimeout(timer);
       channel.port1.close();
       resolve(event.data as ResourceStatus);
@@ -27,22 +34,29 @@ export function useOffline() {
   let disposed = false;
 
   async function check() {
-    if (import.meta.env.DEV) { status.value = 'development'; return; }
+    if (import.meta.env.DEV) {
+      status.value = 'development';
+      return;
+    }
     if (!('serviceWorker' in navigator) || !window.isSecureContext) {
       status.value = 'unavailable';
       return;
     }
     status.value = 'checking';
     try {
-      registration ??= await navigator.serviceWorker.getRegistration('/')
-        ?? await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+      registration ??=
+        (await navigator.serviceWorker.getRegistration('/')) ??
+        (await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }));
       const active = navigator.serviceWorker.controller ?? registration.active;
       updateWaiting.value = Boolean(registration.waiting);
       if (!active) {
         // A first install may still be fetching the illustration library.
         // Only the active worker can confirm that every resource is present.
         const installing = registration.installing ?? registration.waiting;
-        if (!installing) { status.value = 'unavailable'; return; }
+        if (!installing) {
+          status.value = 'unavailable';
+          return;
+        }
         const settled = () => {
           if (installing.state !== 'activated' && installing.state !== 'redundant') return;
           installing.removeEventListener('statechange', settled);
@@ -100,12 +114,18 @@ export function useOffline() {
 
   async function checkForUpdate() {
     if (registration && online.value) {
-      try { await registration.update(); } catch { /* the installed version remains usable */ }
+      try {
+        await registration.update();
+      } catch {
+        /* the installed version remains usable */
+      }
     }
     await check();
   }
 
-  const onUpdate = () => { updateWaiting.value = Boolean(registration?.waiting); };
+  const onUpdate = () => {
+    updateWaiting.value = Boolean(registration?.waiting);
+  };
   let poll = 0;
   onMounted(() => {
     void check();

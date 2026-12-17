@@ -6,12 +6,13 @@ import { bays, sailPosition, seaLayout, waterPoint, waterRoute, type Layout } fr
 describe('生活表达的关系', () => {
   it('每种表达都有原始分支、岛屿和课程，所有故事原话均可到达', () => {
     const source = Object.entries(TOWN_STORIES).flatMap(([id, story]) =>
-      Object.keys(story.branches).map(key => id + '.' + key));
-    const stops = voyages.flatMap(route => route.stops);
-    expect(new Set(stops.map(stop => stop.edge))).toEqual(new Set(source));
+      Object.keys(story.branches).map((key) => id + '.' + key),
+    );
+    const stops = voyages.flatMap((route) => route.stops);
+    expect(new Set(stops.map((stop) => stop.edge))).toEqual(new Set(source));
     for (const stop of stops) {
       expect(stop.option.phrase).toBe(TOWN_STORIES[stop.id].branches[stop.branch].phrase);
-      expect(stop.island?.activities.map(item => item.id)).toContain(stop.id);
+      expect(stop.island?.activities.map((item) => item.id)).toContain(stop.id);
       expect(stop.courses.length).toBeGreaterThan(0);
       expect(voyageFor(stop.id, stop.branch)).toBeDefined();
     }
@@ -40,7 +41,7 @@ describe('海面航行', () => {
         const path = waterRoute(layout, bay.start, dock.pier);
         expect(sailPosition(path, 0, 1)).toEqual(bay.start);
         expect(sailPosition(path, 1, 1)).toEqual(dock.pier);
-        expect(sailPosition([dock.pier, dock.pier], .5, 2)).toEqual(dock.pier);
+        expect(sailPosition([dock.pier, dock.pier], 0.5, 2)).toEqual(dock.pier);
       }
       const [x, y] = waterPoint(layout, -400, 700);
       expect(x).toBeGreaterThan(0);

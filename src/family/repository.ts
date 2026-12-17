@@ -28,23 +28,23 @@ function openDatabase(name: string): Promise<IDBDatabase> {
 
 export function createRepository(name = FAMILY_DATABASE): Repository {
   const read = async () => {
-      const db = await openDatabase(name);
-      try {
-        return await new Promise<Envelope | null>((resolve, reject) => {
-          const transaction = db.transaction(storeName);
-          const request = transaction.objectStore(storeName).get(slot);
-          transaction.onabort = () => reject(transaction.error);
-          transaction.oncomplete = () => {
-            try {
-              resolve(request.result === undefined ? null : readEnvelope(request.result, 'vault'));
-            } catch {
-              reject(new MalformedVaultError('加密资料库的结构已损坏。可以核对备份后恢复，旧内容仍留在本机。'));
-            }
-          };
-        });
-      } finally {
-        db.close();
-      }
+    const db = await openDatabase(name);
+    try {
+      return await new Promise<Envelope | null>((resolve, reject) => {
+        const transaction = db.transaction(storeName);
+        const request = transaction.objectStore(storeName).get(slot);
+        transaction.onabort = () => reject(transaction.error);
+        transaction.oncomplete = () => {
+          try {
+            resolve(request.result === undefined ? null : readEnvelope(request.result, 'vault'));
+          } catch {
+            reject(new MalformedVaultError('加密资料库的结构已损坏。可以核对备份后恢复，旧内容仍留在本机。'));
+          }
+        };
+      });
+    } finally {
+      db.close();
+    }
   };
 
   async function write(validate: (raw: unknown, store: IDBObjectStore) => void, next: Envelope | null) {
@@ -68,7 +68,9 @@ export function createRepository(name = FAMILY_DATABASE): Repository {
         transaction.oncomplete = () => resolve();
         transaction.onabort = () => reject(failure ?? transaction.error ?? new Error('写入已中止。'));
       });
-    } finally { db.close(); }
+    } finally {
+      db.close();
+    }
   }
 
   return {
@@ -85,11 +87,19 @@ export function createRepository(name = FAMILY_DATABASE): Repository {
     async repair(next) {
       await write((raw, store) => {
         if (raw === undefined) throw new Error('本机资料已经改变，请重新读取。');
-        try { readEnvelope(raw, 'vault'); }
-        catch {
+        try {
+          readEnvelope(raw, 'vault');
+        } catch {
           // Keep only a previously encrypted payload in quarantine, never arbitrary input.
-          if (raw && typeof raw === 'object' && 'format' in raw && raw.format === 'tongyu-encrypted'
-            && 'encrypted' in raw && typeof raw.encrypted === 'string' && /^[A-Za-z0-9+/]{24,24000000}={0,2}$/.test(raw.encrypted)) {
+          if (
+            raw &&
+            typeof raw === 'object' &&
+            'format' in raw &&
+            raw.format === 'tongyu-encrypted' &&
+            'encrypted' in raw &&
+            typeof raw.encrypted === 'string' &&
+            /^[A-Za-z0-9+/]{24,24000000}={0,2}$/.test(raw.encrypted)
+          ) {
             store.put({ encrypted: raw.encrypted }, 'quarantined');
           }
           return;

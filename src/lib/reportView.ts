@@ -41,16 +41,25 @@ export interface ReportView {
 /** 世界：从快照重建（冻结内容，不读当前 store） */
 export function viewFromSnapshot(r: ReportSnapshot, childCode: string): ReportView {
   const payload = (r.payload || {}) as Record<string, unknown>;
-  const domains = (payload.domains as DomainRow[] | undefined)
-    || NINE_DOMAINS.map((d) => ({ domain: d, status: 'gap' as const, summary: '快照未包含该领域资料。', sources: [] }));
+  const domains =
+    (payload.domains as DomainRow[] | undefined) ||
+    NINE_DOMAINS.map((d) => ({
+      domain: d,
+      status: 'gap' as const,
+      summary: '快照未包含该领域资料。',
+      sources: [],
+    }));
   return {
     kind: r.kind,
     version: r.version,
     fromSnapshot: true,
     isDraft: r.status === 'draft',
-    statusText: r.status === 'formed' ? '已形成版本'
-      : r.status === 'superseded' ? '已被新版本接续（内容保持冻结）'
-        : '草稿',
+    statusText:
+      r.status === 'formed'
+        ? '已形成版本'
+        : r.status === 'superseded'
+          ? '已被新版本接续（内容保持冻结）'
+          : '草稿',
     reportId: r.id,
     childCode,
     dataCutoff: r.dataCutoff,
@@ -97,27 +106,31 @@ export function viewAsDraft(input: {
 
 /** 导出用的完整 JSON：草稿与正式版本使用同一结构，内容来自同一个 view */
 export function reportJsonOf(view: ReportView): string {
-  return JSON.stringify({
-    _说明: '童屿同行演示报告数据导出。体验档案和本机填写结果按正文所列来源显示。',
-    _导出时间: new Date().toISOString(),
-    _导出范围: view.fromSnapshot
-      ? '已保存的报告快照（冻结内容，不随当前状态变化）'
-      : '当前整理中的草稿（未形成版本，内容与屏幕一致）',
-    report: {
-      id: view.reportId,
-      kind: view.kind,
-      version: view.version,
-      status: view.statusText,
-      isDraft: view.isDraft,
-      childCode: view.childCode,
-      formedAt: view.formedAt,
-      dataCutoff: view.dataCutoff,
-      preparedBy: view.preparedBy,
-      refs: view.refs,
-      domains: view.domains,
-      gaps: view.gaps,
-      appendix: view.appendix,
-      body: view.body,
+  return JSON.stringify(
+    {
+      _说明: '童屿同行演示报告数据导出。体验档案和本机填写结果按正文所列来源显示。',
+      _导出时间: new Date().toISOString(),
+      _导出范围: view.fromSnapshot
+        ? '已保存的报告快照（冻结内容，不随当前状态变化）'
+        : '当前整理中的草稿（未形成版本，内容与屏幕一致）',
+      report: {
+        id: view.reportId,
+        kind: view.kind,
+        version: view.version,
+        status: view.statusText,
+        isDraft: view.isDraft,
+        childCode: view.childCode,
+        formedAt: view.formedAt,
+        dataCutoff: view.dataCutoff,
+        preparedBy: view.preparedBy,
+        refs: view.refs,
+        domains: view.domains,
+        gaps: view.gaps,
+        appendix: view.appendix,
+        body: view.body,
+      },
     },
-  }, null, 2);
+    null,
+    2,
+  );
 }
