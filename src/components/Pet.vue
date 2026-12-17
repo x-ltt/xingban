@@ -661,7 +661,7 @@ async function sendChat(text: string, shortcut: boolean, spokenRequest = false) 
     const answer: ModelMessage = { role: 'assistant', content: result.text };
     session.modelHistory = [...messages, answer].slice(-6);
   } catch {
-    session.notice = '点点暂时连不上对话服务，请检查本机星伴是否正常运行。';
+    session.notice = '点点暂时连不上对话服务，请检查网络和服务设置。';
   } finally {
     session.pending = false;
   }

@@ -21,14 +21,14 @@ export const candidateFs = {
 };
 
 const instruction =
-  '你是星伴里的点点。用温和、简短、好懂的中文回应对方，一次说一件事。' +
+  '你是童屿同行里的点点。用温和、简短、好懂的中文回应对方，一次说一件事。' +
   '只根据聊天内容回答，不猜测对方的身份、身体情况或正在做的活动。' +
   '不要索要姓名、地址、学校或联系方式。遇到可能受伤、生病或不安全的情况，提醒对方找身边信任的大人。';
 
 const searchInstruction =
   '用户明确要求联网，或问题需要核实最新的公开资料时，使用联网搜索，优先用官方来源。' +
   '普通聊天、站内问题和按当前时间换算日期无需搜索。搜索词只包含公开信息，不把聊天里提到的个人资料带入搜索。没有查到时如实说明，不猜测。' +
-  '用简短的纯文本回答，来源链接会在星伴单独展示。';
+  '用简短的纯文本回答，来源链接会在童屿同行单独展示。';
 const noSearchRequest =
   /(?:不用|别|不要|不必|无需|不想|禁止|关闭|(?<!能)不能)\s*(?:(?:再|去|帮我|给我|用|打开|启用)\s*){0,2}(?:联网|上网|在网上|网上搜索|搜索|搜一下)/;
 const beijingClock = new Intl.DateTimeFormat('zh-CN', {
@@ -142,7 +142,7 @@ export function diandianChat({ getKey = readKey, send = globalThis.fetch } = {})
     const localAddress = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
     const localHost = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/i.test(host);
     if (!localAddress || !localHost || (origin && origin !== 'http://' + host)) {
-      return json(res, 403, { error: '这个对话接口只供本机的星伴页面使用。' });
+      return json(res, 403, { error: '这个对话接口只供本机的童屿同行页面使用。' });
     }
     if (req.method !== 'POST') {
       return json(res, 405, { error: '请在点点的对话框里发送消息。' });

@@ -17,7 +17,7 @@ import Icon from '../ui/Icon.vue';
 const route = useRoute();
 const tabs = [
   { id: 'featured', label: '精选' },
-  { id: 'articles', label: '星伴科普' },
+  { id: 'articles', label: '家庭科普' },
   { id: 'updates', label: '资讯与福利' },
   { id: 'parents', label: '家长分享' },
 ] as const;
@@ -142,7 +142,7 @@ onMounted(() => {
                   <h3>{{ entry.item.title }}</h3>
                   <p>{{ entry.item.summary }}</p>
                   <span class="journal-meta"
-                    >星伴科普 · {{ entry.item.category }} · {{ entry.item.minutes }} 分钟</span
+                    >家庭科普 · {{ entry.item.category }} · {{ entry.item.minutes }} 分钟</span
                   >
                 </div>
                 <img :src="entry.item.art" alt="" width="126" height="94" loading="lazy" />

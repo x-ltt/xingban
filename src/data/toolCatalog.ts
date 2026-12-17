@@ -84,7 +84,7 @@ const WHO_FOR: Record<string, string> = {
 const CARD_FACTS: Record<string, { title?: string; fit: string; by: string }> = {
   T01: {
     title: '儿童孤独症谱系筛查',
-    fit: '4—11 岁，家长对孩子的发展有担忧、想进一步了解时。星伴关注其中 6—9 岁尚未确诊的孩子。',
+    fit: '4—11 岁，家长对孩子的发展有担忧、想进一步了解时。童屿同行关注其中 6—9 岁尚未确诊的孩子。',
     by: '家长',
   },
   T02: {
@@ -171,7 +171,7 @@ function purposesOf(toolId: string): PurposeKey[] {
 }
 
 function availabilityLabelOf(status: ToolEntry['status']): string {
-  if (status === 'online') return '星伴内填写';
+  if (status === 'online') return '童屿同行内填写';
   if (status === 'result-import') return '评估参考';
   if (status === 'intro-only') return '筛查参考';
   return '日常记录';

@@ -345,7 +345,7 @@ const view = computed<ReportView>(() => {
     kind: 'R3',
     childCode: profile.code,
     dataCutoff: isExample.value ? REVIEW_EXAMPLE_CUTOFF : new Date().toISOString().slice(0, 10),
-    preparedBy: isExample.value ? '星伴 · 模拟观察' : '家长（演示）整理',
+    preparedBy: isExample.value ? '童屿同行 · 模拟观察' : '家长（演示）整理',
     domains: domainRows.value,
     gaps: isExample.value ? [] : ['本期回顾依据为生活观察与小城现场记录。'],
     appendix: appendix.value,

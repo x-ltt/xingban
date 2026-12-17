@@ -522,7 +522,7 @@ export function buildDiagnostics(input: {
   const changed = diffFromDefaults(safe);
   const when = (input.now ?? new Date()).toISOString().slice(0, 19).replace('T', ' ');
   return [
-    'SERA·星伴 候选体验版 诊断信息',
+    '童屿同行 · 本机运行信息',
     `版本：${APP_VERSION}`,
     `生成时间：${when}`,
     `页面：${input.href || '（未提供）'}`,

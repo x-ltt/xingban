@@ -649,7 +649,7 @@ onBeforeUnmount(() => {
         v-if="!filtered || filtered.has('rhythm')"
         id="sec-rhythm"
         title="节奏与进入"
-        description="星伴不做强制计时，也不催进度。这里的提醒是给你自己的。"
+        description="想歇一会儿时，可以给自己设个提醒。时间到了也能继续使用。"
       >
         <div id="set-reminder" class="field" tabindex="-1">
           <label for="reminder">屏幕用时提醒</label>
@@ -748,14 +748,15 @@ onBeforeUnmount(() => {
             <span class="k">合计</span><span class="v">{{ formatBytes(usage.totalBytes) }}</span>
           </div>
           <div class="stat">
-            <span class="k">星伴演示数据</span><span class="v">{{ formatBytes(usage.namespaceBytes) }}</span>
+            <span class="k">童屿同行演示数据</span
+            ><span class="v">{{ formatBytes(usage.namespaceBytes) }}</span>
           </div>
           <div class="stat">
             <span class="k">其他站点数据</span><span class="v">{{ formatBytes(usage.otherBytes) }}</span>
           </div>
         </div>
         <p class="hint">
-          共 {{ usage.entries }} 个键，其中星伴自己的 {{ usage.namespaceEntries }} 个。
+          浏览器共保存 {{ usage.entries }} 项，其中 {{ usage.namespaceEntries }} 项属于演示模式。
           占用按字符数估算，用于判断「快满了」，不是精确的磁盘大小。
           <button type="button" class="small" @click="refreshStorage">重新测量</button>
         </p>

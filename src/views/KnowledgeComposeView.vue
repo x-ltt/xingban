@@ -94,7 +94,7 @@ async function publish() {
         </div>
         <p v-if="errorMessage" class="compose-error compose-wide" role="alert">{{ errorMessage }}</p>
         <div class="compose-actions compose-wide">
-          <p>文章发布后可在这台电脑的星伴里查看。</p>
+          <p>文章发布后可在本机查看。</p>
           <button type="submit" class="primary" :disabled="!canPublish" data-pet-avoid>
             {{ publishing ? '正在发布…' : '发布分享' }}
           </button>

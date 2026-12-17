@@ -17,7 +17,7 @@ const back = computed(() => ({ name: child.value ? 'town-library' : 'courses', h
     <header class="library-heading">
       <BackButton :to="back">回课程与活动</BackButton>
       <h1 id="video-library-title">视频课程库</h1>
-      <p>先选一个想学的主题，跟着看一看，再试试视频旁边的星伴活动。</p>
+      <p>先选一个想学的主题，跟着看一看，再试试视频旁边的童屿同行活动。</p>
     </header>
     <nav class="library-topics" aria-label="课程主题">
       <RouterLink

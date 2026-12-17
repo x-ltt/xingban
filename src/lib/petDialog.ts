@@ -353,9 +353,9 @@ function courseLookup(question: string, isLookup: boolean, ctx: DialogContext): 
   });
   if (line) return basicReply('「' + line.name + '」这条课程线里，' + line.need, [COURSES], 'course');
   const courseQuestion =
-    /^(?:星伴(?:里面|里)?(?:有)?|课程库里的?)?(?:都有|有)?(?:什么|哪些|啥)?(?:课程库|课程|活动|亲子活动)(?:有哪些|有什么|在哪|在哪里|入口)?$/;
+    /^(?:童屿同行(?:里面|里)?(?:有)?|课程库里的?)?(?:都有|有)?(?:什么|哪些|啥)?(?:课程库|课程|活动|亲子活动)(?:有哪些|有什么|在哪|在哪里|入口)?$/;
   const siteCourse =
-    /(?:星伴|站内|平台|课程库).{0,12}(?:课程|活动)|(?:课程|活动).{0,12}(?:星伴|站内|平台|课程库)/;
+    /(?:童屿同行|站内|平台|课程库).{0,12}(?:课程|活动)|(?:课程|活动).{0,12}(?:童屿同行|站内|平台|课程库)/;
   if (courseQuestion.test(question) || (isLookup && siteCourse.test(question))) {
     return basicReply(
       '课程库里有 ' + CHILD_COURSE_CARDS.length + ' 张可以打开的完整活动卡。',
@@ -368,24 +368,26 @@ function courseLookup(question: string, isLookup: boolean, ctx: DialogContext): 
 
 /** 日期和可核对的站内问题直接回答，其余交给对话模型。 */
 export function basicPetReply(input: string, ctx: DialogContext = {}, now = new Date()): Reply | null {
-  const question = lookupKey(input.trim()).replace(/(?:啦|呀|呢|啊|吗|嘛|了)+$/, '');
+  const question = lookupKey(input.trim())
+    .replaceAll('星伴', '童屿同行')
+    .replace(/(?:啦|呀|呢|啊|吗|嘛|了)+$/, '');
   const calendar = calendarReply(question, now);
   if (calendar) return calendar;
   const child = inChildSpace(ctx);
   if (
-    /^(?:点点|你|星伴)?(?:都|还)?(?:有什么(?:功能|用处)|能做什么|能干什么|会做什么|可以做什么|功能介绍|怎么用)$/.test(
+    /^(?:点点|你|童屿同行)?(?:都|还)?(?:有什么(?:功能|用处)|能做什么|能干什么|会做什么|可以做什么|功能介绍|怎么用)$/.test(
       question,
     )
   ) {
     if (child)
       return basicReply('你可以跟我说话、一起玩，或者问我这一步怎么做。', [ACT.play], 'capabilities');
     return basicReply(
-      '你可以问我日期、找星伴里的活动或报告，也可以和我聊天。想查新消息的话，可以直接说「帮我联网查」。',
+      '你可以问我日期、找童屿同行里的活动或报告，也可以和我聊天。想查新消息的话，可以直接说「帮我联网查」。',
       [COURSES, ACT.play],
       'capabilities',
     );
   }
-  const isSiteQuestion = /星伴|站内|平台里/.test(question);
+  const isSiteQuestion = /童屿同行|站内|平台里/.test(question);
   const externalSearch =
     /(?:联网|上网|网上|百度).{0,6}(?:查|搜|找|核实|看看)|(?:帮我|请|给我)(?:再)?联网|搜索网页/;
   if (!isSiteQuestion && externalSearch.test(question)) return null;
@@ -433,14 +435,14 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
     const count = todayOnly
       ? ctx.observationDates.filter((day) => day.startsWith(today)).length
       : ctx.observationDates.length;
-    const detail = todayOnly ? '今天有 ' : '星伴里共有 ';
+    const detail = todayOnly ? '今天有 ' : '童屿同行里共有 ';
     return basicReply(detail + count + ' 条生活观察记录。', [ACT.records], 'records-count');
   }
 
   const course = courseLookup(question, lookup, ctx);
   if (course) return course;
   if (
-    /^(?:星伴|点点)?(?:设置|调整点点|显示点点|恢复点点)$/.test(question) ||
+    /^(?:童屿同行|点点)?(?:设置|调整点点|显示点点|恢复点点)$/.test(question) ||
     (lookup && /设置|点点.{0,8}(?:大小|位置|停靠|减少动作)|(?:隐藏|显示|恢复)点点/.test(question))
   ) {
     return basicReply('到设置里的「点点」就能调整大小、停靠位置，也可以重新显示点点。', [SETTINGS]);
@@ -457,7 +459,7 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
           ? REPORTS[0]
           : null;
     return basicReply(
-      report ? '可以从这里打开这份报告。' : '星伴里可以查看评估、支持计划和阶段回顾。',
+      report ? '可以从这里打开这份报告。' : '童屿同行里可以查看评估、支持计划和阶段回顾。',
       report ? [report] : REPORTS,
     );
   }
@@ -471,9 +473,9 @@ export function basicPetReply(input: string, ctx: DialogContext = {}, now = new 
     ]);
   }
   if (/^(?:评估工具|评估工具库)$/.test(question) || (lookup && /评估工具|工具库|量表/.test(question))) {
-    return basicReply('星伴的评估工具都在评估工具库里，可以按你关心的方面找。', [ACT.tools]);
+    return basicReply('打开评估工具库，选一个你想了解的方面。', [ACT.tools]);
   }
-  if (question === '支持计划' || (lookup && /支持计划|星伴里.{0,10}目标/.test(question))) {
+  if (question === '支持计划' || (lookup && /支持计划|童屿同行里.{0,10}目标/.test(question))) {
     return basicReply('在「支持计划」可以看当前目标和对应的活动建议。', [ACT.plan]);
   }
   if (lookup && /儿童空间|儿童活动空间|和点点一起玩|一起玩/.test(question)) {

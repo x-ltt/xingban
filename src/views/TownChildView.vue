@@ -357,7 +357,7 @@ function updateCard(card: TownCard, change: Partial<TownCard>) {
 }
 
 function share(card: TownCard) {
-  if (updateCard(card, { shared: true })) notice.value = '家长可以在星伴里看到了。';
+  if (updateCard(card, { shared: true })) notice.value = '家长可以在童屿同行里看到了。';
 }
 
 function respond(card: TownCard, open: boolean) {

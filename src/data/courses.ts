@@ -1,8 +1,7 @@
 /**
  * 课程与活动内容。
  *
- * 依据：第3阶段《星伴首批课程总表与5张示范活动卡》。
- * 首批示范卡与星伴小城的生活活动共用这份目录。
+ * 首批示范卡与童屿小岛的生活活动共用这份目录。
  * 完整卡包含准备、孩子和家长的做法、点点提示、生活观察与资料来源。
  */
 
@@ -323,7 +322,7 @@ export const FULL_CARDS: FullCard[] = [
     adjust:
       '同一步持续费力，先检查物品位置、图片含义、操作难度和赶时间因素；必要时拆小或共同完成。孩子持续自发使用图示时，可以减少成人口头提醒，而不是为追求"独立"撤掉有效清单。',
     basis:
-      '任务分析指把一件事拆成可理解、可操作的小步骤；视觉支持帮助孩子知道安排。[K01、K04] 文献支持这些方法类别，具体"三步准备包"及本卡时间安排为星伴设计。',
+      '任务分析指把一件事拆成可理解、可操作的小步骤；视觉支持帮助孩子知道安排。[K01、K04] 文献支持这些方法类别，具体"三步准备包"及本卡时间安排为童屿同行设计。',
     quickNote:
       '情境及清单版本【 】\n第1步实际支持【 】 第2步【 】 第3步【 】\n孩子体验【 】 环境或材料变化【 】 下次安排【 】',
     media: 'packing',
@@ -647,7 +646,7 @@ export const REFERENCES: Reference[] = [
   {
     id: 'K01',
     text: 'Hume, K., et al. (2021). Evidence-Based Practices for Children, Youth, and Young Adults with Autism: Third Generation Review. JADD, 51, 4013–4032.',
-    note: '循证实践指有研究支持的具体方法。该综述整合 972 篇研究、识别 28 类实践，用于 C01–C02 的方法选择。列入综述不能替代个别匹配，也不证明星伴的组合课程已有效。',
+    note: '循证实践指有研究支持的具体方法。该综述整合 972 篇研究、识别 28 类实践，用于 C01–C02 的方法选择。列入综述不能替代个别匹配，也不证明童屿同行的组合课程已有效。',
     url: 'https://link.springer.com/article/10.1007/s10803-020-04844-2',
   },
   {
@@ -665,7 +664,7 @@ export const REFERENCES: Reference[] = [
   {
     id: 'K04',
     text: 'World Health Organization. (2022). Caregiver skills training for families of children with developmental delays or disabilities.',
-    note: '面向 2—9 岁儿童家庭。正式 CST 包含结构化小组学习与家庭实践，星伴短活动并非 WHO 课程的等效替代，也不代表 WHO 认可本平台。',
+    note: '面向 2—9 岁儿童家庭。正式 CST 包含结构化小组学习与家庭实践，童屿同行短活动并非 WHO 课程的等效替代，也不代表 WHO 认可本平台。',
     url: 'https://www.who.int/publications/i/item/9789240048836',
   },
   {
@@ -695,7 +694,7 @@ export const REFERENCES: Reference[] = [
   {
     id: 'K09',
     text: 'World Health Organization. (2026). Caregiver skills training: caregiver well-being: facilitators’ and participants’ guides. ISBN 9789240120983.',
-    note: '官方资料设照护者福祉三次小组课程。官方指南的存在不等于星伴活动效果已获验证。',
+    note: '官方资料设照护者福祉三次小组课程。官方指南的存在不等于童屿同行活动效果已获验证。',
     url: 'https://www.who.int/publications/i/item/9789240120983',
   },
   {

@@ -279,7 +279,7 @@ function evidenceSource(finding: AssessmentFinding) {
       finding.sources
         .map((source) => {
           const project = source.match(/^X01\s+([^（(]+)/)?.[1].trim();
-          if (project) return '星伴' + project;
+          if (project) return '童屿同行' + project;
           const tool = source.match(/^T\d{2}\b/)?.[0];
           return (tool && toolById(tool)?.name) || source.split('（', 1)[0].trim();
         })
@@ -310,10 +310,10 @@ const assessmentTools = computed(() => {
   const sources = basisFindings.value.flatMap((finding) => finding.sources);
   const tools: { name: string; type: string }[] = [];
   if (sources.some((source) => /^X01\b/.test(source))) {
-    tools.push({ name: '星伴基础访谈与情境观察', type: '访谈与观察' });
+    tools.push({ name: '童屿同行基础访谈与情境观察', type: '访谈与观察' });
   }
-  if (sources.some((source) => source.startsWith('星伴自编辅助选择'))) {
-    tools.push({ name: '星伴自编辅助选择', type: '兴趣偏好' });
+  if (sources.some((source) => /^(?:星伴|童屿同行)自编辅助选择/.test(source))) {
+    tools.push({ name: '童屿同行自编辅助选择', type: '兴趣偏好' });
   }
   const familyForms = new Set([
     ...(body.value.assessmentContext?.familyForms ?? []),

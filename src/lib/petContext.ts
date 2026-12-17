@@ -21,7 +21,7 @@ export function PET_CONTEXT(ctx: DialogContext): PetGuide {
   let lead = '忙完可以把刚才发生的事告诉我，我帮你整理。';
   if (ctx.reportKind) lead = '可以问我怎么看这份报告，也可以找活动或计划。';
   if (ctx.routeName === 'child-profile' || ctx.routeName === 'tools') {
-    lead = '可以跟我说你关心的问题，我帮你找星伴里的内容。';
+    lead = '可以跟我说你关心的问题，我帮你找童屿同行里的内容。';
   }
   return {
     audience: 'parent',

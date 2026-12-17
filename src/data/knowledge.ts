@@ -236,7 +236,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         url: 'https://www.leicspart.nhs.uk/autism-space/education/communicating-with-your-child-and-your-childs-school/',
       },
     ],
-    action: { label: '试试星伴小城的情境求助卡', to: '/child-space/builder/sport' },
+    action: { label: '试试童屿小岛的情境求助卡', to: '/child-space/builder/sport' },
     prompt: '孩子在熟悉的大人面前最常用哪种求助方式？学校里可以怎样接上？',
   },
   {
@@ -273,7 +273,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         url: 'https://www.leicspart.nhs.uk/autism-space/getting-out-and-about/autism-friendly-public-spaces/',
       },
     ],
-    action: { label: '用星伴小城的出门清单想一想带什么', to: '/child-space/bag' },
+    action: { label: '用童屿小岛的出门清单想一想带什么', to: '/child-space/bag' },
     prompt: '去陌生地方之前，你家孩子最想知道的是什么？一起看照片、听听安排，或先去踩点，哪个更合适？',
   },
   {
@@ -310,7 +310,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         url: 'https://www.newcastle-hospitals.nhs.uk/resources/understanding-and-supporting-the-social-interaction-of-autistic-children-and-young-people/',
       },
     ],
-    action: { label: '打开星伴小城的同伴情境', to: '/child-space/story/join' },
+    action: { label: '打开童屿小岛的同伴情境', to: '/child-space/story/join' },
     prompt: '孩子想加入时，哪种小游戏最容易一起开始？大人和同伴可以分别做哪一小步？',
   },
   {

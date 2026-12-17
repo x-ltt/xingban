@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import type { ModelUsage } from './chatTypes';
 
-// 每次打开星伴单独统计，由 DeepSeek 返回实际用量时才记录。
+// 每次打开童屿同行单独统计，由 DeepSeek 返回实际用量时才记录。
 export const petUsage = ref({ messages: 0, searches: 0, tokens: 0 });
 
 export function recordPetUsage(usage?: ModelUsage) {

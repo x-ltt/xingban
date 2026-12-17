@@ -75,7 +75,7 @@ function openDiscussion() {
 <template>
   <div class="reading-page">
     <nav class="reading-nav" aria-label="文章导航">
-      <BackButton :to="back">{{ isShare ? '家长分享' : '星伴科普' }}</BackButton>
+      <BackButton :to="back">{{ isShare ? '家长分享' : '家庭科普' }}</BackButton>
       <button
         v-if="article || (share && !example)"
         type="button"
@@ -92,7 +92,7 @@ function openDiscussion() {
         <header class="reading-header">
           <h1>{{ article.title }}</h1>
           <p class="reading-byline">
-            星伴编辑部 <span aria-hidden="true">·</span> {{ article.category }}
+            童屿同行 <span aria-hidden="true">·</span> {{ article.category }}
             <span aria-hidden="true">·</span> 约 {{ article.minutes }} 分钟
           </p>
         </header>

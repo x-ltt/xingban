@@ -180,7 +180,7 @@ watch([article, practice], scrollTop);
           >
         </details>
         <RouterLink class="btn primary" :to="familyLink(article.action.to)">{{
-          article.action.label.replaceAll('星伴小城', '童屿小岛')
+          article.action.label
         }}</RouterLink>
       </article>
     </template>

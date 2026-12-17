@@ -64,7 +64,7 @@ const supportGroups = [
 
     <section class="support-overview" aria-labelledby="classified-activities-title">
       <header class="support-heading">
-        <h2 id="classified-activities-title">星伴的支持练习</h2>
+        <h2 id="classified-activities-title">一起练一练</h2>
         <RouterLink :to="{ name: 'course-guides' }" class="support-link" data-pet-avoid>
           <Icon name="course" :size="17" /> 全部陪伴步骤
         </RouterLink>

@@ -56,7 +56,7 @@ function isLocalRequest(req) {
 
 async function readBody(req, noun = '留言', maxBytes = 16 * 1024) {
   if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') {
-    throw new ForumError(415, '请通过星伴发送内容。');
+    throw new ForumError(415, '请通过童屿同行发送内容。');
   }
   if (Number(req.headers['content-length']) > maxBytes) {
     req.resume();
@@ -170,7 +170,7 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
 
   async function handleActivity(req, res) {
     if (req.method !== 'GET') {
-      return json(res, 405, { error: '请打开星伴查看讨论热度。' }, { Allow: 'GET' });
+      return json(res, 405, { error: '请打开童屿同行查看讨论热度。' }, { Allow: 'GET' });
     }
     const comments = await discussions.read();
     const now = Date.now();
@@ -319,7 +319,7 @@ export function createKnowledgeForumMiddleware({ dataDir = defaultDataDirectory(
     const isPost = path === postEndpoint || path.startsWith(postEndpoint + '/');
     const isActivity = path === activityEndpoint;
     if (!isPost && !isActivity && path !== endpoint && !path.startsWith(endpoint + '/')) return next();
-    if (!isLocalRequest(req)) return json(res, 403, { error: '请从本机的星伴页面打开科普与交流。' });
+    if (!isLocalRequest(req)) return json(res, 403, { error: '请从本机的童屿同行页面打开科普与交流。' });
     const match = isPost || isActivity ? null : route.exec(path.slice(endpoint.length + 1));
     if (!isPost && !isActivity && !match) return json(res, 404, { error: '这个讨论入口不存在。' });
     const response = isActivity

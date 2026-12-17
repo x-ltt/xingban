@@ -357,7 +357,7 @@ export const DEMO_ASSESSMENT: Assessment = {
       domain: '沟通与社会互动',
       statement:
         '在需要帮助时，孩子会递出「帮我」图卡或把物品推给成人；成人多数能及时回应。已观察到 3 次自然机会，其中 2 次为主动递卡，1 次需成人先问「要不要帮忙」。',
-      sources: ['X01 情境观察（星伴自编，非标准化量表）'],
+      sources: ['X01 情境观察（童屿同行自编，非标准化量表）'],
       status: 'known',
     },
     {
@@ -365,7 +365,7 @@ export const DEMO_ASSESSMENT: Assessment = {
       domain: '生活适应与自主',
       statement:
         '出门准备时，孩子可以自己选物品。放进包时，口头提醒能帮孩子接着做。一起检查时，可以由成人带着看。',
-      sources: ['X01 情境观察（星伴自编，非标准化量表）'],
+      sources: ['X01 情境观察（童屿同行自编，非标准化量表）'],
       status: 'known',
     },
     {
@@ -373,7 +373,7 @@ export const DEMO_ASSESSMENT: Assessment = {
       domain: '照护者与家庭支持',
       statement:
         '主要照护者说，工作日早晨时间紧张，准备和提醒孩子占去大部分精力，平时大多由自己负责。到了周末，祖辈可以帮一小会儿。',
-      sources: ['X01 家长访谈（星伴自编）'],
+      sources: ['X01 家长访谈（童屿同行自编）'],
       status: 'known',
     },
     {
@@ -408,7 +408,7 @@ export const DEMO_ASSESSMENT: Assessment = {
       id: 'F08',
       domain: '优势兴趣与偏好',
       statement: '孩子喜欢轻拍的声音，也喜欢按顺序排列物品。在熟悉的环境里，孩子愿意重复自己喜欢的玩法。',
-      sources: ['X01 家长访谈', '星伴自编辅助选择（非 PMP-C 结果）'],
+      sources: ['X01 家长访谈', '童屿同行自编辅助选择（非 PMP-C 结果）'],
       status: 'known',
     },
     {
@@ -459,7 +459,7 @@ export const DEMO_ASSESSMENT: Assessment = {
       scoringBasis: '按官方流程整理（须由受训评估人员完成）',
       status: 'not-administered',
       values: [],
-      note: '报告中的表达方式描述来自星伴情境观察。',
+      note: '报告中的表达方式描述来自童屿同行情境观察。',
     },
     {
       id: 'TR-03',

@@ -292,7 +292,7 @@ onBeforeUnmount(() => {
       <p v-if="writeError" class="discussion-error" role="alert">{{ writeError }}</p>
       <p v-if="notice" class="discussion-notice" role="status">{{ notice }}</p>
       <div class="discussion-submit">
-        <p>留言保存在本机星伴。</p>
+        <p>留言保存在这台设备上。</p>
         <button type="submit" class="primary" :disabled="busy || !draft.trim() || !nickname" data-pet-avoid>
           {{ replyTarget ? '发布回复' : '发布留言' }}
         </button>

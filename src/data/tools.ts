@@ -1,7 +1,6 @@
 /**
  * 工具登记（T01—T09 + X01）。
  *
- * 依据：第2阶段《星伴筛查与评估工具选型表》。
  * 不编造量表条目、常模、阈值、中文验证或授权状态。
  * 每个工具都带 status，页面上必须原样呈现，不能把"未接入"写成"已上线"。
  */
@@ -116,7 +115,7 @@ export const TOOLS: ToolEntry[] = [
     source: '选型表 T05 / [E09] / [M04]',
     sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/37293965/',
     status: 'result-import',
-    statusNote: '无法完成正式访谈时可用星伴自编的辅助选择记录偏好，但必须标明来源，不生成 PMP 标准结果。',
+    statusNote: '无法完成正式访谈时可用童屿同行自编的辅助选择记录偏好，但必须标明来源，不生成 PMP 标准结果。',
     role: 'assessment',
   },
   {
@@ -189,7 +188,7 @@ export const TOOLS: ToolEntry[] = [
     code: KINDL_TOOL_ID,
     name: 'KINDL-R 家长问卷',
     fullName: 'KINDL-R 儿童健康相关生活质量问卷（家长版）',
-    ageFit: '星伴适用年龄为 6—9 岁，按孩子年龄匹配题本。',
+    ageFit: '童屿同行适用年龄为 6—9 岁，按孩子年龄匹配题本。',
     informant: '熟悉孩子近一周情况的家长或主要照护者',
     yields: '了解孩子在身体、情绪、自我感受、家庭、朋友与学校或幼儿园方面的生活体验。',
     reportDomains: ['生活质量与体验'],
@@ -204,8 +203,8 @@ export const TOOLS: ToolEntry[] = [
   {
     id: 'X01',
     code: 'X01',
-    name: '星伴基础访谈与情境观察',
-    fullName: '星伴自编基础访谈与情境观察记录',
+    name: '童屿同行基础访谈与情境观察',
+    fullName: '童屿同行自编基础访谈与情境观察记录',
     ageFit: '6—9 岁全部家庭；用于补齐标准工具未覆盖的信息',
     informant: '家长访谈 + 自然情境观察 + 儿童表达',
     yields: '优势兴趣、喜欢/不喜欢的活动、既有诊断与语言认知资料、睡眠饮食等健康背景、家庭资源、当前需要',
@@ -220,11 +219,11 @@ export const TOOLS: ToolEntry[] = [
       '生活质量与体验',
       '照护者与家庭支持',
     ],
-    version: '星伴产品设计（自编记录，非标准化量表）',
+    version: '童屿同行产品设计（自编记录，非标准化量表）',
     source: '选型表 X01 / [E01]',
     sourceUrl: '',
     status: 'self-designed',
-    statusNote: '由星伴为家庭设计，记录生活中的具体例子，便于选择下一步支持。',
+    statusNote: '由童屿同行为家庭设计，记录生活中的具体例子，便于选择下一步支持。',
     role: 'base',
   },
 ];
@@ -262,6 +261,6 @@ export function hasAssessmentResult(result: ToolResult): boolean {
 export const TOOL_STATUS_LABEL: Record<ToolStatus, string> = {
   'result-import': '已有结果解读参考',
   'intro-only': '工具介绍',
-  'self-designed': '星伴自编（非标准化量表）',
+  'self-designed': '童屿同行自编（非标准化量表）',
   online: '可在线填写',
 };
