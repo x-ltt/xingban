@@ -252,10 +252,10 @@ onBeforeUnmount(() => {
         </div>
       </header>
       <!-- 手机顶栏：品牌 + 当前儿童 + "更多"菜单 -->
-      <div v-if="!isChildSpace" class="mobile-top no-print">
+      <div v-if="!isChildSpace" class="mobile-top no-print" data-pet-navigation>
         <img class="brand-mark" src="/brand/xingban-milky-yellow.png" alt="" width="36" height="36" />
         <div class="brand-text"><strong>童屿同行</strong></div>
-        <div class="spacer" style="flex: 1"></div>
+        <div class="spacer" data-pet-dock style="flex: 1"></div>
         <BackButton v-if="showPlanReturn" to="/plan" class="plan-return" aria-label="返回孩子的支持计划"
           >回计划</BackButton
         >
@@ -328,6 +328,7 @@ onBeforeUnmount(() => {
       <div
         v-if="!isChildSpace"
         class="topbar no-print"
+        data-pet-navigation
         :class="{ 'home-context-bar': route.name === 'home' }"
       >
         <BackButton v-if="showPlanReturn" to="/plan" class="plan-return" aria-label="返回孩子的支持计划"

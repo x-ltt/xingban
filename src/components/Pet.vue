@@ -1,19 +1,5 @@
 <script setup lang="ts">
-/**
- * 全局悬浮点点。
- *
- * - 在应用根部只挂载一个实例，脱离各页面内容流；
- * - 用 position: fixed 相对视口定位，不受祖先 transform 影响（App 根节点不设 transform）；
- * - 鼠标/触摸拖动与点击展开必须区分（位移阈值 + 时间阈值）；
- * - 停靠位置保留，跨栏目不重置（存在 store 的 prefs.petPos）；
- * - 长报告滚动时仍可见（fixed 本身满足）；
- * - 尺寸变化 / 缩放后回到可见区域（resize 监听 + clamp）；
- * - 面板不越出窄屏；
- * - 靠近主要按钮、输入框、播放控件时就近避让（检测碰撞并沿最短方向推开，而不是统一赶到页面底部）；
- * - 待机安静，支持减少动作、收起/隐藏与可找到的恢复入口；
- * - 键盘可打开/关闭面板，提供不用拖动的停靠位置选择；
- * - 快捷动作留在本机，自由输入由本机对话接口处理。
- */
+import { placePet } from '../lib/petPlacement';
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useDemo } from '../stores/demo';
@@ -35,9 +21,7 @@ const router = useRouter();
 /**
  * 点点尺寸三档。
  *
- * 关键 1：所有位置计算（拖动 clamp、避让、停靠、面板定位）都必须用**实际渲染尺寸**。
- * 关键 2：视口宽度必须是响应式依赖——直接读 window.innerWidth 不会让 computed 重算，
- *         缩窗后仍按桌面尺寸计算，就会跑出边界。
+ * 拖动边界和对话框位置随视口与点点尺寸变化。
  */
 const PET_SIZES = {
   small: { desktop: 86, mobile: 72 },
@@ -67,7 +51,8 @@ const PET_SIZE = computed(() => {
 });
 
 /** 供模板使用（样式里也读这个值，保证 CSS 与计算一致） */
-const petPx = computed(() => PET_SIZE.value);
+const inHeader = ref(false);
+const petPx = computed(() => (inHeader.value ? 48 : PET_SIZE.value));
 const EDGE = 12;
 const MOBILE_BOTTOM_INSET = 72;
 const DRAG_THRESHOLD = 6; // px，小于此位移视为点击
@@ -81,7 +66,6 @@ const panelEl = ref<HTMLElement | null>(null);
 const dragging = ref(false);
 const open = ref(false);
 const pressed = ref(false);
-const nudged = ref(false); // 是否因为避让而移动过
 
 /** 位置：优先用存储的坐标；否则用停靠位置换算 */
 const pos = ref<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -123,15 +107,24 @@ function avoidControls() {
   const node = el.value;
   const { w, h } = viewport();
   if (!node || pressed.value || open.value || (store.prefs.petPos && w > 800)) return;
-  const bottomBar = w <= 1000 ? MOBILE_BOTTOM_INSET : 24;
-  const pad = 8;
-  const r = {
-    left: pos.value.x - pad,
-    top: pos.value.y - pad,
-    right: pos.value.x + PET_SIZE.value + pad,
-    bottom: pos.value.y + PET_SIZE.value + pad,
-  };
-
+  // 手机顶栏预留的空白位置随昵称、返回按钮和屏宽变化。
+  const slot = document.querySelector<HTMLElement>('[data-pet-dock]')?.getBoundingClientRect();
+  if (
+    w <= 1000 &&
+    slot &&
+    slot.width >= 48 &&
+    !store.prefs.petPos &&
+    store.prefs.petDock === 'bottom-right' &&
+    sizeKey.value === 'medium'
+  ) {
+    inHeader.value = true;
+    pos.value = { x: slot.right - 48, y: Math.max(0, slot.top - 24) };
+    return;
+  }
+  if (inHeader.value) {
+    inHeader.value = false;
+    if (!store.prefs.petPos) applyDock(store.prefs.petDock);
+  }
   const navigation = '[data-pet-navigation]';
   const controlGroup = '[data-pet-avoid-group]';
   // 窄屏保留拖拽坐标，只临时让开占满一整行的小城导航。
@@ -148,72 +141,26 @@ function avoidControls() {
         navigation,
       ].join(',');
 
-  const targets = Array.from(document.querySelectorAll<HTMLElement>(selectors)).filter((t) => {
-    if (t.closest('[data-pet-own]')) return false;
+  const boxes: DOMRect[] = [];
+  for (const t of Array.from(document.querySelectorAll<HTMLElement>(selectors))) {
+    if (t.closest('[data-pet-own]')) continue;
     const group = t.closest(controlGroup);
-    if (group && group !== t) return false;
+    if (group && group !== t) continue;
     const rect = t.getBoundingClientRect();
-    if (rect.width < 8 || rect.height < 8) return false;
-    if (rect.bottom < 0 || rect.top > h) return false;
+    if (rect.width < 8 || rect.height < 8) continue;
+    if (rect.bottom < 0 || rect.top > h) continue;
     const st = getComputedStyle(t);
-    if (st.visibility === 'hidden' || st.display === 'none') return false;
-    return true;
-  });
-
-  let hit: DOMRect | null = null;
-  let bestArea = Infinity;
-  for (const t of targets) {
-    const rect = t.getBoundingClientRect();
-    const overlapX = Math.min(r.right, rect.right) - Math.max(r.left, rect.left);
-    const overlapY = Math.min(r.bottom, rect.bottom) - Math.max(r.top, rect.top);
-    if (overlapX > 0 && overlapY > 0) {
-      const area = overlapX * overlapY;
-      if (area < bestArea) {
-        bestArea = area;
-        hit = rect;
-      }
-    }
+    if (st.visibility === 'hidden' || st.display === 'none') continue;
+    boxes.push(rect);
   }
-  if (!hit) return;
 
-  // 四个方向各自需要移动的距离，选最短且仍在视口内的一侧
-  const candidates = [
-    { axis: 'x' as const, to: hit.left - PET_SIZE.value - pad - 4 },
-    { axis: 'x' as const, to: hit.right + pad + 4 },
-    { axis: 'y' as const, to: hit.top - PET_SIZE.value - pad - 4 },
-    { axis: 'y' as const, to: hit.bottom + pad + 4 },
-  ]
-    .map((c) => {
-      const dist = c.axis === 'x' ? Math.abs(c.to - pos.value.x) : Math.abs(c.to - pos.value.y);
-      return { ...c, dist };
-    })
-    .sort((a, b) => a.dist - b.dist);
+  pos.value = placePet(pos.value, PET_SIZE.value, boxes, clampPos);
+}
 
-  for (const c of candidates) {
-    const next = c.axis === 'x' ? clampPos(c.to, pos.value.y) : clampPos(pos.value.x, c.to);
-    // 确认移动后确实不再重叠
-    const nr = {
-      left: next.x - pad,
-      top: next.y - pad,
-      right: next.x + PET_SIZE.value + pad,
-      bottom: next.y + PET_SIZE.value + pad,
-    };
-    const stillHit = !(
-      nr.right <= hit.left ||
-      nr.left >= hit.right ||
-      nr.bottom <= hit.top ||
-      nr.top >= hit.bottom
-    );
-    if (!stillHit) {
-      if (Math.abs(next.x - pos.value.x) > 1 || Math.abs(next.y - pos.value.y) > 1) {
-        pos.value = next;
-        nudged.value = true;
-      }
-      return;
-    }
-  }
-  // 四向都放不下（极窄屏）：贴到最下方可见处，至少不压住控件
-  pos.value = clampPos(pos.value.x, h - PET_SIZE.value - bottomBar);
+let settleTimer: number | undefined;
+function afterLayout() {
+  window.clearTimeout(settleTimer);
+  settleTimer = window.setTimeout(avoidControls, 120);
 }
 
 let resizeTimer: number | null = null;
@@ -423,12 +370,16 @@ onMounted(() => {
   window.addEventListener('xingban:open-diandian', openFromHome);
   document.addEventListener('click', onOutsideClick, true);
   document.addEventListener('visibilitychange', onVisibilityChange);
-  // 首屏稳定后再做一次避让
-  window.setTimeout(avoidControls, 400);
+  window.addEventListener('scroll', afterLayout, { passive: true });
+  avoidControls();
+  afterLayout();
 });
 
 onBeforeUnmount(() => {
   stopVoice();
+  window.removeEventListener('scroll', afterLayout);
+  window.clearTimeout(settleTimer);
+  if (resizeTimer !== null) window.clearTimeout(resizeTimer);
   window.removeEventListener('resize', onResize);
   window.removeEventListener('orientationchange', onResize);
   window.removeEventListener('keydown', onKeydown);
@@ -442,7 +393,11 @@ watch(
   () => route.fullPath,
   () => {
     stopVoice();
-    nextTick(() => window.setTimeout(avoidControls, 260));
+    nextTick(() => {
+      if (!el.value) return;
+      avoidControls();
+      afterLayout();
+    });
   },
 );
 
@@ -454,6 +409,9 @@ watch([() => store.prefs.petPos, () => store.prefs.petDock], ([position, dock]) 
   if (!position) {
     applyDock(dock);
     nextTick(avoidControls);
+  } else if (inHeader.value) {
+    inHeader.value = false;
+    pos.value = clampPos(position.x, position.y);
   }
 });
 watch(visible, (isVisible) => {
